@@ -250,7 +250,7 @@ safer path is to check the overlay via `/sys/kernel/config/device-tree/overlays/
 
 ## 6. Related documents
 
-- `MOGEN-TRUE/09-GPU.md` — sections 8.1-8.4 (new)
-- `MOGEN-TRUE/13-DEVICES.md` — sections 3 and 8 (updated)
+- `MOGEN-TRUE/EN/09-GPU.md` — sections 8.1-8.4 (new)
+- `MOGEN-TRUE/EN/13-DEVICES.md` — sections 3 and 8 (updated)
 - `<local>/MOGEN-OS/research/gpu/native/kbase_native_probe.c`
 - `<local>/MOGEN-OS/dist/gpu/` — the driver, the ICD manifest, the probe

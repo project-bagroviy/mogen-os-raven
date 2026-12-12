@@ -60,7 +60,7 @@ regulators exist in the tree; there is no one to service them.
 1. [x] Take a full dump of all accessible partitions. Record the md5s.
        **DONE 9 December**: `boot_a` and `boot_b` dumped via `mknod` + `dd`.
        IMPORTANT: `raven/backup/boot_a.img` is, by content, slot B, not A —
-       see the warning in `MOGEN-TRUE/12-BACKUPS.md`. Before flashing, re-dump
+       see the warning in `MOGEN-TRUE/EN/12-BACKUPS.md`. Before flashing, re-dump
        the active slot A.
 2. [ ] Verify the kernel version: `6.1.134-android14-11-g66e758f7d0c0-ab13748739`.
        The build source MUST give the same vermagic, otherwise `lwis.ko` and the

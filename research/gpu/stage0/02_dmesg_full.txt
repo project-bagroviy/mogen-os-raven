@@ -791,7 +791,7 @@
                /mnt/disks/build-disk/src/partner-android/android14-gs-pixel-6.1-25Q3-release/out/bazel/output_user_root/bad676a8cbfc0541a23b7e208e8b0b3d/sandbox/linux-sandbox/101/execroot/__main__/private/google-modules/wlan/bcm4389 compiled on Jul 15 2025 at 08:36:39
 
 [    6.987736] [15:44:06.921521][cfg80211][wlan] wl_cfg80211_get_tx_power : device is not ready
-[    6.987744] [15:44:06.921530][dhd][wlan]Register interface [wlan0]  MAC: 00:xx:xx:xx:x7:af
+[    6.987744] [15:44:06.921530][dhd][wlan]Register interface [wlan0]  MAC: xx:xx:xx:xx:xx:xx
 
 [    6.987807] [15:44:06.921592][dhd][wlan]wl_android_wifi_off g_wifi_on=1 force_off=1
 [    6.987818] [15:44:06.921604][dhd][wlan]dhd_bus_devreset: == Power OFF ==
@@ -802,7 +802,7 @@
 [    6.999392] [15:44:06.933177][dhd][wlan]wifi_platform_set_power = 0, sleep done: 10 msec
 [    6.999412] [15:44:06.933198][cfg80211][wlan] wl_cfg80211_register_static_if : [STATIC_IF] Enter (wlan%d) iftype:2
 [    7.000497] [15:44:06.934282][cfg80211][wlan] wl_cfg80211_get_tx_power : device is not ready
-[    7.000507] [15:44:06.934293][dhd][wlan]Register interface [wlan1]  MAC: 42:xx:xx:xx:x0:69
+[    7.000507] [15:44:06.934293][dhd][wlan]Register interface [wlan1]  MAC: xx:xx:xx:xx:xx:xx
 
 [    7.000513] [15:44:06.934299][cfg80211][wlan] wl_cfg80211_register_static_if : Static I/F (wlan1) Registered
 [    7.001696] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
@@ -1077,7 +1077,7 @@
 [    9.348591] [21:32:45.608609][dhd][wlan]MACEVENT: WLC_E_COUNTRY_CODE_CHANGED: Country code changed to US
 [    9.348601] [21:32:45.608620][dhd][wlan]dhd_rx_frame: net device is NOT registered. drop event packet
 [    9.348636] [21:32:45.608655][dhd][wlan]dhd_check_current_clm_data: ----- This FW is included CLM data -----
-[    9.348649] [21:32:45.608669][dhd][wlan]Firmware up: op_mode=0x0405, MAC=dc:xx:xx:xx:x8:e8
+[    9.348649] [21:32:45.608669][dhd][wlan]Firmware up: op_mode=0x0405, MAC=xx:xx:xx:xx:xx:xx
 [    9.358305] [21:32:45.618324][dhd][wlan]dhd_optimised_preinit_ioctls: tdls_enable=1 ret=0
 [    9.361637] [21:32:45.621656][dhd][wlan]dhd_optimised_preinit_ioctls: event_log_max_sets: 35 ret: 0
 [    9.363023] [21:32:45.623041][dhd][wlan]arp_enable:1 arp_ol:0
@@ -1095,7 +1095,7 @@
 [    9.373809] wbrc_wlan_on_ack: set wlan_on_ack
 [    9.373936] [21:32:45.633953][dhd][wlan]dhd_ndev_upd_features_handler: rtnl_lock held mostly by dhd_open, wait
 [    9.375839] [21:32:45.635856][cfgp2p][wlan] wl_cfgp2p_supported : p2p is supported
-[    9.375876] [21:32:45.635895][cfg80211][wlan] wl_cfgp2p_generate_bss_mac : P2P Discovery address:16:xx:xx:xx:x5:1d
+[    9.375876] [21:32:45.635895][cfg80211][wlan] wl_cfgp2p_generate_bss_mac : P2P Discovery address:xx:xx:xx:xx:xx:xx
 [    9.400121] [drm] exynos_crtc_atomic_check: plane-less update is detected, mask=0x00000000
 [    9.428451] [21:32:45.688466][dhd][wlan]dhd_update_interface_flow_info: ifindex:0 previous role:0 new role:0
 [    9.428499] [21:32:45.688517][dhd][wlan]MACEVENT: WLC_E_IF, opcode:0x1  ifidx:0 role:0
@@ -1141,7 +1141,7 @@
 [   15.004669] [21:32:51.264679][cfg80211][wlan] _wl_cfg80211_add_if : if name: p2p-dev-wlan0, wl_iftype:7 
 [   15.004709] [21:32:51.264728][cfgp2p][wlan] wl_cfgp2p_add_p2p_disc_if : P2P interface registered
 [   15.004722] [21:32:51.264741][cfg80211][wlan] _wl_cfg80211_add_if : Vif created. dev->ifindex:255 cfg_iftype:10, vif_count:1
-[   15.060368] [21:32:51.320386][cfgp2p][wlan] wl_cfgp2p_set_firm_p2p : p2p dev addr : 16:xx:xx:xx:x5:1d
+[   15.060368] [21:32:51.320386][cfgp2p][wlan] wl_cfgp2p_set_firm_p2p : p2p dev addr : xx:xx:xx:xx:xx:xx
 [   15.071321] [21:32:51.331338][cfgp2p][wlan] wl_cfgp2p_get_disc_idx : p2p_dev bsscfg_idx=2 ret=0
 [   15.119181] [21:32:51.379198][cfg80211][wlan] wl_cfgscan_map_nl80211_scan_type : scan flags. wl:0 cfg80211:f0
 [   15.119215] [21:32:51.379234][cfg80211][wlan] wl_scan_prep : n_channels:99 n_ssids:1 ver:3
@@ -1157,25 +1157,25 @@
 [   19.418298] [21:32:55.678317][cfg80211][wlan] wl_set_wpa_version : wpa_version:0x2
 [   19.432302] [21:32:55.692321][cfg80211][wlan] wl_set_key_mgmt : No of akms 1
 [   19.432315] [21:32:55.692334][cfg80211][wlan] wl_set_key_mgmt : akms idx:0 0xfac02
-[   19.508864] [21:32:55.768879][cfg80211][wlan] wl_conn_debug_info : [wlan0] Connecting with ff:xx:xx:xx:xf:ff ssid_len:14 chan_cnt:1 eidx:17
+[   19.508864] [21:32:55.768879][cfg80211][wlan] wl_conn_debug_info : [wlan0] Connecting with xx:xx:xx:xx:xx:xx ssid_len:14 chan_cnt:1 eidx:17
 [   19.632718] [21:32:55.892736][dhd][wlan]MACEVENT: WLC_E_ASSOC_REQ_IE
-[   19.632774] [21:32:55.892793][dhd][wlan]MACEVENT: WLC_E_AUTH, MAC f8:xx:xx:xx:x4:5e, Open System, SUCCESS
-[   19.632819] [21:32:55.892839][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:1 event:3 status:0 reason:0 e_idx:18 f8:xx:xx:xx:x4:5e
+[   19.632774] [21:32:55.892793][dhd][wlan]MACEVENT: WLC_E_AUTH, MAC xx:xx:xx:xx:xx:xx, Open System, SUCCESS
+[   19.632819] [21:32:55.892839][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:1 event:3 status:0 reason:0 e_idx:18 xx:xx:xx:xx:xx:xx
 [   19.637926] [21:32:55.897945][dhd][wlan]MACEVENT: WLC_E_ASSOC_RESP_IE
 [   19.637956] [21:32:55.897975][dhd][wlan]MACEVENT: WLC_E_LINK UP flags:0x1 status:0 reason:0
-[   19.637964] [21:32:55.897983][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:1 event:88 status:0 reason:0 e_idx:19 00:xx:xx:xx:x0:00
+[   19.637964] [21:32:55.897983][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:1 event:88 status:0 reason:0 e_idx:19 xx:xx:xx:xx:xx:xx
 [   19.637972] [21:32:55.897992][cfg80211][wlan] wl_print_event_data : event_type (16), ifidx: 0 bssidx: 0 status:0 reason:0
 [   19.637980] [21:32:55.898000][dhd][wlan]
-[   19.637981] [21:32:55.898000][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:1 event:16 status:0 reason:0 e_idx:20 f8:xx:xx:xx:x4:5e
-[   19.637984] MACEVENT: WLC_E_ASSOC, MAC f8:xx:xx:xx:x4:5e, SUCCESS
+[   19.637981] [21:32:55.898000][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:1 event:16 status:0 reason:0 e_idx:20 xx:xx:xx:xx:xx:xx
+[   19.637984] MACEVENT: WLC_E_ASSOC, MAC xx:xx:xx:xx:xx:xx, SUCCESS
 [   19.637988] [2[cfg80211][wlan] wl_handle_sta_link_action : assoc_state:ASSOCIATING link action:ASSOC_DONE
 [   19.638062] [21:32:55.898081][cfg80211][wlan] _wl_cfgscan_cancel_scan : No scan in progress
 [   19.639992] [21:32:55.900010][dhd][wlan]ETHER_TYPE_802_1X[wlan0] [RX]: EAPOL Packet, 4-way handshake, M1
 [   19.648038] [21:32:55.908057][cfg80211][wlan] wl_update_bss_info : Update bssinfo for ASSOCIATED bssid
-[   19.650058] [21:32:55.910077][cfg80211][wlan] wl_update_bss_info : Found AP in the cache - BSSID f8:xx:xx:xx:x4:5e
+[   19.650058] [21:32:55.910077][cfg80211][wlan] wl_update_bss_info : Found AP in the cache - BSSID xx:xx:xx:xx:xx:xx
 [   19.653741] [21:32:55.913758][cfg80211][wlan] wl_connected_channel_debuggability : Connected center_freq:2462 flags:30
 [   19.653820] [21:32:55.913837][cfg80211][wlan] wl_bss_connect_done : [wlan0] Report connect result - connection succeeded
-[   19.655810] [21:32:55.915829][dhd][wlan]dhd_prot_flow_ring_create: Send Flow Create Req flow ID 37 for peer f8:xx:xx:xx:x4:5e prio 3 ifindex 0 items 512
+[   19.655810] [21:32:55.915829][dhd][wlan]dhd_prot_flow_ring_create: Send Flow Create Req flow ID 37 for peer xx:xx:xx:xx:xx:xx prio 3 ifindex 0 items 512
 [   19.656650] [21:32:55.916668][dhd][wlan]dhd_prot_flow_ring_create_response_process: Flow Create Response status = 0 Flow 37
 [   19.656673] [21:32:55.916693][dhd][wlan]ETHER_TYPE_802_1X[wlan0] [TX]: EAPOL Packet, 4-way handshake, M2 TX_PKTHASH:0x0 TX_PKT_FATE:N/A
 [   19.658014] [21:32:55.918032][dhd][wlan]dhd_dump_mod_pkt_timer: Arm the pktcnt timer. reason=3
@@ -1186,16 +1186,16 @@
 [   19.666170] [21:32:55.926186][cfg80211][wlan] wl_roam_off_config : roam enabled for wlan0
 [   19.666208] [21:32:55.926226][cfg80211][wlan] wl_android_rcroam_turn_on : RCROAM mode enable
 [   19.668129] [21:32:55.928143][dhd][wlan]ETHER_TYPE_802_1X[wlan0] [TX]: EAPOL Packet, 4-way handshake, M4 TX_PKTHASH:0x0 TX_PKT_FATE:TX_PKT_FATE_ACKED
-[   19.669915] [21:32:55.929934][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:2 event:7 status:0 reason:0 e_idx:21 f8:xx:xx:xx:x4:5e
+[   19.669915] [21:32:55.929934][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:2 event:7 status:0 reason:0 e_idx:21 xx:xx:xx:xx:xx:xx
 [   19.680214] [21:32:55.940230][cfg80211][wlan] wl_add_keyext : [wlan0] wsec key set. key_idx:0 cipher:0xfac04, key.iv_initialized 1
-[   19.682989] [21:32:55.943008][dhd][wlan]MACEVENT: WLC_E_JOIN, MAC f8:xx:xx:xx:x4:5e
-[   19.683031] [21:32:55.943050][dhd][wlan]MACEVENT: WLC_E_SET_SSID, MAC f8:xx:xx:xx:x4:5e
-[   19.683161] [21:32:55.943180][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:2 event:1 status:0 reason:0 e_idx:22 f8:xx:xx:xx:x4:5e
-[   19.683182] [21:32:55.943201][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:2 event:0 status:0 reason:0 e_idx:23 f8:xx:xx:xx:x4:5e
+[   19.682989] [21:32:55.943008][dhd][wlan]MACEVENT: WLC_E_JOIN, MAC xx:xx:xx:xx:xx:xx
+[   19.683031] [21:32:55.943050][dhd][wlan]MACEVENT: WLC_E_SET_SSID, MAC xx:xx:xx:xx:xx:xx
+[   19.683161] [21:32:55.943180][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:2 event:1 status:0 reason:0 e_idx:22 xx:xx:xx:xx:xx:xx
+[   19.683182] [21:32:55.943201][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:2 event:0 status:0 reason:0 e_idx:23 xx:xx:xx:xx:xx:xx
 [   19.704321] [21:32:55.964339][cfg80211][wlan] wl_cfg80211_add_key : wsec_key applied. key_idx:1 cipher:0xfac04, key.iv_initialized 1
-[   19.712238] [21:32:55.972255][cfg80211][wlan] wl_cfg80211_change_station : [wlan0] WLC_SCB_AUTHORIZE f8:xx:xx:xx:x4:5e
+[   19.712238] [21:32:55.972255][cfg80211][wlan] wl_cfg80211_change_station : [wlan0] WLC_SCB_AUTHORIZE xx:xx:xx:xx:xx:xx
 [   19.712285] [21:32:55.972303][cfg80211][wlan] wl_apply_per_sta_conn_suspend_settings : apply sta settings for suspend:0
-[   19.722249] [21:32:55.982267][dhd][wlan]dhd_prot_flow_ring_create: Send Flow Create Req flow ID 41 for peer 33:xx:xx:xx:x0:16 prio 0 ifindex 0 items 2048
+[   19.722249] [21:32:55.982267][dhd][wlan]dhd_prot_flow_ring_create: Send Flow Create Req flow ID 41 for peer xx:xx:xx:xx:xx:xx prio 0 ifindex 0 items 2048
 [   19.722656] [21:32:55.982674][dhd][wlan]dhd_prot_flow_ring_create_response_process: Flow Create Response status = 0 Flow 41
 [   20.257169] [21:32:56.517187][dhd][wlan]DHCP REQUEST[REQUEST][wlan0] [TX] - TX_PKTHASH:0x0 TX_PKT_FATE:N/A
 [   20.264180] [21:32:56.524197][dhd][wlan]DHCP REQUEST[REQUEST][wlan0] [TX] - TX_PKTHASH:0x0 TX_PKT_FATE:TX_PKT_FATE_ACKED

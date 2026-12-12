@@ -250,7 +250,7 @@ ldo3 { phandle = <0x356>; }   ldo3-supply = <0x356>;   (строка 17156)
 
 ## 6. Связанные документы
 
-- `MOGEN-TRUE/09-GPU.md` — разделы 8.1-8.4 (новые)
-- `MOGEN-TRUE/13-DEVICES.md` — разделы 3 и 8 (обновлены)
+- `MOGEN-TRUE/RU/09-GPU.md` — разделы 8.1-8.4 (новые)
+- `MOGEN-TRUE/RU/13-DEVICES.md` — разделы 3 и 8 (обновлены)
 - `<local>/MOGEN-OS/research/gpu/native/kbase_native_probe.c`
 - `<local>/MOGEN-OS/dist/gpu/` — драйвер, ICD-манифест, проба

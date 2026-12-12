@@ -39,7 +39,7 @@
 > (`raven/ramdisk_new/`, `/tmp/`, `/root/` on the phone). In the current repository
 > they moved: the init source is `init/mog1.c`, the module is `kernel-mods/wdt_disable/`,
 > the documents are `MOGEN-TRUE/`. The `/tmp` directory is tmpfs, and the files from there
-> did not survive. Path mapping: `MOVES.tsv`.
+> did not survive. Path mapping: `(см. (удалён) — удалён из публикации)`.
 >
 > Also, the `init.c` from this chronology is **not** the current MOG-1. It is an
 > earlier program (1964 lines, overlay + heartbeat), its archive is in

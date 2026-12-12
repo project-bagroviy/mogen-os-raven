@@ -1367,8 +1367,11 @@ static int try_mount_userdata(const char *devpath)
 
 /* ---------- provisioning for the Debian root ---------- */
 
-#define ROOT_PUBKEY \
-    "ssh-ed25519 AAAA_REPLACE_WITH_YOUR_OWN_PUBLIC_KEY_HERE root@mogen\n"
+/* ROOT_PUBKEY — публичный SSH-ключ для root-входа. ОСТАВЛЕН ПУСТЫМ: это
+ * legacy-файл, заполняется только при пересборке владельцем. Не задавайте
+ * мусорный плейсхолдер — он записывался бы в authorized_keys как невалидный
+ * ключ. Если ключ не задан, authorized_keys не создаётся (см. ниже). */
+#define ROOT_PUBKEY ""
 
 /* write files into the freshly mounted Debian root before switch_root:
  *   - /root/.ssh/authorized_keys — root SSH login over the USB link
@@ -1475,8 +1478,10 @@ static void provision_newroot(void)
         "ConfigureWithoutCarrier=yes\n";
 
     mkdir_d("/newroot/root", 0700);
-    mkdir_d("/newroot/root/.ssh", 0700);
-    write_file("/newroot/root/.ssh/authorized_keys", ROOT_PUBKEY, 0600);
+    if (ROOT_PUBKEY[0]) {
+        mkdir_d("/newroot/root/.ssh", 0700);
+        write_file("/newroot/root/.ssh/authorized_keys", ROOT_PUBKEY, 0600);
+    }
 
     mkdir_d("/newroot/etc/systemd/network", 0755);
     write_file("/newroot/etc/systemd/network/10-usb.network", netcfg, 0644);

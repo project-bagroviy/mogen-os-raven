@@ -73,7 +73,8 @@ static int get_pct(void){
     return (b>0&&m>0)? b*100/m : 10;
 }
 static void set_pct(int p){
-    if(p<1) p=1; if(p>100) p=100;
+    if (p < 1) p = 1;
+    if (p > 100) p = 100;
     int m=rd(BL"/max_brightness"); if(m<=0) m=3152;
     int v=m*p/100; if(v<1) v=1;
     wr(BL"/brightness",v); wr(PCTF,p);
