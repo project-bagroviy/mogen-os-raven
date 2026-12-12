@@ -94,7 +94,7 @@ phoc (сервер)   — экспортирует globals через wlroots
 | Сеть до хоста (usb0) отвалилась | `ip link` нет usb0 | см. док-17: поднять 192.168.7.1 + NAT (нужен sudo) |
 | Телефон в fastboot | `fastboot devices` непустой | `fastboot reboot` (НЕ flash) |
 | gitlab.gnome.org auth | clone «could not read Username» | GIT_TERMINAL_PROMPT=0 / зеркало / понизить dep |
-| phoc умер при ребуте | `pgrep phoc` пусто | перезапуск: teamsid + env (док-17 §4) |
+| phoc завершился при ребуте | `pgrep phoc` пусто | перезапуск: teamsid + env (док-17 §4) |
 | vulkan не matched после ребута | лог «Could not match drm» | патч vulkan.c уже есть (панель светилась) — перепроверить не перезатёрт |
 
 ---

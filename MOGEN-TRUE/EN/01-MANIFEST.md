@@ -294,9 +294,12 @@ first-stage init. A static `aarch64` binary with zero external dependencies.
 > `boot_a`**. In `boot_a` (`/dev/sda21`, md5 `785e52a6535416ba93e3ca2aaf472a58`)
 > there is a stock Google image: `kernel` 16 539 882 B + `ramdisk` 497 900 B, and
 > the ramdisk holds an Android/KernelSU `init` at **603 008** B and `kernelsu.ko`
-> — not MOG-1. So the runtime comes from `vendor_boot_a` (`/dev/sda19`,
-> md5 `a17cbe84aca2b419ca977497fd40b305`, stock). The structure of that
-> `vendor_boot` is non-standard; the exact build path is not established.
+> — not MOG-1. The primary candidate for the runtime source is `vendor_boot_a`
+> (`/dev/sda19`, md5 `a17cbe84aca2b419ca977497fd40b305`, stock), but this is a
+> **[HYPOTHESIS]**: the `vendor_boot` structure is non-standard (v4 header, empty
+> fragment table, ramdisk not starting with LZ4), and the exact build path is
+> **not established**. See `06-PID1-PATH.md`, "Boot path: established / not
+> established".
 
 > **Important.** Previously there was a different init — `init.c` at 1964 lines
 > (61 KB), built around an overlay root (tmpfs on top, image below), with a
@@ -340,6 +343,16 @@ combined into one table historically; some of them describe paths that are not
 used in the current configuration.
 
 ## How MOG-1 gets into boot
+
+> ⚠️ **IMPORTANT (contradiction, stated honestly):** What follows is the
+> **theoretical scheme** ("`/init` from `boot.img`"), as originally designed. But
+> the **actual partition check** (see `06-PID1-PATH.md`, "Boot path: established /
+> not established", and `12-BACKUPS.md`) showed that `boot_a` holds a STOCK Google
+> Android 16 + KernelSU image, **MOG-1 is NOT there**. The runtime is presumed to
+> come from `vendor_boot_a`, whose structure is non-standard, and **the exact boot
+> path of MOG-1 is not established**. Read the scheme below (and the "What exactly
+> is flashed" section) as a description of the mechanism and intent, not as the
+> current state of the device.
 
 The kernel runs `/init` from the `boot.img` ramdisk. It is the very first process
 in userspace — PID 1. We replace this file with our binary, rebuild `boot.img`
@@ -799,7 +812,7 @@ On the phone (partition sda27, survives reboot):
 The clock (`/usr/local/bin/clock`) was removed on 28 November; backup —
 `/root/mogen-clock-backup.tar.gz`.
 
-The terminal source (`term_v8.c`) is **lost**: it lived in `/tmp/drmtest/`, and
+The terminal source (`term_v8.c`) is **lost**: it was located in `/tmp/drmtest/`, and
 `/tmp` is tmpfs. Only the built `term_final` remains. See `MOVES.tsv`.
 
 ## Recovery

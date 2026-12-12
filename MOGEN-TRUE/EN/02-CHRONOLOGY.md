@@ -166,7 +166,7 @@ which ramdisk was loading at the panic moment.
 **The main find of the evening.** The staging-ramdisk has a `/persist` directory. So
 `open("/persist/mogged_init.log")` in init **successfully created a file in RAMFS**,
 `init_log()` instantly reported success, while the real partition never mounted. The
-log lived in memory and died on reboot.
+log resided in RAMFS and was lost on reboot.
 
 Hence the rule still in force: `/persist` must not be written from the initramfs
 without an explicit check that it is a block device, not an in-memory directory.
@@ -210,7 +210,7 @@ but because the bootloader's AP watchdog (**~4 seconds**) is fed by no one until
 ACPM driver (`gs_acpm`) comes up.
 
 In the first working attempt the modules loaded in 0.2–0.3 s, ACPM came up in time,
-the kernel lived 10.5 s. Then we started spending 3.7 s on persist-retries **before**
+the kernel ran 10.5 s before the reset. Then we started spending 3.7 s on persist-retries **before**
 the modules — ACPM didn't make it, and the reset came at ~4 s with any module set.
 
 Fix: cut `init_log()` from 8 retries to 2, load the modules right away. The modules
@@ -368,7 +368,7 @@ fastboot --set-active=a && fastboot reboot
 | `boot_hb.img` | 11 | return to fastboot in ~75–105 s |
 | `boot_hb_dbg.img` | 2 | same |
 
-The same thing every time. **Key fact:** the image died in 75–105 seconds — long
+The same thing every time. **Key fact:** the image reset in 75–105 seconds — long
 before any UFS stall. So the barrier was before UFS.
 
 Hence the working hypothesis: remove UFS from the boot path entirely. It couldn't be
@@ -446,8 +446,8 @@ tmpfs, unpacks `alpine.tar.gz` (Alpine 3.24.4 + openssh-server + bash) and does
 | 1 | 19:59:37 | 20:14 | USB didn't come up |
 | 2 (+ telnet, log mirror) | 20:30:52 | 20:45:52 | USB didn't come up |
 
-**Main observation:** both times the phone lived the full **900 seconds** without a
-reset. Previous builds died in 75–105 s. So the barrier that killed the boot was
+**Main observation:** both times the phone ran the full **900 seconds** without a
+reset. Previous builds reset in 75–105 s. So the barrier that interrupted the boot was
 bypassed — but there is no USB gadget: no `usb0`, no `ttyACM0`, no `adb`, no
 `fastboot`.
 

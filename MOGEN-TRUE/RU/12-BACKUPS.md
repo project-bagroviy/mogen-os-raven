@@ -262,7 +262,7 @@ fastboot flash vbmeta_a       kt1/out/vbm_DEB.img
 |---|---|---|---|---|
 | boot_a | `/dev/sda21` | 64 МиБ | `785e52a6535416ba93e3ca2aaf472a58` | **стоковый Google Android 16 (BP3A.250905.014) + KernelSU** (`Hello, KernelSU!`, `kernelsu.ko`). MOG-1 НЕТ. |
 | vendor_boot_a | `/dev/sda19` | 64 МиБ | `a17cbe84aca2b419ca977497fd40b305` | **стоковый Android vendor_boot** (`VNDRBOOT`, init-скрипты Android). MOG-1 НЕТ. |
-| sda17 | 1 МиБ | — | не boot_b (boot_b долен быть 64 МиБ) |
+| sda17 | 1 МиБ | — | не boot_b (boot_b должен быть 64 МиБ) |
 
 **ВЫВОД:** MOG-1 **физически ОТСУТСТВУЕТ** и в `boot_a`, и в `vendor_boot_a`.
 Обе версии доков («boot.img → /init = MOG-1» и «MOG-1 в vendor_boot как обёртка

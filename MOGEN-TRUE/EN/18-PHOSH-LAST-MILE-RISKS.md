@@ -112,7 +112,7 @@ Still needed: **libfeedback ≥0.2** (Debian 12 = 0.0.3) → the only blocker.
 | Network to the host (usb0) dropped | `ip link` has no usb0 | see doc-17: bring up 192.168.7.1 + NAT (needs sudo) |
 | Phone in fastboot | `fastboot devices` non-empty | `fastboot reboot` (NOT flash) |
 | gitlab.gnome.org auth | clone "could not read Username" | GIT_TERMINAL_PROMPT=0 / mirror / lower the dep |
-| phoc died at reboot | `pgrep phoc` empty | restart: setsid + env (doc-17 §4) |
+| phoc exited at reboot | `pgrep phoc` empty | restart: setsid + env (doc-17 §4) |
 | vulkan not matched after reboot | log "Could not match drm" | the vulkan.c patch is already there (the panel lit up) — check it wasn't overwritten |
 
 ---

@@ -44,36 +44,41 @@ ssh root@192.168.7.2
 
 # How it works
 
-## The kernel runs /init from boot.img
+## Boot path: established / not established
 
-```
-PBL → bootloader → AVB → GKI 6.1.134 kernel → boot.img ramdisk → /init
-                                                                   ↓
-                                                             MOG-1 = PID 1
-```
+The general mechanism is unchanged: the kernel executes the first userspace
+process from the ramdisk and hands it PID 1 unconditionally. What exactly sits in
+the ramdisk on the current device is a separate question; the partition check
+below answers it.
 
-`/init` in the `boot.img` ramdisk is the first process in userspace. The kernel
-hands it PID 1 unconditionally. It is enough to put our binary there.
+### Established
 
-## ACTUAL placement on the device (verified 2026-12-10)
+| Item | Fact |
+|---|---|
+| `boot_a` = `/dev/sda21`, 64 MiB | **stock Google + KernelSU** (md5 `785e52a6535416ba93e3ca2aaf472a58`). `kernel` 16 539 882 B + `ramdisk` 497 900 B, in the ramdisk Android/KernelSU `init` **603 008** B + `kernelsu.ko` + `ksu_config`. **NO MOG-1.** |
+| `vendor_boot_a` = `/dev/sda19`, 64 MiB | **stock** (md5 `a17cbe84aca2b419ca977497fd40b305`). `vendor_ramdisk` 32 423 742 B, `dtb` 535 818 B, `bootconfig` 108 B. **MOG-1 not identified.** |
+| `boot_b` = `/dev/sda17`, 1 MiB | `ANDROID!` hv3, `kernel` 789 952 B, `ramdisk` **0**. NO MOG-1. |
+| MOG-1 runs as PID 1 | captured: `/proc/1/comm` → `init`, `/proc/1/exe` dumped to `mog1-live` (md5 `fa3a742fc22bae87a4652cc87c307872`, 663 712 B) |
+| Debian on `sda27` | userdata, 110.3 GiB — Debian is placed here |
 
-The diagram above describes the **mechanism**, not the current contents of the
-partitions. A direct check of `/dev/sda21` and `/dev/sda19` showed otherwise:
+### Not established
 
-| Partition | md5 | What's inside | MOG-1? |
-|---|---|---|---|
-| `boot_a` = `/dev/sda21`, 64 MiB | `785e52a6535416ba93e3ca2aaf472a58` | `kernel` 16 539 882 B + `ramdisk` 497 900 B; in the ramdisk `init` **603 008** B + `kernelsu.ko` + `ksu_config` | **NO** — Android/KernelSU |
-| `vendor_boot_a` = `/dev/sda19`, 64 MiB | `a17cbe84aca2b419ca977497fd40b305` | stock Google, `vendor_ramdisk` 32 423 742 B, `dtb` 535 818 B, `bootconfig` 108 B | [HYPOTHESIS] the runtime comes from here |
-| `boot_b` = `/dev/sda17`, 1 MiB | `25fab419d0be198d1bccad625b236d95` | `ANDROID!` hv3, `kernel` 789 952 B, `ramdisk` **0** | NO |
-| `sda27` | — | userdata, 110.3 GiB — Debian lives here | — |
+The exact mechanism by which the ramdisk with MOG-1 gets into RAM is **not
+established**. The `vendor_boot_a` structure is non-standard: a v4 header, but the
+fragment table is empty, and the ramdisk does not start with LZ4. None of the
+checked partitions (`boot_a`, `vendor_boot_a`, `boot_b`) contains MOG-1, so the
+runtime is presumed to come from `vendor_boot_a` — but this is a **hypothesis**,
+not a fact.
 
-**Conclusion.** The claim "`/init` lives in `boot.img` → `boot_a`" is **false**
-for the current state: `boot_a` holds a stock Google image, MOG-1 is not there.
-At the same time `ls /init` on the running system gives *No such file* — the
-file was unmounted together with the ramdisk.
+The diagram "GKI 6.1.134 kernel → boot.img ramdisk → /init → MOG-1 = PID 1"
+describes the **mechanism** of handing over PID 1, applicable to any ramdisk; it
+does not assert that MOG-1 sits specifically in the `boot_a` of the current
+device.
 
-**Where MOG-1 actually is and how to capture it.** It runs as PID 1, but it is
-not on disk; it is only reachable through the process image:
+## How to capture MOG-1 (it is not on disk)
+
+MOG-1 runs as PID 1, but it is not on disk; it is only reachable through the
+process image:
 
 ```bash
 cat /proc/1/exe > mog1-live
@@ -85,10 +90,6 @@ Copy: `init/mog1-live-fa3a742f` in the repository, description —
 `init/MOG1-LIVE-README.md`. This is the **verified working** binary (the system
 stayed up 4+ hours), and it **does not match** the `init/mog1` build (md5
 `7eaa38f2…`) — details in `01-MANIFEST.md`, section "What MOG-1 is".
-
-Remaining uncertainty: the `vendor_boot_a` structure is non-standard (v4 header,
-but the fragment table is empty, the ramdisk does not start with LZ4). The exact
-path by which MOG-1 gets into RAM is **not established**.
 
 ## What MOG-1 does
 
@@ -180,7 +181,7 @@ it resolves into the initramfs root, not `/newroot`, so the check
 > itself: PID 1 stays ours, and `sshd`, `mogen-boot.sh`, and `mogen-display` are
 > forked directly. The symlink here is a measurement trap, not a launch path.
 
-## Barrier: sshd died after one connection
+## Barrier: sshd exited after one connection
 
 `sshd -D -e -d` — the `-d` (debug) flag handles one connection and exits.
 
@@ -202,10 +203,12 @@ Mounting `/newroot/proc` before `MS_MOVE` did not survive `switch_root`.
 | 2 | "incremental A→B, 70–80%" | partially, via a different path |
 | 3 | "full MOG-1 without handover, 10–15%" | **works** |
 | 4 | "system/super partition, 10–20%" | NO, not needed |
-| 5 | **"own `boot.img`, <5%"** | **THIS IS WHAT WORKED** |
+| 5 | **"own `boot.img`, <5%"** | **historically this path did yield PID 1** (see "Boot path" above) |
 
-The "<5%" prediction for the `boot.img` approach turned out to be completely
-wrong — it was the only path that gave a clean PID 1.
+The "<5%" probability estimate for the own-ramdisk approach was too low: placing
+MOG-1 in the ramdisk was the path that led to a clean PID 1. The current partition
+contents (`boot_a` = stock) are described in the "Boot path: established / not
+established" section.
 
 ---
 

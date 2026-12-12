@@ -8,7 +8,7 @@
 > screen) remains as a separate mode, switched by `mogen-display`.
 >
 > **Important:** the `raven-console` channel (entering commands from the laptop
-> into the `bash` visible on the phone screen) **no longer works**. It lived in
+> into the `bash` visible on the phone screen) **no longer works**. It existed in
 > the era when the terminal was on the screen; with the arrival of Phosh it lost
 > its meaning and is not supported. Control is now via SSH.
 >
@@ -862,7 +862,7 @@ host-tools/mogen-status.sh     status dashboard over SSH
 `raven-console` remains in `host-tools/`, but is **not used** — the terminal input
 channel does not work (see §1 and §2.7).
 
-> **The terminal source is lost.** `term_v8.c` lived in `/tmp/drmtest/`, and `/tmp`
+> **The terminal source is lost.** `term_v8.c` was located in `/tmp/drmtest/`, and `/tmp`
 > is tmpfs: after reboot nothing remained of it. Only the built `term_final` binary
 > survived (598 KB, on the phone in `/usr/local/bin/`). It cannot be recovered
 > verbatim; the logic is described in §5 and §2.5–2.9 of this document, which is

@@ -7,7 +7,8 @@
 # → avbtool add_hash_footer (ровно 64 МБ).
 #
 # Использование:
-#   ./build/build-boot.sh --kernel <path/to/kernel> --modules <dir> [--out <path>]
+#   ./build/build-boot.sh --kernel <path/to/kernel> --modules <dir> \
+#                         [--out <path>] [--os-version <A.B.C>]
 #
 # По умолчанию берёт:
 #   kernel  raven/unpacked/boot/kernel (распакованный стоковый)
@@ -25,15 +26,20 @@ KERNEL=""
 MODULES=""
 OUT=""
 WORK=""
+# Android 16 (Raven стоковый) — значение по умолчанию; переопределяется
+# --os-version. Формат A.B.C (mkbootimg --os_version принимает a.b.c, где
+# a=major<<14 | b=minor<<7 | c=patch — передаём строкой "16.0.0").
+OS_VERSION="16.0.0"
 
 usage() { sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --kernel)  KERNEL="$2";  shift 2 ;;
-    --modules) MODULES="$2"; shift 2 ;;
-    --out)     OUT="$2";     shift 2 ;;
-    -h|--help) usage 0 ;;
+    --kernel)     KERNEL="$2";     shift 2 ;;
+    --modules)    MODULES="$2";    shift 2 ;;
+    --out)        OUT="$2";        shift 2 ;;
+    --os-version) OS_VERSION="$2"; shift 2 ;;
+    -h|--help)    usage 0 ;;
     *) echo "неизвестный аргумент: $1" >&2; usage 1 ;;
   esac
 done
@@ -118,7 +124,7 @@ mkbootimg \
   --ramdisk "$WORK/ramdisk.lz4" \
   --header_version "$HEADER_VERSION" \
   --pagesize 4096 \
-  --os_version 14.0.0 \
+  --os_version "$OS_VERSION" \
   --os_patch_level 2025-01 \
   --output "$IMG"
 

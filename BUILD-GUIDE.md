@@ -15,12 +15,58 @@
 - Кросстулчейн aarch64 (напр. `aarch64-linux-gnu-gcc`).
 - Дерево ядра GKI на коммите `3c6d0251e1fb` (SUBLEVEL=134) — для `make wdt`.
 
-Установка тулов (Debian):
+### Полный список внешних зависимостей (одна команда на Debian)
 
 ```bash
-apt-get install -y gcc-aarch64-linux-gnu cpio lz4 fastboot
-# mkbootimg и avbtool — из AOSP (system/tools/mkbootimg, external/avb)
+# --- инструменты сборки/упаковки (native host) ---
+apt-get install -y gcc-aarch64-linux-gnu cpio lz4 fastboot wayland-scanner
+
+# --- aarch64 dev-заголовки/библиотеки (multiarch :arm64) ---
+dpkg --add-architecture arm64 && apt-get update
+apt-get install -y libdrm-dev:arm64 libpng-dev:arm64 libwayland-dev:arm64
 ```
+
+> `mkbootimg` и `avbtool` — части AOSP, в apt их нет. Ставятся из исходников
+> AOSP: `mkbootimg` → `system/tools/mkbootimg`, `avbtool` → `external/avb`
+> (Python-скрипт). Пути к уже собранным `mkbootimg`/`avbtool` добавить в `PATH`.
+
+| Инструмент | Зачем | Как установить (Debian/APT) |
+|---|---|---|
+| `mkbootimg` | собрать boot.img (header v4) | AOSP `system/tools/mkbootimg` (сборка из исходников) |
+| `avbtool` | AVB-подпись `add_hash_footer` | AOSP `external/avb` (Python, из исходников) |
+| `cpio` | упаковка ramdisk | `apt-get install -y cpio` |
+| `lz4` | сжатие ramdisk | `apt-get install -y lz4` |
+| `fastboot` | прошивка/верификация | `apt-get install -y fastboot` |
+| `gcc-aarch64-linux-gnu` | кросс-компиляция aarch64 | `apt-get install -y gcc-aarch64-linux-gnu` |
+| `libdrm-dev:arm64` | `make term` (`xf86drm.h`, `libdrm.so`) | `dpkg --add-architecture arm64; apt-get install -y libdrm-dev:arm64` |
+| `libpng-dev:arm64` | `make phosh-tools` (`png.h`, `-lpng`) | `apt-get install -y libpng-dev:arm64` |
+| `libwayland-dev:arm64` | `make phosh-tools` (`wayland-client.h`) | `apt-get install -y libwayland-dev:arm64` |
+| `wayland-scanner` | генерация wlr-protocol заголовков | `apt-get install -y wayland-scanner` |
+| `wlr-protocols` | XML-протоколы wlroots для `mogen-inject` | собрать из `wlroots` (`protocol/wlr-*-protocol.xml`) |
+
+### Генерация wlr-protocol заголовков (для `make phosh-tools`)
+
+`mogen-inject` подключает `wlr-virtual-pointer-unstable-v1-client-protocol.h` и
+`zwp-virtual-keyboard-unstable-v1-client-protocol.h`. Эти заголовки в git не
+лежат (генерируются), их нужно получить из исходников wlroots:
+
+```bash
+# в каталоге исходников wlroots есть protocol/*.xml
+WLR=/path/to/wlroots/protocol          # напр. <local>/wlroots/protocol
+OUT=display/phosh
+wayland-scanner client-header "$WLR/wlr-virtual-pointer-unstable-v1.xml" \
+  "$OUT/wlr-virtual-pointer-unstable-v1-client-protocol.h"
+wayland-scanner private-code "$WLR/wlr-virtual-pointer-unstable-v1.xml" \
+  "$OUT/wlr-virtual-pointer-unstable-v1-protocol.c"
+wayland-scanner client-header "$WLR/zwp-virtual-keyboard-unstable-v1.xml" \
+  "$OUT/zwp-virtual-keyboard-unstable-v1-client-protocol.h"
+wayland-scanner private-code "$WLR/zwp-virtual-keyboard-unstable-v1.xml" \
+  "$OUT/zwp-virtual-keyboard-unstable-v1-protocol.c"
+```
+
+`zwp-virtual-keyboard-unstable-v1.xml` лежит в `wayland-protocols`
+(`unstable/`), пакет `wayland-protocols` ставится как зависимость.
+Без этих заголовков `make phosh-tools` останавливается с понятной ошибкой.
 
 ---
 
@@ -62,9 +108,12 @@ make wdt KDIR=/path/to/gki-kernel-tree   # kernel-mods/wdt_disable/wdt_disable.k
 make term          # -> display/term (из term_v8_recovered.c, ~80% логики)
 ```
 
-Требует `libdrm-dev` (заголовки `xf86drm.h`, `drm/drm.h`). Исходник `term_v8.c`
-утрачен (жил в /tmp); `term_v8_recovered.c` — реконструкция ~80% функционала.
-Точный «эталонный» бинарь не воспроизводится — используйте реконструкцию.
+Требует **aarch64** `libdrm-dev` (`xf86drm.h`, `xf86drmMode.h`, `libdrm.so`) —
+ставить как `libdrm-dev:arm64` (multiarch). Без него `make term` падает с
+понятной ошибкой «нет aarch64 libdrm-dev», а не «undefined reference».
+Исходник `term_v8.c` утрачен (жил в /tmp); `term_v8_recovered.c` — реконструкция
+~80% функционала. Точный «эталонный» бинарь не воспроизводится — используйте
+реконструкцию.
 
 ---
 
@@ -76,7 +125,12 @@ make boot-img \
   MODULES=/path/to/raven/out/lib/modules
 ```
 
-Либо напрямую: `./build/build-boot.sh --kernel <kernel> --modules <moddir>`.
+Либо напрямую:
+`./build/build-boot.sh --kernel <kernel> --modules <moddir> [--os-version <A.B.C>]`.
+
+`make boot-img` пробрасывает `KERNEL=`/`MODULES=` в скрипт как
+`--kernel`/`--modules`. Значение по умолчанию `--os-version` — `16.0.0`
+(Android 16, стоковый Raven); переопределяется флагом `--os-version`.
 
 Скрипт делает: ramdisk (init + wdt_disable.ko + term + модули) → cpio+lz4 →
 `mkbootimg` (header v4, страница 4096) → `avbtool add_hash_footer` (sha256, ровно

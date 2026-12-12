@@ -32,6 +32,15 @@ rootfs-overlay/usr/local/bin/rb2
 rootfs-overlay/usr/local/bin/term_final
 rootfs-overlay/usr/local/bin/term_v2
 
+# --- host-tools: скомпилированные ELF (исходники *.c и *.sh в git) ----------
+host-tools/mogen-blit
+host-tools/mogen-ctouch
+host-tools/mogen-hw
+host-tools/mogen-keys
+host-tools/mogen-reboot
+host-tools/mogen-touch
+host-tools/rb2
+
 # --- init: скомпилированные бинари MOG-1 ------------------------------------
 # Важно: mog1.c НЕ игнорируется (это исходник). Игнорируем только бинари.
 init/mog1
@@ -41,7 +50,7 @@ init/mog1-*
 # --- Секреты и ключи --------------------------------------------------------
 .env
 .env.*
-*key*
+*.key
 *.pem
 *.crt
 *.cer

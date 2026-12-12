@@ -54,18 +54,33 @@ wdt:
 # Исходник term_v8.c был утрачен (жил в /tmp), восстановлен из бинаря term_final
 # реверсом (~80% логики) — см. rootfs-overlay/usr/local/bin/term_v8_recovered.c
 # и MOGEN-TRUE/RU/08-CONSOLE.md.
+#
+# term собирается КРОСС-компилятором (aarch64) и линкуется с libdrm
+# (drmModeGetResources/drmModeAddFB/drmModeSetCrtc). В кросс-сисруте нужны
+# dev-заголовки для aarch64: xf86drm.h, xf86drmMode.h и libdrm.so — иначе
+# компиляция/линковка упадут с нечитаемой ошибкой. Проверяем ДО сборки.
 TERM_SRC := rootfs-overlay/usr/local/bin/term_v8_recovered.c
+
+DRM_H_OK := $(shell echo '#include <xf86drm.h>' | $(CC_TERM) -E - >/dev/null 2>&1 && echo 1)
 
 term: display/term
 
 display/term: $(TERM_SRC)
+	@if [ "$(DRM_H_OK)" != "1" ]; then \
+		echo "ОШИБКА: нет aarch64 libdrm-dev в кросс-сисруте (xf86drm.h не найден)." >&2; \
+		echo "Установите: apt-get install -y libdrm-dev:arm64  (Debian, multiarch)" >&2; \
+		echo "или соберите с sysroot, где есть xf86drm.h/xf86drmMode.h + libdrm.so." >&2; \
+		exit 1; \
+	fi
 	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $< -ldrm
 	@echo "  term собран из восстановленного term_v8_recovered.c (НЕ дословно)."
 
 # --- host-tools (утилиты управления) ----------------------------------------
 # Исходники в host-tools/*.c. Собравший любую утилиту получает бинарь легально.
+# Утилиты (mogen-keys/mogen-hw/…) обращаются к DRM только сырыми ioctl —
+# libdrm им не нужен, поэтому -ldrm здесь НЕ используется.
 host-tools/%: host-tools/%.c
-	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $< -ldrm
+	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $<
 
 keys: host-tools/mogen-keys
 hw:   host-tools/mogen-hw
@@ -74,17 +89,36 @@ reboot-tool: host-tools/mogen-reboot
 rb2:   host-tools/rb2
 
 # --- стек Phosh --------------------------------------------------------------
+# mogen-phosh линкуется с libpng (-lpng) — нужны aarch64 libpng-dev.
+# mogen-inject линкуется с wayland-client и wlr-протоколами
+# (wlr-virtual-pointer-unstable-v1, zwp-virtual-keyboard-unstable-v1) — нужны
+# aarch64 libwayland-dev и сгенерированные wlr-protocols. Проверяем ДО сборки.
+PNG_H_OK := $(shell echo '#include <png.h>' | $(CC_TERM) -E - >/dev/null 2>&1 && echo 1)
+
 phosh-tools: display/phosh/mogen-phosh display/phosh/mogen-inject
 
 display/phosh/mogen-phosh: display/phosh/mogen-phosh.c
+	@if [ "$(PNG_H_OK)" != "1" ]; then \
+		echo "ОШИБКА: нет aarch64 libpng-dev в кросс-сисруте (png.h не найден)." >&2; \
+		echo "Установите: apt-get install -y libpng-dev:arm64  (Debian, multiarch)" >&2; \
+		exit 1; \
+	fi
 	$(CC_TERM) $(CFLAGS) -o $@ $< -lpng -ldrm
 
 display/phosh/mogen-inject: display/phosh/mogen-inject.c
-	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $<
+	@if [ ! -f display/phosh/wlr-virtual-pointer-unstable-v1-client-protocol.h ] || \
+	    [ ! -f display/phosh/zwp-virtual-keyboard-unstable-v1-client-protocol.h ]; then \
+		echo "ОШИБКА: нет сгенерированных wlr-protocol заголовков (*-client-protocol.h)." >&2; \
+		echo "Сгенерируйте через wayland-scanner из wlr-protocols/xdg (см. BUILD-GUIDE §depswlr)." >&2; \
+		exit 1; \
+	fi
+	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $< -lwayland-client
 
 # --- образ -------------------------------------------------------------------
+# Принимает KERNEL= и MODULES=, пробрасывает в build-boot.sh как
+# --kernel/--modules. Без них скрипт берёт значения по умолчанию (raven/...).
 boot-img:
-	./build/build-boot.sh
+	./build/build-boot.sh $(if $(KERNEL),--kernel "$(KERNEL)") $(if $(MODULES),--modules "$(MODULES)")
 
 clean:
 	rm -f init/mog1 display/term display/phosh/mogen-phosh display/phosh/mogen-inject
