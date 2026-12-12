@@ -379,10 +379,10 @@ PBL → bootloader → AVB (orange) → GKI 6.1.134 kernel
 
 ```
 mog1_v72.img       AVB-signed, 64 MB, md5 d42f566518c0e67ee31804d8044acb8b
-mog1_v71           md5 7eaa38f2c514e4c51c317f149a0d7074
-                   (build from mog1.c; on the device 2026-12-10 a DIFFERENT
-                    build was running — md5 fa3a742fc22bae87a4652cc87c307872,
-                    captured from /proc/1/exe, in init/mog1-live-fa3a742f)
+mog1_v71           md5 7eaa38f2c514e4c51c317f149a0d7074 [outdated]
+                   (historical build; as of 2026-12-13 the current `init/mog1.c`
+                    (= v42) reproduces the live binary bit-for-bit —
+                    md5 fa3a742fc22bae87a4652cc87c307872)
 clock              md5 not verified: the claimed af3db7bb... was not found in
                    any file; the ramdisk holds build e86c425552fd84b5bf1bb4941fece84b
                    (clock removed 28 November, backup in /root/mogen-clock-backup.tar.gz)

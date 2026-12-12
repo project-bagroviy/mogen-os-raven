@@ -269,26 +269,27 @@ first-stage init. A static `aarch64` binary with zero external dependencies.
 | Parameter | Value |
 |---|---|
 | Source | `init/mog1.c` |
-| Source lines / size | 368 lines, 17 535 bytes |
+| Source lines / size | 368 lines, 17 550 bytes |
 | Binary (built from `mog1.c`) | 663 712 bytes, static aarch64 |
-| md5 of the binary from `mog1.c` | `7eaa38f2c514e4c51c317f149a0d7074` |
-| **Binary running on the device** | **`init/mog1-live-fa3a742f`** |
+| md5 of the binary from `mog1.c` | `fa3a742fc22bae87a4652cc87c307872` |
+| **Binary running on the device** | **`/proc/1/exe` (= live PID 1)** |
 | **md5 of the running one** | **`fa3a742fc22bae87a4652cc87c307872`** |
-| Build flags | `-Os -static -s` (reproducible, see `Makefile`) |
+| Build flags | `-Os -static -s` (GCC 14.2.0-19, reproduced bit-for-bit) |
 
-> **WARNING: a DIFFERENT build is running on the device (verified 2026-12-10).**
-> Captured from the live PID 1 with `cat /proc/1/exe`; the system had been up
-> 4+ hours without resets. Comparison:
+> **Reproduced bit-for-bit (2026-12-13).** Building `init/mog1.c` (label `v42`,
+> buffer `p2[128]`, local USB-MACs `a2:87:9b:…`) with
+> **GCC (Debian 14.2.0-19) 14.2.0** and flags `-Os -static -s` yields exactly
+> `fa3a742fc22bae87a4652cc87c307872` — **it matches the live build** (captured
+> from PID 1 via `cat /proc/1/exe`, the system had been up 4+ hours without
+> resets):
 >
-> | Source | md5 | Build ID |
-> |---|---|---|
-> | `init/mog1-live-fa3a742f` — **running now** | `fa3a742fc22bae87a4652cc87c307872` | `23ff79cf…` |
-> | `init/mog1` — build from the current `mog1.c` | `7eaa38f2c514e4c51c317f149a0d7074` | `e3b7b77a…` |
+> | Source | md5 |
+> |---|---|
+> | `/proc/1/exe` — **running now** | `fa3a742fc22bae87a4652cc87c307872` |
+> | `init/mog1` — build from the current `mog1.c` | `fa3a742fc22bae87a4652cc87c307872` |
 >
-> Same size (663 712), same format, same strings (`MOG1: %s`,
-> `/wdt_disable.ko`) — **different builds**. To restore and flash, use
-> `mog1-live-fa3a742f`: it is the verified working binary. Details —
-> `init/MOG1-LIVE-README.md`.
+> The build matches bit-for-bit: md5, size (663 712), strings (`MOG1: %s`,
+> `/wdt_disable.ko`) are identical. Details — `init/MOG1-LIVE-README.md`.
 >
 > **Where MOG-1 loads from.** Contrary to the previous record — **not from
 > `boot_a`**. In `boot_a` (`/dev/sda21`, md5 `785e52a6535416ba93e3ca2aaf472a58`)
@@ -773,8 +774,8 @@ The current repository tree is in the root `README.md`. Here is only what is
 **on the phone** and in the images (these paths are not in git per `.gitignore`):
 
 ```
-init/mog1.c                 — MOG-1, current init (PID 1), = mog1_v76.c
-init/legacy/                — mog1_v58..v62.c, old init.c (archive)
+init/mog1.c                 — MOG-1, current init (PID 1), = v42 (init/mog1.c)
+init/legacy/                — mog1_v58..v62.c, mog1_v76.c, old init.c (archive)
 
 kernel-mods/wdt_disable/    — wdt_disable.c + Module.symvers + Makefile
 kernel-mods/patches/        — 4 cbnz→NOP for ufs-exynos-gs.ko

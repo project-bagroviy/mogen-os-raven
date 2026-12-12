@@ -57,7 +57,7 @@ Details: `MOGEN-TRUE/EN/01-MANIFEST.md` and `MOGEN-TRUE/EN/07-BREAKTHROUGH.md`.
 
 | Directory | Contents |
 |---|---|
-| `init/` | MOG-1 source (`mog1.c` = `mog1_v76.c`), version archive in `legacy/` |
+| `init/` | MOG-1 source (`mog1.c` = v42), version archive in `legacy/` |
 | `kernel-mods/` | `wdt_disable` (SMC watchdog masking), `patches/` (FMP `cbnz→NOP`) |
 | `build/` | image build, flash verification, rollback, blob fetching |
 | `display/` | terminal (PTY + ANSI), mode switcher, Phosh stack |
@@ -125,8 +125,7 @@ was verified".
 4. Build and sign `boot.img` (`make boot-img`), flash it, run
    `build/verify-flash.sh`.
 
-Rules for agents and humans — (устав, не публикуется). Current orders — (приказы, не публикуются),
-decisions — (журнал решений, не публикуется), tasks — (приказы, не публикуются).
+Rules for agents and humans — the author's orders/charter are outside publication.
 
 ## License
 

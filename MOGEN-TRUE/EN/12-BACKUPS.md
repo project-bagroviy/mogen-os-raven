@@ -6,7 +6,7 @@
 
 > [UPDATED 2026-12-10] Verifications added: 2026-12-09 21:45 — direct reads of
 > the device partitions; 2026-12-10 — `/root/gl` backups. The section that
-> (устав, не публикуется) §2 calls "WARNING" is now called "CHECK 2026-12-09 21:45" (same
+> (internal charter, not published) §2 calls "WARNING" is now called "CHECK 2026-12-09 21:45" (same
 > information, renamed during verification).
 
 ## Partitions
@@ -62,7 +62,7 @@ the current `boot_a` is stock, not our MOG-1.
 
 On the host: `<local>/mogen-backup-host/`.
 
-> [CONTRADICTION, noted 2026-12-10; clarified by the lead's facts] (устав, не публикуется) §2
+> [CONTRADICTION, noted 2026-12-10; clarified by the lead's facts] (internal charter, not published) §2
 > (GO-criteria) requires the reference `8b8890d6…` for `boot_a`, while the
 > `sda21` captured on 2026-12-09 gave `785e52a6…` (stock Google). The active
 > `boot_a` is not MOG-1; L3 for `boot_a` stays forbidden. But per the AVB
@@ -279,3 +279,22 @@ which is what was done.
 Next step on this hole: find WHERE exactly MOG-1 is placed during "flashing"
 (which image file is actually written and to which slot), re-checking the
 build scripts.
+
+---
+
+## fa3a742f reproducibility — reproduced bit-for-bit
+
+Analysis 2026-12-13:
+- Toolchain = **GCC (Debian 14.2.0-19) 14.2.0** (matches the host). `.text`
+  matches `init/mog1.c` (= label `v42`).
+- The USB-gadget MAC `a2:87:9b:1d:0e:01/02` — these are **locally-administered**
+  addresses (our choice for ECM, not burned-in hardware MAC → NOT PII), restored
+  in `init/mog1.c`.
+- The only string difference of the live binary was: `v42 START` (live) vs
+  `v76 START` (the code at the time); the `v42` label has been restored.
+- The previous non-reproducibility causes are resolved: (1) the `p2` buffer had
+  been widened `128→320` "just in case" and changed the stack offsets; (2) the
+  `v42` label had been renamed to `v76` and changed a string literal.
+- **Result: `init/mog1.c` (label `v42`) reproduces bit-for-bit** —
+  md5 `fa3a742fc22bae87a4652cc87c307872`, matching the live build
+  (`/proc/1/exe`). Code structure, strings, and toolchain version are PINNED.

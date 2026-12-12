@@ -23,8 +23,8 @@
 | `rb2` | ✅ `host-tools/rb2.c` | собирать |
 | `term_final` (=term_v8) | ✅ `rootfs-overlay/usr/local/bin/term_v8_recovered.c` (~80%) | собирать |
 | `term_v2` | ❌ устаревшая итерация, заменена `term_final` | НЕ публиковать |
-| `init/mog1` | ✅ `init/mog1.c` (=v76) | собирать `make init` |
-| `init/mog1-live-fa3a742f` | ✅ `init/mog1.c` (снапшот live-деплоя) | НЕ публиковать (содержит скрабленные данные) |
+| `init/mog1` | ✅ `init/mog1.c` (=v42) | собирать `make init` |
+| `init/mog1-live-fa3a742f` | ✅ `init/mog1.c` (воспроизводится из `mog1.c` бит-в-бит) | НЕ публиковать (воспроизводится из исходника) |
 
 ## Чего здесь быть не должно
 

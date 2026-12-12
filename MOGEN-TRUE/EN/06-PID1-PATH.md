@@ -88,8 +88,8 @@ file mog1-live       # ELF 64-bit ARM aarch64, statically linked, stripped
 
 Copy: `init/mog1-live-fa3a742f` in the repository, description —
 `init/MOG1-LIVE-README.md`. This is the **verified working** binary (the system
-stayed up 4+ hours), and it **does not match** the `init/mog1` build (md5
-`7eaa38f2…`) — details in `01-MANIFEST.md`, section "What MOG-1 is".
+stayed up 4+ hours), and it **matches bit-for-bit** the `init/mog1` build (md5
+`fa3a742f…`) — details in `01-MANIFEST.md`, section "What MOG-1 is".
 
 ## What MOG-1 does
 
