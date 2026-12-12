@@ -282,6 +282,27 @@ build scripts.
 
 ---
 
+## [CHECK 2026-12-13 01:29, Debian] Toolchain + vendor_boot_a structure
+
+**Live PID 1 (MOG-1):**
+- `exe` md5 = `fa3a742fc22bae87a4652cc87c307872`
+- BuildID = `23ff79cffeb694b2b2318af4d9888aa6208163a6`
+- **Toolchain = GCC (Debian 14.2.0-19) 14.2.0** (from `.comment` section) — version PINNED.
+
+**vendor_boot_a (`/dev/sda19`, md5 `a17cbe84…`):**
+- Signature `VNDRBOOT`, header version = 4 (`04 00 00 00`).
+- Immediately after the header (offset 0x10) comes **bootconfig** (cmdline:
+  `fips140.load_sequential=1 … bootconfig`), NOT the standard v4 fragment table.
+- Inside there are `LZ4` markers (ramdisk LZ4-compressed), but the ramdisk is
+  not at standard v4 placement.
+- **Confirms**: vendor_boot_a structure is non-standard (bootconfig-without-table),
+  so the exact MOG-1 load path remains unresolved — but toolchain and format
+  markers are now pinned.
+
+Battery at check time: 75%.
+
+---
+
 ## fa3a742f reproducibility — reproduced bit-for-bit
 
 Analysis 2026-12-13:
