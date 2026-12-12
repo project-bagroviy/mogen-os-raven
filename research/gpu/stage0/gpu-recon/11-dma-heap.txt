@@ -1,0 +1,19 @@
+=== 11. dma-heap/ion ===
+/dev/dma_heap:
+total 0
+crw-r--r-- 1 root root 248, 15 Nov 28 02:45 aaudio_capture_heap
+crw-r--r-- 1 root root 248, 14 Nov 28 02:45 aaudio_playback_heap
+crw-r--r-- 1 root root 248,  3 Nov 28 02:45 faceauth_tpu-secure
+crw-r--r-- 1 root root 248,  6 Nov 28 02:45 famodel-secure
+crw-r--r-- 1 root root 248,  5 Nov 28 02:45 faprev-secure
+crw-r--r-- 1 root root 248,  4 Nov 28 02:45 farawimg-secure
+crw-r--r-- 1 root root 248,  8 Nov 28 02:45 mfc_fw-secure
+crw-r--r-- 1 root root 248, 13 Nov 28 02:45 sensor_direct_heap
+crw-r--r-- 1 root root 248,  9 Nov 28 02:45 system
+crw-r--r-- 1 root root 248, 10 Nov 28 02:45 system-uncached
+crw-r--r-- 1 root root 248,  7 Nov 28 02:45 tui-secure
+crw-r--r-- 1 root root 248,  1 Nov 28 02:45 vframe-secure
+crw-r--r-- 1 root root 248, 11 Nov 28 02:45 video_system
+crw-r--r-- 1 root root 248, 12 Nov 28 02:45 video_system-uncached
+crw-r--r-- 1 root root 248,  2 Nov 28 02:45 vscaler-secure
+crw-r--r-- 1 root root 248,  0 Nov 28 02:45 vstream-secure

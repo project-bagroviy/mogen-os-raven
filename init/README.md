@@ -1,0 +1,64 @@
+# init/ — MOG-1
+
+`mog1.c` — исходник MOG-1, нашего `init` на C. Исполняется ядром первым
+как **PID 1**. Статический aarch64, без внешних зависимостей.
+
+## Чем это отличается от старого `init.c`
+
+В `legacy/init.c` лежит **другая программа** — тоже `init`, тоже на C, но
+написанный в другой парадигме:
+
+| | `legacy/init.c` (~1964 строки) | `mog1.c` (текущий) |
+|---|---|---|
+| Задача | overlay-корень: tmpfs сверху, образ снизу; раздача ресурсов | прямой контроль: модули → watchdog → Debian на `sda27` |
+| Корень | overlay (Memory Overlay Governor) | `switch_root` + `chroot` в Debian |
+| Модули | `/lib/modules/modules.load` | 204 модуля с CRC из стоковых `.ko` |
+| Watchdog | кормление (`/dev/watchdog`) | маскировка через SMC `0x82000504` (не кормление!) |
+| Сеть | `acm.usb0` + `ecm.usb0` | `ecm.usb0` → `usb0` 192.168.7.2 |
+| Экран | нет | запуск `term_final` / `mogen-display` |
+| Fallback | shell на `/dev/ttyGS0` | — |
+
+Название «Memory Overlay Governor» описывает **роль** в исходной задумке, а не
+текущую реализацию: сейчас это init, который доводит систему до Debian.
+
+## Сборка
+
+```bash
+make init
+```
+
+`init/mog1` — статический бинарь aarch64. В образ попадает как `/init`.
+
+## Архитектура (текущая)
+
+```
+1.  mknod /dev/{null,zero,random,kmsg,console,tty}
+2.  mount /proc, /sys
+3.  finit_module(/wdt_disable.ko)      → SMC 0x82000504 ×4, watchdog замаскирован
+4.  finit_module(204 модуля)           → UFS поднимается
+5.  mount sda3 (misc)                  → лог-канал
+6.  mount sda27 (Debian)               → /newroot
+7.  switch_root: chdir, MS_MOVE, chroot
+8.  mount proc/sys/run/devpts/shm/cgroup2 заново + devtmpfs на /dev
+9.  fork → execve(/usr/sbin/sshd -D -e)
+10. loop: кормить watchdog, wait
+```
+
+Каждый шаг имеет таймаут. Это не украшение: потомок, зависший в
+uninterruptible I/O на UFS, игнорирует `SIGKILL`, и блокирующий `wait4()`
+подвесил бы PID 1 навсегда.
+
+## Легаси
+
+`legacy/` — архив, не для сборки:
+
+- `mog1_v58.c` … `mog1_v62.c` — предыдущие итерации MOG-1
+- `init.c` — старый overlay-init на 1964 строки
+
+Точная версия в образе: `mog1.c` = `mog1_v76.c`, бинарь 663 712 байт,
+md5 `7eaa38f2c514e4c51c317f149a0d7074`.
+
+## Документация
+
+- `docs/current/06-PID1-PATH.md` — путь к PID 1
+- `docs/current/07-BREAKTHROUGH.md` — девять барьеров

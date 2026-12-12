@@ -1,0 +1,3 @@
+aoc_gpiochip	
+sound-aoc	
+1c500000.mali	

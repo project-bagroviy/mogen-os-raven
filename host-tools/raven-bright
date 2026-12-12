@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# raven-bright [процент] — яркость экрана телефона, 0..100
+set -o pipefail
+KEY="${RAVEN_KEY:-<local>/.ssh/id_ed25519}"
+HOST="${RAVEN_HOST:-192.168.7.2}"
+BL=/sys/class/backlight/panel0-backlight
+SSHBASE=(ssh -n -i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+         -o LogLevel=ERROR -o ConnectTimeout=5 -o BatchMode=yes root@"$HOST")
+if ! "${SSHBASE[@]}" "echo ok" >/dev/null 2>&1; then
+  nmcli connection up mogged-usb >/dev/null 2>&1; sleep 2
+fi
+if [ -z "${1:-}" ]; then
+  "${SSHBASE[@]}" "MAX=\$(cat $BL/max_brightness); CUR=\$(cat $BL/brightness); echo \"  яркость: \$CUR из \$MAX = \$(( (CUR*100 + MAX/2) / MAX ))%\""
+  exit 0
+fi
+PCT="$1"
+"${SSHBASE[@]}" "MAX=\$(cat $BL/max_brightness); V=\$((MAX*$PCT/100)); echo \$V > $BL/brightness; echo \"  яркость: \$V из \$MAX = $PCT%\""

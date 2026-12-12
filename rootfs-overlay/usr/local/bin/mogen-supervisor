@@ -1,0 +1,74 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# MOGEN OS: супервизор — следит, чтобы дисплей, Wi-Fi, кнопки и тач жили.
+# Каждые 15 с проверяет и поднимает упавшее. Лог с ротацией.
+LOG=/var/log/mogen-supervisor.log
+log(){ echo "$(date +%H:%M:%S) $*" >> "$LOG"; }
+rot(){ [ -f "$LOG" ] && [ "$(stat -c %s "$LOG")" -gt 262144 ] && mv -f "$LOG" "$LOG.1"; }
+M=$(ls -d /lib/modules/*/ 2>/dev/null | head -1)
+
+# синглтон: второй экземпляр не нужен
+PIDFILE=/run/mogen-supervisor.pid
+if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; then
+    echo "супервизор уже работает (pid $(cat $PIDFILE))" >&2
+    exit 0
+fi
+echo $$ > "$PIDFILE"
+trap 'rm -f "$PIDFILE"' EXIT
+
+up_display(){
+    MODE=$(cat /etc/mogen/display 2>/dev/null); [ -z "$MODE" ] && MODE=phosh
+    case "$MODE" in
+      term)
+        pgrep -x term_final >/dev/null || { log "терминал упал — поднимаю"; /usr/local/bin/mogen-display term >/dev/null 2>&1; }
+        ;;
+      *)
+        if ! pgrep -x phoc >/dev/null; then
+            log "phosh упал — поднимаю весь стек"
+            /usr/local/bin/mogen-phosh-launch >/dev/null 2>&1
+        fi
+        pgrep -x mogen-phosh >/dev/null || { log "кадры остановились"; ( setsid /usr/local/bin/mogen-phosh /dev/shm/phosh.png >>/var/log/mogen-phosh.log 2>&1 & ); }
+        pgrep -x mogen-inject >/dev/null || ( setsid env XDG_RUNTIME_DIR=/run/user/0 /usr/local/bin/mogen-inject >/tmp/inject.log 2>&1 & )
+        ;;
+    esac
+}
+
+up_wifi(){
+    # не чаще раза в 2 минуты и без повторов одинаковых сообщений
+    NOW=$(date +%s)
+    [ $((NOW - WIFI_LAST)) -lt 120 ] && return
+    WIFI_LAST=$NOW
+    if ! wpa_cli -i wlan0 status 2>/dev/null | grep -q "wpa_state=COMPLETED"; then
+        OUT=$(/usr/local/bin/mogen-wifi 2>&1 | head -1)
+        case "$OUT" in
+            "Wi-Fi: сеть"*) [ "$OUT" = "$WIFI_MSG" ] || log "$OUT"; WIFI_MSG="$OUT" ;;
+            *) log "Wi-Fi потерян — переподключаю"; WIFI_MSG="" ;;
+        esac
+    fi
+}
+up_input(){
+    [ -e /dev/input/event2 ] || { log "нет /dev/input — поднимаю"; /usr/local/bin/mogen-input >/dev/null 2>&1; }
+    pgrep -x mogen-keys >/dev/null || { log "кнопки — запускаю"; ( setsid /usr/local/bin/mogen-keys >/run/mogen-keys.log 2>&1 & ); }
+    # в Phosh тач идёт через mogen-inject; mogen-touch (жесты часов) не нужен
+    if [ "$(cat /etc/mogen/display 2>/dev/null)" != "phosh" ]; then
+        pgrep -x mogen-touch >/dev/null || { log "тач-жесты — запускаю"; ( setsid /usr/local/bin/mogen-touch >/run/mogen-touch.log 2>&1 & ); }
+    else
+        pkill -x mogen-touch 2>/dev/null
+    fi
+}
+up_power(){
+    [ -e /sys/class/leds/vibrator/brightness ] || insmod $M/extra/haptics-cs40l2x.ko 2>/dev/null
+}
+
+WIFI_LAST=0; WIFI_MSG=""
+log "супервизор старт"
+N=0
+while :; do
+    rot
+    up_display; up_wifi; up_input; up_power
+    N=$((N+1))
+    if [ $((N % 20)) -eq 1 ]; then                 # статистика раз в 5 минут
+        /usr/local/bin/mogen-stats 2>/dev/null
+    fi
+    sleep 15
+done

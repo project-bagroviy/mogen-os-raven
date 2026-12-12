@@ -1,0 +1,131 @@
+# MOGEN-OS — кастомный Debian-root Linux для Pixel 6 Pro (Raven)
+
+**Проект Bagroviy. Google Pixel 6 Pro (`raven` / Tensor GS101).**
+
+> **Статус: экспериментальный.** Проект в активной разработке, «работает на
+> моём устройстве» — не значит «готово для других». Прошивка на свой страх и
+> риск; можно получить нерабочий телефон и/или потерю данных.
+
+MOGEN-OS — полноценный Linux-дистрибутив на телефоне без участия Android в
+загрузочной цепочке. Свой `init` на C (`MOG-1`) исполняется ядром как **PID 1**,
+корень — Debian 12 на `/dev/block/sda27`.
+
+> Хронология: цель достигнута (PID 1 = MOG-1, Debian 12 — настоящий корень,
+> SSH с root, экран с часами/терминалом, Wi-Fi и USB-сеть, `apt`).
+> Открытые направления: GPU (Mali G78), звук, модем, камера, тач-UI.
+
+---
+
+## ДИСКЛЕЙМЕР
+
+- Программное обеспечение предоставляется **«как есть», без каких-либо гарантий**
+  (см. GPL v3, разделы 15–16). Авторы не несут ответственности за порчу
+  устройства, потерю данных, brick или иной ущерб.
+- Прошивка разблокированного загрузчика и запуск стороннего `init` могут
+  нарушить гарантию и политики Google.
+- Проект **не содержит** стоковых образов Google, vendor-блобов и прошивок
+  Broadcom — они находятся вне репозитория и лицензируются отдельно
+  (см. `build/fetch-blobs.md`).
+
+---
+
+## Что это
+
+```
+PBL → загрузчик → AVB (orange) → ядро GKI 6.1.134
+                                     ↓
+                          boot.img → MOG-1 (C init)   ← PID 1
+                                     ↓
+                          1. finit_module (204 модуля, UFS пропатчен)
+                          2. wdt_disable.ko → SMC 0x82000504 → APC Watchdog masked
+                          3. USB-гаджет → usb0 192.168.7.2/24
+                          4. mknod /dev, mount proc/sys
+                          5. mount sda3 (misc) → лог-канал
+                          6. mount sda27 (Debian) → switch_root + chroot
+                          7. post-chroot mounts (devtmpfs на /dev)
+                          8. mogen-boot.sh → маршрут, DNS, chronyd
+                          9. mogen-display boot → часы или терминал
+                         10. fork sshd -D -e
+                         11. loop: кормить watchdog, wait
+                                     ↓
+                          Debian 12 (PID 1 = MOG-1)
+```
+
+Подробности: `docs/current/01-MANIFEST.md` и `docs/current/07-BREAKTHROUGH.md`.
+
+## Структура каталогов
+
+| Каталог | Содержимое |
+|---|---|
+| `init/` | исходник MOG-1 (`mog1.c` = `mog1_v76.c`), архив версий в `legacy/` |
+| `kernel-mods/` | `wdt_disable` (SMC-маскировка watchdog), `patches/` (FMP `cbnz→NOP`) |
+| `build/` | сборка образа, верификация прошивки, откат, добыча блобов |
+| `display/` | терминал (PTY + ANSI), переключатель режимов, стек Phosh |
+| `rootfs-overlay/` | что кладётся на `sda27` (`/usr/local/bin`, `/etc/mogen`) |
+| `host-tools/` | утилиты со стороны ноутбука (`raven-*`, `mogen-status.sh`) |
+| `selinux/` | reference-политика ветки recovery (текущий образ её не использует) |
+| `research/gpu/` | разведка Mali-G78, read-only снимки `stage0/` |
+| `reports/` | отчёты воркеров, формат в `reports/TEMPLATE.md` |
+| `docs/current/` | актуальные документы; **`13-DEVICES.md` — инвентарь устройств** |
+| `docs/history/` | устаревшее/ретроспектива, не руководство |
+| `MOGEN-TRUE/` | каноничные доки (эталон, от которого синхронизируются `docs/`) |
+| `artifacts/` | *локальный каталог бинарей без исходника — **вне git*** |
+
+## Сборка
+
+```bash
+make init        # MOG-1 (статический aarch64, эталон 663712 байт)
+make wdt         # wdt_disable.ko
+make term        # терминал для экрана (исходник: rootfs-overlay/usr/local/bin/term_v8_recovered.c)
+make phosh-tools # стек Phosh (grim → DRM)
+make boot-img    # ramdisk → mkbootimg (header v4) → AVB-подпись 64 МБ
+make clean
+```
+
+Внешние зависимости для отдельных целей сборки:
+
+| Цель | Зависимости |
+|---|---|
+| `make term` | `libdrm-dev` (`xf86drm.h`) и kernel-uapi `drm/drm.h` |
+| `make phosh-tools` | `libpng-dev` (`png.h`) и wlr-protocol заголовки (генерируются `wayland-scanner`) |
+| `make wdt` | `KDIR` — путь к собранному дереву ядра GKI (коммит `3c6d0251e1fb`, `SUBLEVEL=134`) |
+
+Полная сборка образа: `build/build-boot.sh`. Требования к образу (иначе
+загрузчик отвергает его за секунды):
+
+| Требование | Значение |
+|---|---|
+| AVB-футер | `avbtool add_hash_footer`, sha256 |
+| Размер | ровно 67108864 байт (64 МБ) |
+| `header_version` | 4 |
+| `misc` | очищен (`fastboot erase misc`) |
+
+После каждой прошивки — **обязательно** `build/verify-flash.sh`:
+`OKAY` от `fastboot flash` означает «команда принята», а не «запись проверена».
+
+## Воспроизведение / contributing
+
+1. Получить устройство Pixel 6 Pro (`raven`), разблокировать загрузчик.
+2. Собрать `init/mog1` (`make init`) и `wdt_disable.ko` (нужно дерево ядра GKI
+   на коммите `3c6d0251e1fb`, `SUBLEVEL=134` — см. `kernel-mods/wdt_disable/README.md`).
+3. Подготовить Debian-12 rootfs на `sda27`, наложить `rootfs-overlay/`.
+4. Собрать и подписать `boot.img` (`make boot-img`), прошить, прогнать
+   `build/verify-flash.sh`.
+
+Правила для агентов и людей — `AGENTS.md`. Текущие приказы — `ORDERS-00*.md`,
+решения — `DECISIONS.md`, задачи — `ORDERS-00*.md`.
+
+## Лицензия
+
+- **Код и документация этого репозитория — GPL v3 (или новее), `SPDX-License-Identifier: GPL-3.0-or-later`.** Полный текст — [`LICENSE`](LICENSE).
+- Скомпилированные бинари **не входят в репозиторий и не публикуются нигде**
+  (GPL v3 запрещает распространять бинарь без соответствующего исходника —
+  при любом способе, включая GitHub Releases). Публикуется только исходный
+  код; бинарь каждый собирает сам (`make`). См. `artifacts/README.md`.
+- Vendor blobs, прошивки Google/Broadcom и образы — **вне репозитория**, под
+  собственными лицензиями (см. `build/fetch-blobs.md`).
+
+## Отказ от гарантий
+
+Программное обеспечение распространяется БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ; подробности
+в GPL v3, разделы 15–16.

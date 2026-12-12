@@ -1,0 +1,40 @@
+=== 7. Платформенные устройства ===
+100b0000.G3D
+17461e00.pd-g3d
+17462000.pd-embedded_g3d
+1c500000.mali
+20080000.s2mpu_g3d0
+20090000.s2mpu_g3d1
+200a0000.s2mpu_g3d2
+200b0000.s2mpu_g3d3
+dbgdev-pd-embedded_g3d
+dbgdev-pd-g3d
+lwis_slc@0
+slc-acpm
+slc-dummy
+google,slc
+google,slc-acpm
+mali
+mali-mgm
+mali-pcm
+mali-pma
+=== 100b0000.G3D ===
+lrwxrwxrwx 1 root root 0 Dec  2 17:50 /sys/bus/platform/devices/100b0000.G3D/driver -> ../../../bus/platform/drivers/gs-tmu
+=== 17461e00.pd-g3d ===
+lrwxrwxrwx 1 root root 0 Dec  2 17:50 /sys/bus/platform/devices/17461e00.pd-g3d/driver -> ../../../bus/platform/drivers/exynos-pd
+=== 17462000.pd-embedded_g3d ===
+lrwxrwxrwx 1 root root 0 Dec  2 17:50 /sys/bus/platform/devices/17462000.pd-embedded_g3d/driver -> ../../../bus/platform/drivers/exynos-pd
+=== 1c500000.mali ===
+=== 20080000.s2mpu_g3d0 ===
+=== 20090000.s2mpu_g3d1 ===
+=== 200a0000.s2mpu_g3d2 ===
+=== 200b0000.s2mpu_g3d3 ===
+=== dbgdev-pd-embedded_g3d ===
+lrwxrwxrwx 1 root root 0 Dec  2 17:50 /sys/bus/platform/devices/dbgdev-pd-embedded_g3d/driver -> ../../../bus/platform/drivers/exynos_pd_dbg
+=== dbgdev-pd-g3d ===
+lrwxrwxrwx 1 root root 0 Dec  2 17:50 /sys/bus/platform/devices/dbgdev-pd-g3d/driver -> ../../../bus/platform/drivers/exynos_pd_dbg
+=== lwis_slc@0 ===
+=== slc-acpm ===
+lrwxrwxrwx 1 root root 0 Dec  2 17:50 /sys/bus/platform/devices/slc-acpm/driver -> ../../../bus/platform/drivers/google,slc-acpm
+=== slc-dummy ===
+lrwxrwxrwx 1 root root 0 Dec  2 17:50 /sys/bus/platform/devices/slc-dummy/driver -> ../../../bus/platform/drivers/google,slc

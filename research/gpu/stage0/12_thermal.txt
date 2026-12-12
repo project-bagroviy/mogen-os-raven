@@ -1,0 +1,33 @@
+G3D: 43000 mC
+--- все зоны ---
+thermal_zone0: cp_on_chip_0
+thermal_zone1: cp_on_chip_1
+thermal_zone10: battery_cycle
+thermal_zone11: maxfg
+thermal_zone12: BIG
+thermal_zone13: MID
+thermal_zone14: LITTLE
+thermal_zone15: G3D
+thermal_zone16: ISP
+thermal_zone17: TPU
+thermal_zone18: soc
+thermal_zone19: neutral_therm
+thermal_zone2: cp_on_chip_2
+thermal_zone20: quiet_therm
+thermal_zone21: qi_therm
+thermal_zone22: therm_3
+thermal_zone23: usb_pwr_therm2
+thermal_zone24: disp_therm
+thermal_zone25: usb_pwr_therm
+thermal_zone26: gnss_tcxo_therm
+thermal_zone27: pca9468-mains
+thermal_zone28: usbc-therm-adc
+thermal_zone29: mdis_morepower
+thermal_zone3: cp_on_chip_3
+thermal_zone30: thb_hda
+thermal_zone4: cp_on_chip_4
+thermal_zone5: cp_on_chip_5
+thermal_zone6: cp_on_chip_6
+thermal_zone7: rf2_therm
+thermal_zone8: rf1_therm
+thermal_zone9: battery

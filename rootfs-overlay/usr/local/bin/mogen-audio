@@ -1,0 +1,20 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# MOGEN OS: попытка поднять звук. Кодек и машина готовы, но AOC-процессор
+# не загружает прошивку без Android-сервиса AOC. Скрипт делает всё, что можно
+# с нашей стороны, и честно пишет, на чём остановился.
+M=$(ls -d /lib/modules/*/ 2>/dev/null | head -1)
+insmod $M/aoc_alsa_dev.ko 2>/dev/null
+sleep 4
+if ! grep -qi "no soundcards" /proc/asound/cards 2>/dev/null; then
+    echo "звук: карта поднялась"
+    grep -E "^ *[0-9]" /proc/asound/cards | head -3
+    exit 0
+fi
+A=/sys/devices/platform/19000000.aoc
+echo "звук: карты нет"
+echo "  AOC revision=$(cat $A/revision 2>/dev/null) (Offline = не запущен)"
+echo "  прошивка: $(dmesg 2>/dev/null | grep -c "successfully loaded firmware") успешных загрузок в логе"
+echo "  GSA: $(dmesg 2>/dev/null | grep -c "GSA authentication failed") отказов аутентификации"
+echo "  причина: AOC бут проходит через GSA/TrustZone, secure-подпись не принимается"
+exit 0

@@ -1,0 +1,62 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# MOGEN OS: подключение Wi-Fi (bcmdhd4389), сети берутся из wpa_supplicant.conf
+M=$(ls -d /lib/modules/*/ 2>/dev/null | head -1)
+[ -z "$M" ] && exit 0
+CONF=/etc/wpa_supplicant/wpa_supplicant.conf
+
+insmod $M/extra/rfkill.ko     2>/dev/null
+insmod $M/extra/cfg80211.ko   2>/dev/null
+insmod $M/extra/bcmdhd4389.ko 2>/dev/null
+sleep 1
+[ -e /sys/class/net/wlan0 ] || { echo "Wi-Fi: wlan0 не появился"; exit 0; }
+
+ip link set wlan0 up 2>/dev/null
+sleep 1
+
+# какие сети вообще настроены
+CFG=$(sed -n 's/^ *ssid="\(.*\)"/\1/p' "$CONF" 2>/dev/null)
+[ -z "$CFG" ] && { echo "Wi-Fi: в конфиге нет сетей"; exit 0; }
+
+# видна ли хоть одна — если нет, не крутим сканы впустую
+VIS=$(timeout 12 iw dev wlan0 scan 2>/dev/null | sed -n 's/^\tSSID: //p')
+FOUND=""
+for s in $CFG; do
+    echo "$VIS" | grep -qxF "$s" && FOUND="$FOUND $s"
+done
+if [ -z "$FOUND" ]; then
+    echo "Wi-Fi: ни одна из сетей не видна ($(echo $CFG | tr ' ' ',')), в эфире: $(echo "$VIS" | grep -v '^$' | head -4 | tr '\n' ',' | sed 's/,$//')"
+    exit 0
+fi
+
+mkdir -p /run/wpa_supplicant
+pgrep -x wpa_supplicant >/dev/null 2>&1 || \
+    wpa_supplicant -B -i wlan0 -D nl80211 -c "$CONF" >/dev/null 2>&1
+
+i=0
+while [ $i -lt 30 ]; do
+    S=$(wpa_cli -i wlan0 status 2>/dev/null | sed -n 's/^wpa_state=//p')
+    [ "$S" = "COMPLETED" ] && break
+    sleep 1; i=$((i+1))
+done
+[ "$S" = "COMPLETED" ] || { echo "Wi-Fi: не подключился (state=$S)"; exit 0; }
+
+dhclient wlan0 >/dev/null 2>&1
+IP=$(ip -4 addr show wlan0 2>/dev/null | sed -n 's/.*inet \([0-9.]*\)\/.*/\1/p')
+[ -z "$IP" ] && { echo "Wi-Fi: нет IP"; exit 0; }
+
+# шлюз берём из DHCP-маршрута, а не «.1» (в этой сети он 192.168.43.7)
+GW=$(ip route | awk '/^default .* dev wlan0/ {print $3; exit}')
+if [ -z "$GW" ]; then
+    GW=$(grep -A5 "interface \"wlan0\"" /var/lib/dhcp/dhclient.leases 2>/dev/null | sed -n 's/.*option routers \([0-9.]*\).*/\1/p' | tail -1)
+fi
+[ -z "$GW" ] && GW=$(echo "$IP" | cut -d. -f1-3).1
+
+ip route replace default via "$GW" dev wlan0 metric 100 2>/dev/null
+ip route replace default via 192.168.7.1 dev usb0 metric 600 2>/dev/null
+printf 'nameserver %s\nnameserver 1.1.1.1\n' "$GW" > /etc/resolv.conf
+chmod 644 /etc/resolv.conf
+
+SSID=$(wpa_cli -i wlan0 status 2>/dev/null | sed -n 's/^ssid=//p')
+echo "Wi-Fi: $SSID, IP $IP, шлюз $GW"
+exit 0

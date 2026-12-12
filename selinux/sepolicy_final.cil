@@ -1,0 +1,77 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+;
+; sepolicy_final.cil — ИТОГОВЫЙ набор правил для Mogged OS (домен recovery)
+;
+; База: стоковая Android sepolicy (platform-фрагмент vendor_boot),
+; декомпилированная checkpolicy -b -M -C, затем дополненная этими правилами.
+; Сборка: secilc -m -M true -c 30 -o sepolicy_final sepolicy_final.cil
+; Проверка: checkpolicy -b -M -C -o chk.cil sepolicy_final && grep -c dontaudit chk.cil
+;           (dontaudit должны сохраниться, typepermissive — отсутствовать)
+;
+; Все правила получены из РЕАЛЬНЫХ avc-отказов под permissive (КТ7),
+; а не угадыванием. Каждое помечено, для чего оно нужно.
+;
+
+; ── 1. TCP: консоль nc на порту 2323 ────────────────────────────────
+; Без bind/listen/name_bind nc не встаёт в LISTEN (avc: bind denied).
+(allow recovery self (tcp_socket (create ioctl bind listen accept read write getattr setopt getopt shutdown name_bind connect lock map append)))
+(allow recovery port_type (tcp_socket (name_bind)))
+(allow recovery node_type (tcp_socket (node_bind)))
+; ifconfig/netstat для диагностики сети
+(allow recovery self (udp_socket (create bind ioctl read write getattr getopt setopt connect)))
+
+; ── 2. chroot в Debian (sda27) ──────────────────────────────────────
+; avc: denied { sys_chroot } capability=18
+(allow recovery self (capability (sys_chroot sys_admin mknod dac_override dac_read_search chown setuid setgid fowner fsetid kill net_bind_service)))
+
+; ── 3. Файлы ext4-образа не размечены (unlabeled) ───────────────────
+; avc: denied { execute } name="bash" tcontext=unlabeled:s0 — без этого /bin/bash не стартует
+(allow recovery unlabeled (file (execute execute_no_trans read open getattr map ioctl lock)))
+(allow recovery unlabeled (dir (read getattr open search lock ioctl)))
+(allow recovery unlabeled (lnk_file (read getattr open ioctl)))
+
+; ── 4. /dev внутри chroot: mknod и создание узлов ───────────────────
+; devtmpfs в ядре выключен, узлы создаются вручную
+(allow recovery unlabeled (chr_file (create read write open getattr setattr ioctl map)))
+(allow recovery unlabeled (dir (create write add_name remove_name setattr mounton)))
+(allow recovery unlabeled (file (create write setattr unlink link)))
+
+; ── 5. overlay и tmpfs (upper-слой) ─────────────────────────────────
+(allow recovery tmpfs (dir (mounton read getattr search open)))
+(allow recovery tmpfs (chr_file (unlink)))
+
+; ── 6. ptmx / pts — PTY для sshd ────────────────────────────────────
+; master/slave должны быть в ОДНОМ инстансе devpts, поэтому /dev/ptmx — symlink на pts/ptmx
+(allow recovery devpts (chr_file (ioctl read write open getattr setattr map lock)))
+(allow recovery devpts (dir (search open read getattr create)))
+(allow recovery devpts (file (create)))
+; TIOCGPTN 0x5430, TIOCGPTPEER 0x5431, TIOCSCTTY 0x5441 — без них sshd не выделяет pty
+(allowx recovery devpts (ioctl chr_file ((0x5441 0x5430 0x5431 0x5401 0x5402 0x5403 0x5404))))
+; mounton: монтирование devpts внутрь chroot
+(allow recovery ptmx_device (chr_file (mounton)))
+
+; ── 7. sshd: proc, netlink, аудит ───────────────────────────────────
+; avc: denied { read } name="ngroups_max" tcontext=proc — sshd читает лимиты групп
+(allow recovery proc (file (read open getattr)))
+; avc: denied { bind } tclass=netlink_route_socket — определение адресов
+(allow recovery self (netlink_route_socket (create bind read write getattr getopt setopt connect)))
+(allow recovery self (netlink_audit_socket (nlmsg_relay read write create bind getattr setopt)))
+(allow recovery proc_filesystems (file (read getattr open)))
+(allow recovery proc_net_tcp_udp (file (read getattr open)))
+(allow recovery sysfs_net (dir (read open search)))
+
+; ── 8. configfs / USB-гаджет ────────────────────────────────────────
+; avc: denied { create } tcontext=configfs — создание функций ncm.usb0/ecm.usb0
+(allow recovery configfs (dir (search read open write add_name create)))
+(allow recovery configfs (file (getattr create write open)))
+(allow recovery configfs (lnk_file (getattr read create)))
+(allow recovery sysfs_udc (file (read open)))
+; loop-устройства (образы)
+(allow recovery loop_control_device (chr_file (read write open ioctl)))
+(allow recovery loop_device (blk_file (ioctl)))
+
+; ── 9. Прочее (диагностика) ─────────────────────────────────────────
+(allow recovery config_gz (file (ioctl)))
+(allow recovery proc_iomem (file (read open)))
+(allow recovery linkerconfig_file (dir (getattr)))
+(allow recovery mnt_user_file (dir (getattr)))

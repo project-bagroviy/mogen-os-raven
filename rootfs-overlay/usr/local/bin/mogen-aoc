@@ -1,0 +1,22 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# MOGEN OS: запуск AOC (Always-On Compute) — от него зависит звук.
+# Цепочка: aoc.bin → GSA (проверка подписи) → TrustZone/Trusty → secure world.
+# Сейчас доходим до проверки подписи: GSA отвечает "authentication failed".
+A=/sys/devices/platform/19000000.aoc
+[ -d "$A" ] || { echo "AOC: устройства нет"; exit 1; }
+
+echo "AOC до: revision=$(cat $A/revision 2>/dev/null)"
+echo "$(cat $A/firmware 2>/dev/null || echo aoc.bin)" > $A/firmware 2>/dev/null
+sleep 3
+
+echo "AOC после: revision=$(cat $A/revision 2>/dev/null) services=$(cat $A/services 2>/dev/null | head -2 | tr '\n' ' ')"
+echo "--- последние строки AOC/GSA ---"
+dmesg 2>/dev/null | grep -iE "aoc|gsa" | tail -6 | sed 's/^/  /'
+
+if [ "$(cat $A/revision 2>/dev/null)" = "Offline" ]; then
+    echo "итог: прошивка принята, но GSA не пускает AOC (нужна secure-аутентификация)"
+    exit 1
+fi
+echo "итог: AOC онлайн"
+exit 0

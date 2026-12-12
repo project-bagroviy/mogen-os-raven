@@ -1,0 +1,18 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# MOGEN OS: вибрация. mogen-vib [мс] [сила 0..255]
+V=/sys/class/leds/vibrator
+[ -e "$V/brightness" ] || { echo "вибратор не найден"; exit 1; }
+MS=${1:-200}; P=${2:-200}
+[ "$MS" -gt 3000 ] 2>/dev/null && MS=3000
+[ "$P" -gt 255 ] 2>/dev/null && P=255
+echo "$P" > "$V/brightness"
+# спим дробно, без bc
+S=$((MS/1000)); R=$((MS%1000))
+[ "$S" -gt 0 ] && sleep "$S"
+if [ "$R" -gt 0 ]; then
+    US=$((R*1000))
+    perl -e "select(undef,undef,undef,$US/1000000)" 2>/dev/null || sleep 1
+fi
+echo 0 > "$V/brightness"
+exit 0

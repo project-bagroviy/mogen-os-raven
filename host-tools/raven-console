@@ -1,0 +1,30 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# raven-console — интерактивный ввод команд в терминал на экране телефона
+SSH_KEY="${SSH_KEY:-<local>/.ssh/id_ed25519}"
+HOST="${1:-192.168.7.2}"
+SSH_CMD="ssh -i $SSH_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=10 -o BatchMode=yes root@$HOST"
+
+if ! $SSH_CMD 'echo ok' >/dev/null 2>&1; then
+    echo "ОШИБКА: нет связи с $HOST"
+    echo "Проверь USB кабель: nmcli connection up mogged-usb"
+    exit 1
+fi
+
+echo "════════════════════════════════════════════════════════════"
+echo "  MOGEN OS CONSOLE  —  телефон: $HOST"
+echo "  Вводи команды — они появятся на экране телефона"
+echo "  Выход: Ctrl+D или 'exit'"
+echo "════════════════════════════════════════════════════════════"
+
+while true; do
+    printf "raven> "
+    IFS= read -r cmd || break
+    [ -z "$cmd" ] && continue
+    [ "$cmd" = "exit" ] && break
+    printf '%s\n' "$cmd" | $SSH_CMD "cat > /dev/mogen-tty" 2>/dev/null
+    echo "  → на экране"
+done
+
+echo ""
+echo "Сессия завершена."

@@ -1,0 +1,245 @@
+=== 2. Лог GPU ===
+[    1.065879] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    1.065977] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    1.066271] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    1.066479] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    1.066685] [GPU cooling] index : 0, frequency : 848000
+[    1.066688] [GPU cooling] index : 1, frequency : 762000
+[    1.066690] [GPU cooling] index : 2, frequency : 701000
+[    1.066693] [GPU cooling] index : 3, frequency : 572000
+[    1.066695] [GPU cooling] index : 4, frequency : 510000
+[    1.066697] [GPU cooling] index : 5, frequency : 471000
+[    1.066700] [GPU cooling] index : 6, frequency : 400000
+[    1.066702] [GPU cooling] index : 7, frequency : 351000
+[    1.066705] [GPU cooling] index : 8, frequency : 302000
+[    1.066707] [GPU cooling] index : 9, frequency : 251000
+[    1.066709] [GPU cooling] index : 10, frequency : 202000
+[    1.066712] [GPU cooling] index : 11, frequency : 151000
+[    1.070000] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    1.071224] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    1.071248] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    1.071309] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    1.071356] mali 1c500000.mali: Priority control manager successfully loaded
+[    1.071359] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    1.071589] mali 1c500000.mali: Memory group manager is not ready
+[    1.074929] mali 1c500000.mali: Device initialization Deferred
+[    1.124997] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    1.125066] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    1.125457] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    1.125727] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    1.125953] [GPU cooling] index : 0, frequency : 848000
+[    1.125960] [GPU cooling] index : 1, frequency : 762000
+[    1.125966] [GPU cooling] index : 2, frequency : 701000
+[    1.125971] [GPU cooling] index : 3, frequency : 572000
+[    1.125976] [GPU cooling] index : 4, frequency : 510000
+[    1.125982] [GPU cooling] index : 5, frequency : 471000
+[    1.125987] [GPU cooling] index : 6, frequency : 400000
+[    1.125992] [GPU cooling] index : 7, frequency : 351000
+[    1.125997] [GPU cooling] index : 8, frequency : 302000
+[    1.126002] [GPU cooling] index : 9, frequency : 251000
+[    1.126007] [GPU cooling] index : 10, frequency : 202000
+[    1.126012] [GPU cooling] index : 11, frequency : 151000
+[    1.131153] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    1.133734] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    1.133775] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    1.133855] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    1.133934] mali 1c500000.mali: Priority control manager successfully loaded
+[    1.133942] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    1.134254] mali 1c500000.mali: Memory group manager is not ready
+[    1.135456] mali 1c500000.mali: Device initialization Deferred
+[    1.135811] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    1.135839] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    1.135957] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    1.136144] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    1.136272] [GPU cooling] index : 0, frequency : 848000
+[    1.136274] [GPU cooling] index : 1, frequency : 762000
+[    1.136276] [GPU cooling] index : 2, frequency : 701000
+[    1.136277] [GPU cooling] index : 3, frequency : 572000
+[    1.136279] [GPU cooling] index : 4, frequency : 510000
+[    1.136280] [GPU cooling] index : 5, frequency : 471000
+[    1.136282] [GPU cooling] index : 6, frequency : 400000
+[    1.136283] [GPU cooling] index : 7, frequency : 351000
+[    1.136285] [GPU cooling] index : 8, frequency : 302000
+[    1.136287] [GPU cooling] index : 9, frequency : 251000
+[    1.136288] [GPU cooling] index : 10, frequency : 202000
+[    1.136290] [GPU cooling] index : 11, frequency : 151000
+[    1.137466] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    1.137931] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    1.137950] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    1.137981] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    1.138001] mali 1c500000.mali: Priority control manager successfully loaded
+[    1.138003] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    1.138169] mali 1c500000.mali: Memory group manager is not ready
+[    1.139717] mali 1c500000.mali: Device initialization Deferred
+[    1.140029] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    1.140047] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    1.140124] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    1.140185] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    1.140249] [GPU cooling] index : 0, frequency : 848000
+[    1.140251] [GPU cooling] index : 1, frequency : 762000
+[    1.140253] [GPU cooling] index : 2, frequency : 701000
+[    1.140254] [GPU cooling] index : 3, frequency : 572000
+[    1.140256] [GPU cooling] index : 4, frequency : 510000
+[    1.140257] [GPU cooling] index : 5, frequency : 471000
+[    1.140259] [GPU cooling] index : 6, frequency : 400000
+[    1.140260] [GPU cooling] index : 7, frequency : 351000
+[    1.140262] [GPU cooling] index : 8, frequency : 302000
+[    1.140263] [GPU cooling] index : 9, frequency : 251000
+[    1.140264] [GPU cooling] index : 10, frequency : 202000
+[    1.140266] [GPU cooling] index : 11, frequency : 151000
+[    1.141546] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    1.141958] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    1.141977] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    1.142009] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    1.142029] mali 1c500000.mali: Priority control manager successfully loaded
+[    1.142031] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    1.142095] mali 1c500000.mali: Memory group manager is not ready
+[    1.143247] mali 1c500000.mali: Device initialization Deferred
+[    1.461692] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    1.461777] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    1.462964] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    1.463195] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    1.463291] [GPU cooling] index : 0, frequency : 848000
+[    1.463294] [GPU cooling] index : 1, frequency : 762000
+[    1.463296] [GPU cooling] index : 2, frequency : 701000
+[    1.463298] [GPU cooling] index : 3, frequency : 572000
+[    1.463300] [GPU cooling] index : 4, frequency : 510000
+[    1.463302] [GPU cooling] index : 5, frequency : 471000
+[    1.463304] [GPU cooling] index : 6, frequency : 400000
+[    1.463306] [GPU cooling] index : 7, frequency : 351000
+[    1.463308] [GPU cooling] index : 8, frequency : 302000
+[    1.463310] [GPU cooling] index : 9, frequency : 251000
+[    1.463313] [GPU cooling] index : 10, frequency : 202000
+[    1.463315] [GPU cooling] index : 11, frequency : 151000
+[    1.466003] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    1.466830] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    1.466857] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    1.466905] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    1.466938] mali 1c500000.mali: Priority control manager successfully loaded
+[    1.466942] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    1.467812] mali 1c500000.mali: Memory group manager is not ready
+[    1.470983] mali 1c500000.mali: Device initialization Deferred
+[    1.547923] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    1.547991] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    1.548670] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    1.548822] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    1.548905] [GPU cooling] index : 0, frequency : 848000
+[    1.548909] [GPU cooling] index : 1, frequency : 762000
+[    1.548911] [GPU cooling] index : 2, frequency : 701000
+[    1.548914] [GPU cooling] index : 3, frequency : 572000
+[    1.548916] [GPU cooling] index : 4, frequency : 510000
+[    1.548918] [GPU cooling] index : 5, frequency : 471000
+[    1.548921] [GPU cooling] index : 6, frequency : 400000
+[    1.548923] [GPU cooling] index : 7, frequency : 351000
+[    1.548925] [GPU cooling] index : 8, frequency : 302000
+[    1.548928] [GPU cooling] index : 9, frequency : 251000
+[    1.548930] [GPU cooling] index : 10, frequency : 202000
+[    1.548933] [GPU cooling] index : 11, frequency : 151000
+[    1.551884] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    1.554173] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    1.554232] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    1.554341] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    1.554462] mali 1c500000.mali: Priority control manager successfully loaded
+[    1.554476] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    1.555462] mali 1c500000.mali: Memory group manager is not ready
+[    1.565019] mali 1c500000.mali: Device initialization Deferred
+[    3.578742] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    3.578792] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    3.578973] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    3.579148] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    3.579236] [GPU cooling] index : 0, frequency : 848000
+[    3.579239] [GPU cooling] index : 1, frequency : 762000
+[    3.579241] [GPU cooling] index : 2, frequency : 701000
+[    3.579243] [GPU cooling] index : 3, frequency : 572000
+[    3.579245] [GPU cooling] index : 4, frequency : 510000
+[    3.579247] [GPU cooling] index : 5, frequency : 471000
+[    3.579249] [GPU cooling] index : 6, frequency : 400000
+[    3.579251] [GPU cooling] index : 7, frequency : 351000
+[    3.579253] [GPU cooling] index : 8, frequency : 302000
+[    3.579255] [GPU cooling] index : 9, frequency : 251000
+[    3.579257] [GPU cooling] index : 10, frequency : 202000
+[    3.579259] [GPU cooling] index : 11, frequency : 151000
+[    3.581924] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    3.584291] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    3.584338] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    3.584426] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    3.584514] mali 1c500000.mali: Priority control manager successfully loaded
+[    3.584524] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    3.584981] mali 1c500000.mali: Memory group manager is not ready
+[    3.591718] mali 1c500000.mali: Device initialization Deferred
+               /mnt/disks/build-disk/src/partner-android/android14-gs-pixel-6.1-25Q3-release/out/bazel/output_user_root/bad676a8cbfc0541a23b7e208e8b0b3d/sandbox/linux-sandbox/101/execroot/__main__/private/google-modules/wlan/bcm4389 compiled on Jul 15 2025 at 08:36:39
+[    7.033454] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    7.033570] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    7.034853] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    7.035080] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    7.035349] [GPU cooling] index : 0, frequency : 848000
+[    7.035352] [GPU cooling] index : 1, frequency : 762000
+[    7.035354] [GPU cooling] index : 2, frequency : 701000
+[    7.035357] [GPU cooling] index : 3, frequency : 572000
+[    7.035359] [GPU cooling] index : 4, frequency : 510000
+[    7.035361] [GPU cooling] index : 5, frequency : 471000
+[    7.035364] [GPU cooling] index : 6, frequency : 400000
+[    7.035366] [GPU cooling] index : 7, frequency : 351000
+[    7.035369] [GPU cooling] index : 8, frequency : 302000
+[    7.035371] [GPU cooling] index : 9, frequency : 251000
+[    7.035373] [GPU cooling] index : 10, frequency : 202000
+[    7.035375] [GPU cooling] index : 11, frequency : 151000
+[    7.038475] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    7.040821] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    7.040866] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    7.040960] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    7.041041] mali 1c500000.mali: Priority control manager successfully loaded
+[    7.041050] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    7.042005] mali 1c500000.mali: Memory group manager is not ready
+[    7.045911] mali 1c500000.mali: Device initialization Deferred
+[    7.046538] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    7.046581] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    7.046745] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    7.046863] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    7.046951] [GPU cooling] index : 0, frequency : 848000
+[    7.046954] [GPU cooling] index : 1, frequency : 762000
+[    7.046957] [GPU cooling] index : 2, frequency : 701000
+[    7.046960] [GPU cooling] index : 3, frequency : 572000
+[    7.046962] [GPU cooling] index : 4, frequency : 510000
+[    7.046965] [GPU cooling] index : 5, frequency : 471000
+[    7.046967] [GPU cooling] index : 6, frequency : 400000
+[    7.046970] [GPU cooling] index : 7, frequency : 351000
+[    7.046972] [GPU cooling] index : 8, frequency : 302000
+[    7.046975] [GPU cooling] index : 9, frequency : 251000
+[    7.046978] [GPU cooling] index : 10, frequency : 202000
+[    7.046980] [GPU cooling] index : 11, frequency : 151000
+[    7.048774] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    7.050899] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    7.050947] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    7.051035] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    7.051145] mali 1c500000.mali: Priority control manager successfully loaded
+[    7.051157] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    7.051914] mali 1c500000.mali: Memory group manager is not ready
+[    7.061514] mali 1c500000.mali: Device initialization Deferred
+               /mnt/disks/build-disk/src/partner-android/android14-gs-pixel-6.1-25Q3-release/out/bazel/output_user_root/bad676a8cbfc0541a23b7e208e8b0b3d/sandbox/linux-sandbox/101/execroot/__main__/private/google-modules/wlan/bcm4389 compiled on Jul 15 2025 at 08:36:39
+[   19.519902] [17:48:55.660124][cfg80211][wlan] wl_set_key_mgmt : No of akms 1
+[   19.519916] [17:48:55.660139][cfg80211][wlan] wl_set_key_mgmt : akms idx:0 0xfac02
+[   21.731604] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[   21.731677] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[   21.731933] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[   21.732086] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[   21.732203] [GPU cooling] index : 0, frequency : 848000
+[   21.732207] [GPU cooling] index : 1, frequency : 762000
+[   21.732210] [GPU cooling] index : 2, frequency : 701000
+[   21.732212] [GPU cooling] index : 3, frequency : 572000
+[   21.732215] [GPU cooling] index : 4, frequency : 510000
+[   21.732217] [GPU cooling] index : 5, frequency : 471000
+[   21.732220] [GPU cooling] index : 6, frequency : 400000
+[   21.732223] [GPU cooling] index : 7, frequency : 351000
+[   21.732225] [GPU cooling] index : 8, frequency : 302000
+[   21.732228] [GPU cooling] index : 9, frequency : 251000
+[   21.732230] [GPU cooling] index : 10, frequency : 202000
+[   21.732233] [GPU cooling] index : 11, frequency : 151000
+[   21.734497] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[   21.740332] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[   21.740398] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[   21.740511] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[   21.740645] mali 1c500000.mali: Priority control manager successfully loaded
+[   21.740657] mali 1c500000.mali: Large page support was disabled at compile-time!
+[   21.741330] mali 1c500000.mali: Memory group manager is not ready
+[   21.744048] mali 1c500000.mali: Device initialization Deferred

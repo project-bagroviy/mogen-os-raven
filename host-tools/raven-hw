@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# raven-hw — железо телефона: батарея, питание, температуры, экран, система
+#   raven-hw            полный отчёт
+#   raven-hw bat        батарея одной строкой
+#   raven-hw temps      температуры
+#   raven-hw json       JSON
+#   raven-hw log        последние записи автолога (/run/mogen-hw.log)
+set -o pipefail
+KEY="${RAVEN_KEY:-<local>/.ssh/id_ed25519}"
+HOST="${RAVEN_HOST:-192.168.7.2}"
+SSHBASE=(ssh -n -i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+         -o LogLevel=ERROR -o ConnectTimeout=5 -o BatchMode=yes root@"$HOST")
+if ! "${SSHBASE[@]}" "echo ok" >/dev/null 2>&1; then
+  nmcli connection up mogged-usb >/dev/null 2>&1; sleep 2
+  "${SSHBASE[@]}" "echo ok" >/dev/null 2>&1 || { echo "FAIL: нет связи"; exit 1; }
+fi
+case "${1:-}" in
+  bat)   "${SSHBASE[@]}" "/usr/local/bin/mogen-hw bat" ;;
+  temps) "${SSHBASE[@]}" "/usr/local/bin/mogen-hw temps" ;;
+  disp)  "${SSHBASE[@]}" "/usr/local/bin/mogen-hw disp" ;;
+  json)  "${SSHBASE[@]}" "/usr/local/bin/mogen-hw json" ;;
+  log)   "${SSHBASE[@]}" "tail -n 60 /run/mogen-hw.log 2>/dev/null || echo 'лог пуст'" ;;
+  *)     "${SSHBASE[@]}" "/usr/local/bin/mogen-hw" | sed 's/\x1b\[[0-9;]*m//g' ;;
+esac

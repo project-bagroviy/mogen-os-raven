@@ -1,0 +1,34 @@
+=== /proc/device-tree/mali@1C500000/ ===
+compatible: arm,malit6xx
+  #cooling-cells: 0000000  \0  \0  \0 002
+  compatible: 0000000   a   r   m   ,   m   a   l   i   t   6   x   x  \0
+  ect-coeff-index: 0000000  \0  \0  \0 003
+  g3d_genpd_name: 0000000   p   d   -   e   m   b   e   d   d   e   d   _   g   3   d  \0
+  gpu0_cmu_cal_id: 0000000  \v 004  \0 006
+  gpu1_cmu_cal_id: 0000000  \v 004  \0 005
+  gpu_dvfs_clockdown_hysteresis: 0000000  \0  \0  \0   2
+  gpu_dvfs_governor: 0000000   q   u   i   c   k   s   t   e   p  \0
+  gpu_dvfs_max_freq: 0000000  \0  \f   5  \0
+  gpu_dvfs_min_freq: 0000000  \0 003 320 220
+  gpu_dvfs_min_freq_compute: 0000000  \0 006 335 320
+  gpu_dvfs_qos_bts_scenario: 0000000   g   3   d   _   p   e   r   f   o   r   m   a   n   c   e  \0
+  gpu_dvfs_qos_bts_threshold: 0000000  \0 006 032 200
+  gpu_dvfs_step_up_val: 0000000  \0  \0  \0 002
+  gpu_dvfs_table_size_v1: 0000000  \0  \0  \0 005  \0  \0  \0  \n
+  gpu_dvfs_table_size_v2: 0000000  \0  \0  \0  \f  \0  \0  \0  \n
+  gpu_dvfs_table_v1: 0000000  \0 017   2 240  \0  \n   9   0  \0  \0  \0   N  \0  \0  \0   d
+  gpu_dvfs_table_v2: 0000000  \0 017   2 240  \0  \f 360 200  \0  \0  \0   N  \0  \0  \0   d
+  gpu_pm_autosuspend_delay: 0000000  \0  \0 001 364
+  gpu_pmu_status_local_pwr_mask: 0000000  \0  \0  \0 001
+  gpu_pmu_status_reg_offset: 0000000  \0  \0     004
+  gpu_power_coeff: 0000000  \0  \0 002   q
+  interrupt-names: 0000000   J   O   B  \0   M   M   U  \0   G   P   U  \0
+  interrupts: 0000000  \0  \0  \0  \0  \0  \0 001 244  \0  \0  \0 004  \0  \0  \0  \0
+  name: 0000000   m   a   l   i  \0
+  phandle: 0000000  \0  \0 001   V
+  physical-memory-group-manager: 0000000  \0  \0  \0   ?
+  power-domain-names: 0000000   t   o   p  \0   c   o   r   e   s  \0
+  power-domains: 0000000  \0  \0  \0   =  \0  \0  \0   >
+  power_policy: 0000000   a   d   a   p   t   i   v   e  \0
+  priority-control-manager: 0000000  \0  \0  \0   @
+  reg: 0000000  \0  \0  \0  \0 034   P  \0  \0  \0  \0   P  \0

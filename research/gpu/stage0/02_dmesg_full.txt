@@ -1,0 +1,1545 @@
+[    1.129575] mfc-core 1c8d0000.MFC-0: has sysmmu 1c870000.sysmmu (total count:1)
+[    1.129584] mfc-core 1c8d0000.MFC-0: has sysmmu 1c8a0000.sysmmu (total count:2)
+[    1.129622] mfc-core 1c8d0000.MFC-0: changed DMA range [0x0000000000000000..0x00000000d0000000] successfully.
+[    1.129626] mfc-core 1c8d0000.MFC-0: attached with pgtable 0x0000000890240000
+[    1.129628] mfc-core 1c8d0000.MFC-0: Adding to iommu group 3
+[    1.129633] mfc-core 1c8d0000.MFC-0: changed DMA range [0x0000000000000000..0x00000000d0000000] successfully.
+[    1.129636] mfc-core 1c8d0000.MFC-0: attached with pgtable 0x0000000890240000
+[    1.129641] mfc-core 1c8d0000.MFC-0: Reserved IOMMU mapping [0x10000000..0x10100000)
+[    1.129649] mfc-core 1c8d0000.MFC-0: mfc_core_probe is called
+[    1.130619] mfc-core 1c8d0000.MFC-0: mfc_core_probe:686: [QoS] control: mfc_freq(1), mo(1), bw(1)
+[    1.130626] mfc-core 1c8d0000.MFC-0: mfc_core_probe:687: [QoS]-------------------Default table
+[    1.130628] mfc-core 1c8d0000.MFC-0: mfc_core_probe:695: [QoS] table[0] mfc: 134000, int: 100000, mif: 421000, bts_scen: default(0)
+[    1.130632] mfc-core 1c8d0000.MFC-0: mfc_core_probe:695: [QoS] table[1] mfc: 267000, int: 200000, mif: 421000, bts_scen: default(0)
+[    1.130634] mfc-core 1c8d0000.MFC-0: mfc_core_probe:695: [QoS] table[2] mfc: 267000, int: 200000, mif: 676000, bts_scen: default(0)
+[    1.130637] mfc-core 1c8d0000.MFC-0: mfc_core_probe:695: [QoS] table[3] mfc: 356000, int: 332000, mif: 1014000, bts_scen: default(0)
+[    1.130640] mfc-core 1c8d0000.MFC-0: mfc_core_probe:695: [QoS] table[4] mfc: 465000, int: 332000, mif: 1014000, bts_scen: default(0)
+[    1.130642] mfc-core 1c8d0000.MFC-0: mfc_core_probe:695: [QoS] table[5] mfc: 664000, int: 332000, mif: 1539000, bts_scen: mfc_uhd(1)
+[    1.130645] mfc-core 1c8d0000.MFC-0: mfc_core_probe:695: [QoS] table[6] mfc: 664000, int: 533000, mif: 1539000, bts_scen: mfc_uhd_10bit(2)
+[    1.130647] mfc-core 1c8d0000.MFC-0: mfc_core_probe:695: [QoS] table[7] mfc: 711000, int: 533000, mif: 1539000, bts_scen: mfc_8k_dec30(3)
+[    1.130650] mfc-core 1c8d0000.MFC-0: mfc_core_probe:696: [QoS]-------------------Encoder only table
+[    1.130652] mfc-core 1c8d0000.MFC-0: mfc_core_probe:704: [QoS] table[0] mfc: 134000, int: 100000, mif: 421000, bts_scen: default(0)
+[    1.130655] mfc-core 1c8d0000.MFC-0: mfc_core_probe:704: [QoS] table[1] mfc: 267000, int: 200000, mif: 421000, bts_scen: default(0)
+[    1.130657] mfc-core 1c8d0000.MFC-0: mfc_core_probe:704: [QoS] table[2] mfc: 267000, int: 200000, mif: 676000, bts_scen: default(0)
+[    1.130660] mfc-core 1c8d0000.MFC-0: mfc_core_probe:704: [QoS] table[3] mfc: 356000, int: 332000, mif: 1014000, bts_scen: default(0)
+[    1.130662] mfc-core 1c8d0000.MFC-0: mfc_core_probe:704: [QoS] table[4] mfc: 465000, int: 332000, mif: 1014000, bts_scen: default(0)
+[    1.130664] mfc-core 1c8d0000.MFC-0: mfc_core_probe:704: [QoS] table[5] mfc: 533000, int: 200000, mif: 1539000, bts_scen: default(0)
+[    1.130666] mfc-core 1c8d0000.MFC-0: mfc_core_probe:704: [QoS] table[6] mfc: 664000, int: 332000, mif: 1539000, bts_scen: mfc_uhd(1)
+[    1.130669] mfc-core 1c8d0000.MFC-0: mfc_core_probe:704: [QoS] table[7] mfc: 664000, int: 533000, mif: 1539000, bts_scen: mfc_uhd_10bit(2)
+[    1.131475] mfc-core 1c8d0000.MFC-0: mfc_core_probe is completed
+[    1.131522] s5p-mfc mfc: mfc_probe is completed
+[    1.132723] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    1.132805] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    1.133250] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    1.133540] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    1.133635] [GPU cooling] index : 0, frequency : 848000
+[    1.133641] [GPU cooling] index : 1, frequency : 762000
+[    1.133645] [GPU cooling] index : 2, frequency : 701000
+[    1.133650] [GPU cooling] index : 3, frequency : 572000
+[    1.133654] [GPU cooling] index : 4, frequency : 510000
+[    1.133659] [GPU cooling] index : 5, frequency : 471000
+[    1.133664] [GPU cooling] index : 6, frequency : 400000
+[    1.133669] [GPU cooling] index : 7, frequency : 351000
+[    1.133673] [GPU cooling] index : 8, frequency : 302000
+[    1.133678] [GPU cooling] index : 9, frequency : 251000
+[    1.133682] [GPU cooling] index : 10, frequency : 202000
+[    1.133687] [GPU cooling] index : 11, frequency : 151000
+[    1.136271] cpif: cpif_probe: Exynos CP interface driver CPIF-20220408R1
+[    1.136275] cpif: cpif_probe: cpif: +++ ()
+[    1.136497] cpif: parse_dt_common_pdata: protocol:1
+[    1.136501] cpif: parse_dt_common_pdata: capability_check:1
+[    1.136503] cpif: parse_dt_common_pdata: cp2ap_active_not_alive:0
+[    1.136728] cpif: parse_dt_common_pdata: mif_off_during_volte:0
+[    1.138089] cpif: parse_dt_iodevs_pdata: num_iodevs:51
+[    1.138091] cpif: modem_if_parse_dt_pdata: DT parse complete!
+[    1.138431] cpif: s5100_get_pdata: PCIe Channel Number:0
+[    1.138456] cpif: s5100_init_modemctl_device: Register GPIO interrupts
+[    1.139006] cpif: create_modemctl_device: s5123 is created!!!
+[    1.139043] logbuffer: id:cpif registered, buffer entries: 1024
+[    1.139055] cpif: create_link_device: +++
+[    1.139057] cpif: create_link_device: MODEM:s5123 LINK:PCIE
+[    1.139061] cpif: create_link_device: link_attrs:0x00000fc8
+[    1.139141] cpif: create_link_device: PCIE<->s5123: LINK_ATTR_DPRAM_MAGIC
+[    1.139144] cpif: init_shmem_maps: ipc_base=00000000700c1a2d, ipc_size=4194304
+[    1.139367] cpif: pktproc_get_info: version:2 cp_base:0x20000000 mode:1 num_queue:1
+[    1.139369] cpif: pktproc_get_info: use_netrx_mng:0 netrx_capacity:0 exclusive_irq:0
+[    1.139598] cpif: pktproc_get_info: iocc:1 max_packet_size:2048 baaw:0
+[    1.139829] cpif: pktproc_get_info: info_rgn 0x00000000 0x00001000 desc_rgn 0x00001000 0x000ff000 0 buff_rgn 0x00100000 0x01b00000
+[    1.140058] cpif: pktproc_get_info: cached:1/1/1
+[    1.140059] cpif: pktproc_create: memaddr:0xe8000000 memsize:0x01c00000
+[    1.140093] cpif: pktproc_create: info + desc size:0x00100000
+[    1.140095] cpif: pktproc_create: Total buff buffer size:0x01b00000 Queue:1 Size by queue:0x01b00000
+[    1.140096] cpif: pktproc_create: Create queue 0
+[    1.140098] cpif: pktproc_create: cp_desc_pbase - 36bit addr: 0x20001000, 32bit addr: 0x20001000
+[    1.140106] cpif: pktproc_create: num_desc:13824 cp_desc_pbase:0x20001000 desc_size:0x00036000
+[    1.140108] cpif: pktproc_create: cp_buff_pbase:0x20100000 buff_size:0x01b00000
+[    1.140110] cpif: dit_set_pktproc_queue_num: dir:1 queue_num:0
+[    1.140112] cpif: dit_set_buf_size: dir:1 size:2048
+[    1.140114] cpif: dit_set_desc_ring_len: dir:1 len:13823 src_len:15871 dst_len:15871
+[    1.140125] cpif: pktproc_get_info_ul: cp_base:0x20000000 num_queue:2 max_packet_size:2048 hiprio_ack_only:0 iocc:1
+[    1.140127] cpif: pktproc_get_info_ul: cached: 1/1/1 padding_required:1
+[    1.140132] cpif: pktproc_get_info_ul: info_rgn 0x06000000 0x00001000 desc_rgn 0x06001000 0x00020000 buff_rgn 0x06021000 0x003df000
+[    1.140134] cpif: pktproc_create_ul: memaddr:0xe8000000 memsize:0x00400000
+[    1.140137] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    1.140141] cpif: pktproc_create_ul: info + desc size:0x00021000
+[    1.140142] cpif: pktproc_create_ul: Total buffer size:0x003df000 Queue:2 Size by queue:0x001ef800
+[    1.140143] cpif: pktproc_create_ul: Queue 0
+[    1.140144] cpif: pktproc_create_ul: num_desc:991 desc_offset:0x26001000 desc_size:0x00007be0 max_packet_size: 2048
+[    1.140145] cpif: pktproc_create_ul: buff_offset:0x26021000 buff_size:0x001ef800
+[    1.140152] cpif: pktproc_create_ul: Queue 1
+[    1.140153] cpif: pktproc_create_ul: num_desc:991 desc_offset:0x26008be0 desc_size:0x00007be0 max_packet_size: 2048
+[    1.140155] cpif: pktproc_create_ul: buff_offset:0x26210800 buff_size:0x001ef800
+[    1.140157] cpif: dit_set_pktproc_queue_num: dir:0 queue_num:1
+[    1.140158] cpif: dit_set_buf_size: dir:0 size:2048
+[    1.140160] cpif: dit_set_pktproc_base: dir:0 base:0x00000000ee210800
+[    1.140162] cpif: dit_set_desc_ring_len: dir:0 len:991 src_len:991 dst_len:991
+[    1.140169] cpif: tpmon_parse_dt: trigger min:500msec max:1500msec
+[    1.140171] cpif: tpmon_parse_dt: monitor interval:1000msec hold:3000msec stop:15mbps
+[    1.140173] cpif: tpmon_parse_dt: boost hold:6000msec
+[    1.140176] cpif: tpmon_parse_dt: name:RPS measure:0 target:0 extra_idx:0 level:2/3 proto:0
+[    1.140178] cpif: tpmon_parse_dt: name:GRO measure:0 target:1 extra_idx:0 level:1/2 proto:0
+[    1.140181] cpif: tpmon_parse_dt: name:MIF measure:0 target:2 extra_idx:0 level:1/2 proto:1
+[    1.140184] cpif: tpmon_set_cpufreq: freq_qos_add_request for cpu4 1
+[    1.140186] cpif: tpmon_parse_dt: name:CL1 measure:0 target:10 extra_idx:4 level:1/2 proto:0
+[    1.140188] cpif: tpmon_parse_dt: name:PCIE_LP measure:0 target:3 extra_idx:0 level:1/2 proto:0
+[    1.140191] cpif: tpmon_parse_dt: name:IRQ_DIT measure:0 target:6 extra_idx:0 level:1/2 proto:0
+[    1.140193] cpif: tpmon_parse_dt: name:IRQ_DIT measure:2 target:6 extra_idx:0 level:1/2 proto:0
+[    1.140195] cpif: tpmon_parse_dt: name:IRQ_DIT measure:3 target:6 extra_idx:0 level:1/2 proto:0
+[    1.140715] cpif: create_link_device: ---
+[    1.140717] cpif: cpif_probe: s5123: PCIE link created
+[    1.140743] cpif: create_io_device: umts_ipc0 created. attrs:0x00002000
+[    1.140765] cpif: create_io_device: umts_ipc1 created. attrs:0x00002000
+[    1.140779] cpif: create_io_device: umts_rfs0 created. attrs:0x00000000
+[    1.140794] cpif: create_io_device: umts_router created. attrs:0x00000000
+[    1.140807] cpif: create_io_device: umts_dm0 created. attrs:0x00004000
+[    1.140819] cpif: create_io_device: umts_loopback created. attrs:0x00000000
+[    1.140965] cpif: create_io_device: rmnet0 created. attrs:0x00002000
+[    1.141039] cpif: create_io_device: rmnet1 created. attrs:0x00002000
+[    1.141097] cpif: create_io_device: rmnet2 created. attrs:0x00002000
+[    1.141154] cpif: create_io_device: rmnet3 created. attrs:0x00002000
+[    1.141235] cpif: create_io_device: rmnet4 created. attrs:0x00002000
+[    1.141296] cpif: create_io_device: rmnet5 created. attrs:0x00002000
+[    1.141350] cpif: create_io_device: rmnet6 created. attrs:0x00002000
+[    1.141426] cpif: create_io_device: rmnet7 created. attrs:0x00002000
+[    1.141468] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    1.141480] cpif: create_io_device: rmnet8 created. attrs:0x00002000
+[    1.141504] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    1.141535] cpif: create_io_device: rmnet9 created. attrs:0x00002000
+[    1.141570] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    1.141590] cpif: create_io_device: rmnet10 created. attrs:0x00002000
+[    1.141646] cpif: create_io_device: rmnet11 created. attrs:0x00002000
+[    1.141659] mali 1c500000.mali: Priority control manager successfully loaded
+[    1.141667] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    1.141701] cpif: create_io_device: rmnet12 created. attrs:0x00002000
+[    1.141768] cpif: create_io_device: rmnet13 created. attrs:0x00002000
+[    1.141823] cpif: create_io_device: rmnet14 created. attrs:0x00002000
+[    1.141893] cpif: create_io_device: rmnet15 created. attrs:0x00002000
+[    1.141897] mali 1c500000.mali: Memory group manager is not ready
+[    1.141946] cpif: create_io_device: rmnet16 created. attrs:0x00002000
+[    1.142004] cpif: create_io_device: rmnet17 created. attrs:0x00002000
+[    1.142264] cpif: create_io_device: rmnet18 created. attrs:0x00002000
+[    1.142327] cpif: create_io_device: rmnet19 created. attrs:0x00002000
+[    1.142428] cpif: create_io_device: rmnet20 created. attrs:0x00002000
+[    1.142488] cpif: create_io_device: rmnet21 created. attrs:0x00002000
+[    1.142540] cpif: create_io_device: rmnet22 created. attrs:0x00002000
+[    1.142596] cpif: create_io_device: rmnet23 created. attrs:0x00002000
+[    1.142649] cpif: create_io_device: rmnet24 created. attrs:0x00002000
+[    1.142701] cpif: create_io_device: rmnet25 created. attrs:0x00002000
+[    1.142752] cpif: create_io_device: rmnet26 created. attrs:0x00002000
+[    1.142808] cpif: create_io_device: rmnet27 created. attrs:0x00002000
+[    1.142860] cpif: create_io_device: rmnet28 created. attrs:0x00002000
+[    1.142914] cpif: create_io_device: rmnet29 created. attrs:0x00002000
+[    1.142970] cpif: create_io_device: dummy created. attrs:0x00000000
+[    1.142990] cpif: create_io_device: multipdp created. attrs:0x00000000
+[    1.142998] cpif: create_io_device: BOOT device = umts_boot0
+[    1.143007] cpif: create_io_device: umts_boot0 created. attrs:0x00000200
+[    1.143021] cpif: create_io_device: umts_rcs0 created. attrs:0x00000000
+[    1.143034] cpif: create_io_device: umts_rcs1 created. attrs:0x00000000
+[    1.143047] cpif: create_io_device: umts_wfc0 created. attrs:0x00000000
+[    1.143060] cpif: create_io_device: umts_wfc1 created. attrs:0x00000000
+[    1.143073] cpif: create_io_device: oem_ipc0 created. attrs:0x00000000
+[    1.143087] cpif: create_io_device: oem_ipc1 created. attrs:0x00000000
+[    1.143102] cpif: create_io_device: oem_ipc2 created. attrs:0x00000000
+[    1.143116] cpif: create_io_device: oem_ipc3 created. attrs:0x00000000
+[    1.143130] cpif: create_io_device: oem_ipc4 created. attrs:0x00000000
+[    1.143145] cpif: create_io_device: oem_ipc5 created. attrs:0x00000000
+[    1.143158] cpif: create_io_device: oem_ipc6 created. attrs:0x00000000
+[    1.143171] cpif: create_io_device: oem_ipc7 created. attrs:0x00000000
+[    1.143180] cpif: cpif_probe: cpif: done ---
+[    1.146937] mali 1c500000.mali: Device initialization Deferred
+[    1.147832] using random self ethernet address
+[    1.147836] using random host ethernet address
+[    1.148381] exynos_pd_hsi0_ldo_manual_control ldo = 1
+[    1.148637] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    1.148699] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    1.149054] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    1.149252] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    1.149362] [GPU cooling] index : 0, frequency : 848000
+[    1.149368] [GPU cooling] index : 1, frequency : 762000
+[    1.149374] [GPU cooling] index : 2, frequency : 701000
+[    1.149381] [GPU cooling] index : 3, frequency : 572000
+[    1.149387] [GPU cooling] index : 4, frequency : 510000
+[    1.149393] [GPU cooling] index : 5, frequency : 471000
+[    1.149398] [GPU cooling] index : 6, frequency : 400000
+[    1.149404] [GPU cooling] index : 7, frequency : 351000
+[    1.149409] [GPU cooling] index : 8, frequency : 302000
+[    1.149415] [GPU cooling] index : 9, frequency : 251000
+[    1.149420] [GPU cooling] index : 10, frequency : 202000
+[    1.149426] [GPU cooling] index : 11, frequency : 151000
+[    1.150157] usb0: HOST MAC <MAC>
+[    1.150160] usb0: MAC <MAC>
+[    1.150988] exynos_pd_hsi0_ldo_manual_control ldo = 0
+[    1.154631] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    1.155634] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    1.155658] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    1.155694] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    1.155720] mali 1c500000.mali: Priority control manager successfully loaded
+[    1.155723] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    1.156022] mali 1c500000.mali: Memory group manager is not ready
+[    1.157174] mali 1c500000.mali: Device initialization Deferred
+[    1.157654] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    1.157682] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    1.157809] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    1.157921] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    1.158066] [GPU cooling] index : 0, frequency : 848000
+[    1.158068] [GPU cooling] index : 1, frequency : 762000
+[    1.158070] [GPU cooling] index : 2, frequency : 701000
+[    1.158072] [GPU cooling] index : 3, frequency : 572000
+[    1.158074] [GPU cooling] index : 4, frequency : 510000
+[    1.158076] [GPU cooling] index : 5, frequency : 471000
+[    1.158078] [GPU cooling] index : 6, frequency : 400000
+[    1.158080] [GPU cooling] index : 7, frequency : 351000
+[    1.158082] [GPU cooling] index : 8, frequency : 302000
+[    1.158084] [GPU cooling] index : 9, frequency : 251000
+[    1.158085] [GPU cooling] index : 10, frequency : 202000
+[    1.158088] [GPU cooling] index : 11, frequency : 151000
+[    1.160479] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    1.161555] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    1.161590] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    1.161650] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    1.161716] mali 1c500000.mali: Priority control manager successfully loaded
+[    1.161724] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    1.162055] mali 1c500000.mali: Memory group manager is not ready
+[    1.167482] mali 1c500000.mali: Device initialization Deferred
+[    1.178150] EXT4-fs (sda27): recovery complete
+[    1.178343] EXT4-fs (sda27): mounted filesystem with ordered data mode. Quota mode: none.
+[    1.192314] request_module fs-devtmpfs succeeded, but still no fs?
+[    1.198246] google_battery: MSC_HIST Update data with cnt:596
+[    1.198937] max1720x i2c-max1720x_fg: maxfg_health_get_ai: bhi_acim =97167 act_impedance=31c act_timerh=4
+[    1.205826] google_battery: AACR: supported
+[    1.206396] google,battery google,battery: AAFV: schedule supported: detected
+[    1.207258] google_battery: google_battery init_work done
+[    1.209722] ssoc=0 temp=306 CSI[speed=0,0,0 type=0 status=-1 lvl=0,0 TTF[cc=3170 time=1 0:0:0 (est=0 max_ratio=-22)]
+[    1.249910] AACP: set logbuffer_bd addr
+[    1.249920] google_charger: PPS not available
+[    1.249930] google,charger google,charger: No budgets table for google,thermal-mitigation-budgets
+[    1.253035] google,charger google,charger: No budgets table for google,wlc-thermal-mitigation-budgets
+[    1.257062] samsung-pinctrl 174d0000.pinctrl: does not have pin group gpa8-6
+[    1.257071] samsung-pinctrl 174d0000.pinctrl: could not map group config for "gpa8-6"
+[    1.257438] sec_ts spi11.0: [sec_input] sec_ts_probe
+[    1.257490] spi_master spi11: will run message pump with realtime priority
+[    1.257500] sec_ts spi11.0: [sec_input] sec_ts_probe: SPI interface(10000000 Hz)
+[    1.257939] sec_ts spi11.0: [sec_input] sec_ts_parse_dt: unavailable switch_gpio!
+[    1.258178] sec_ts spi11.0: [sec_input] sec_ts_parse_dt: lcdtype 0x00000000
+[    1.258403] sec_ts spi11.0: [sec_input] sec_ts_parse_dt: Offload device ID = "00r4" / 0x34723030
+[    1.258512] sec_ts spi11.0: [sec_input] sec_ts_parse_dt: mm2px 20
+[    1.258515] sec_ts spi11.0: [sec_input] sec_ts_parse_dt: io_burstmax: 1024, bringup: 0, FW: s6sy79x.bin, mis_cal_check: 1
+[    1.258735] google,charger google,charger: No thermal stats map for google,thermal-stats-lvl-map
+[    1.258741] google_charger: wlc-overrides-fcc=1 thermal-mitigation=1 wlc-thermal-mitigation=1 wlc-fcc-thermal-mitigation=1
+[    1.258816] google_charger: dead battery cleared uptime=1
+[    1.258826] google_charger: google_charger chg=1 bat=1 wlc=1 usb=1 ext=0 tcpm=0 init_work done
+[    1.258836] samsung-pinctrl 174d0000.pinctrl: does not have pin group gpa8-6
+[    1.258839] google,charger google,charger: chg_psy_changed name=usb evt=0
+[    1.258840] samsung-pinctrl 174d0000.pinctrl: could not map group config for "gpa8-6"
+[    1.258862] sec_ts spi11.0: [sec_input] sec_ts_probe: fw update on probe disabled!
+[    1.258867] sec_ts spi11.0: [sec_input] sec_ts_probe: tbn_register_mask = 0x1.
+[    1.258881] sec_ts spi11.0: [sec_input] sec_ts_pinctrl_configure: ACTIVE
+[    1.259318] sec_ts spi11.0: [sec_input] sec_ts_power: enable vdd
+[    1.259722] google_charger: MSC_CHG battery present
+[    1.260038] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP full=0 raw=0 stby_on=0, dc_on=0, chgr_on=1, buck_on=0, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=1 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    1.260321] google_charger: MSC_CHG no power source, disabling charging
+[    1.260671] sec_ts spi11.0: [sec_input] sec_ts_power: enable avdd
+[    1.262433] max77759-charger i2c-max77759chrg: INT : 10 80
+[    1.262537] max77759-charger i2c-max77759chrg: max77759_mode_callback:PSP_ENABLED use_case=0->0 CHG_CNFG_00=0->0
+[    1.263072] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP full=0 raw=0 stby_on=0, dc_on=0, chgr_on=1, buck_on=0, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=1 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    1.264266] max77759-charger i2c-max77759chrg: max77759_mode_callback:PSP_ENABLED use_case=0->0 CHG_CNFG_00=0->0
+[    1.264277] logbuffer_usbpd: [   29] set input max current 0 to gcpm, ret=0
+[    1.264690] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP full=0 raw=0 stby_on=0, dc_on=0, chgr_on=0, buck_on=0, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=1 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    1.265847] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP use_case=0->0 CHG_CNFG_00=0->0
+[    1.265855] google_cpm: gcpm_gbms_psy_set_property: ChargeDisable value=1 dc_index=0 dc_state=0
+[    1.266157] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP full=0 raw=0 stby_on=0, dc_on=0, chgr_on=0, buck_on=0, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=1 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    1.267499] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP use_case=0->0 CHG_CNFG_00=0->0
+[    1.267514] google_cpm: gcpm_gbms_psy_set_property: ChargeDisable value=1 dc_index=0 dc_state=-1 cop_offset=0->0
+[    1.268896] max77759-charger i2c-max77759chrg: max77759_mode_callback:PSP_DISABLE full=0 raw=0 stby_on=1, dc_on=0, chgr_on=0, buck_on=0, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=1 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    1.270082] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP use_case=0->0 CHG_CNFG_00=0->0
+[    1.270101] google_battery: MSC_DIN chg_state=0 f=0x0 chg_s=Unknown chg_t=Unknown vchg=0 icl=0
+[    1.270434] google_battery: MSC_STAT disconnect: elap=0 ssoc=65535->75 v=65535->3963 c=0->3170 hdl=0 hrs=0 hti=-1/16 csi=0/0
+[    1.275202] google_battery: MSC_VOTE msc_state=-1 cv_cnt=0 ov_cnt=0 rl_sts=0 temp_idx:-1, vbatt_idx:-1  fv_uv=-1 cc_max=-1 update_interval=-1
+[    1.275411] google,charger google,charger: chg_psy_changed name=battery evt=0
+[    1.378706] sec_ts spi11.0: [sec_input] sec_ts_wait_for_ready_with_count: 09, 00, 10, 00, 00, 00, 00, 00 [0]
+[    1.378727] sec_ts spi11.0: [sec_input] sec_ts_probe: power enable
+[    1.378990] sec_ts spi11.0: [sec_input] sec_ts_fw_init: DEVICE ID: 53, 45, 37, 92, 00
+[    1.400589] sec_ts spi11.0: [sec_input] sec_ts_fw_init: TOUCH STATUS: 20 || 00, 03, 01, 00
+[    1.401334] sec_ts spi11.0: [sec_input] sec_ts_read_information: AC, 37, 92
+[    1.402091] sec_ts spi11.0: [sec_input] sec_ts_read_information: nTX: 18, nRX: 39, rY: 3120, rX: 1440
+[    1.403311] sec_ts spi11.0: [sec_input] sec_ts_read_information: BOOT_STATUS: 20
+[    1.404844] sec_ts spi11.0: [sec_input] sec_ts_read_information: TS_STATUS: 00, 03, 01, 00
+[    1.406070] sec_ts spi11.0: [sec_input] sec_ts_read_information: Functions: 61
+[    1.406374] input: sec_touchscreen as /devices/platform/10d40000.spi/spi_master/spi11/spi11.0/input/input2
+[    1.406424] sec_ts spi11.0: [sec_input] sec_ts_heatmap_init
+[    1.406471] sec_ts spi11.0: [sec_input] sec_ts_probe: request_irq = 362
+[    1.407580] touch_offload_init: touch_offload.
+[    1.407844] sec_ts spi11.0: [sec_input] sec_ts_probe: done
+[    1.411452] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    1.411552] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    1.412073] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    1.412446] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    1.412572] [GPU cooling] index : 0, frequency : 848000
+[    1.412581] [GPU cooling] index : 1, frequency : 762000
+[    1.412587] [GPU cooling] index : 2, frequency : 701000
+[    1.412594] [GPU cooling] index : 3, frequency : 572000
+[    1.412601] [GPU cooling] index : 4, frequency : 510000
+[    1.412608] [GPU cooling] index : 5, frequency : 471000
+[    1.412615] [GPU cooling] index : 6, frequency : 400000
+[    1.412622] [GPU cooling] index : 7, frequency : 351000
+[    1.412628] [GPU cooling] index : 8, frequency : 302000
+[    1.412635] [GPU cooling] index : 9, frequency : 251000
+[    1.412641] [GPU cooling] index : 10, frequency : 202000
+[    1.412648] [GPU cooling] index : 11, frequency : 151000
+[    1.418086] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    1.420026] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    1.420069] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    1.420164] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    1.420242] mali 1c500000.mali: Priority control manager successfully loaded
+[    1.420250] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    1.421215] mali 1c500000.mali: Memory group manager is not ready
+[    1.428853] mali 1c500000.mali: Device initialization Deferred
+[    1.439233] cs40l2x i2c-c240l2x: supply VA not found, using dummy regulator
+[    1.439587] cs40l2x i2c-c240l2x: supply VP not found, using dummy regulator
+[    1.471108] cs40l2x i2c-c240l2x: Cirrus Logic CS40L25A revision B1
+[    1.498644] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    1.498716] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    1.500074] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    1.500377] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    1.500579] [GPU cooling] index : 0, frequency : 848000
+[    1.500587] [GPU cooling] index : 1, frequency : 762000
+[    1.500594] [GPU cooling] index : 2, frequency : 701000
+[    1.500600] [GPU cooling] index : 3, frequency : 572000
+[    1.500606] [GPU cooling] index : 4, frequency : 510000
+[    1.500612] [GPU cooling] index : 5, frequency : 471000
+[    1.500618] [GPU cooling] index : 6, frequency : 400000
+[    1.500624] [GPU cooling] index : 7, frequency : 351000
+[    1.500630] [GPU cooling] index : 8, frequency : 302000
+[    1.500636] [GPU cooling] index : 9, frequency : 251000
+[    1.500642] [GPU cooling] index : 10, frequency : 202000
+[    1.500649] [GPU cooling] index : 11, frequency : 151000
+[    1.506085] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    1.508389] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    1.508423] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    1.508477] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    1.508527] mali 1c500000.mali: Priority control manager successfully loaded
+[    1.508533] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    1.509207] mali 1c500000.mali: Memory group manager is not ready
+[    1.514485] mali 1c500000.mali: Device initialization Deferred
+[    1.999666] logbuffer_usbpd: [   30] Succeeded setting polarity USB 1
+[    1.999736] logbuffer_usbpd: [   31] Succeeded setting polarity USB_HOST 1
+[    2.000149] logbuffer_usbpd: [   32] pd_data_capable:0 no_bc_12:0 bc12_data_capable:0 attached:1 debug_acc:0 bc12_running:1 data_active:0
+[    2.000509] google,charger google,charger: chg_psy_changed name=usb evt=0
+[    2.001052] logbuffer_usbpd: [   33] ONLINE:0 USB_TYPE:5
+[    2.001199] google,charger google,charger: chg_psy_changed name=tcpm-source-psy-i2c-max77759tcpc evt=0
+[    2.001729] logbuffer_usbpd: [   34] icl_work_item: ONLINE:0 USB_TYPE:5 CURRENT_MAX:0 VOLTAGE_MAX:5000000
+[    2.001747] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI full=0 raw=0 stby_on=1, dc_on=0, chgr_on=0, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=1 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    2.001834] set wlc disable, vote=CPOUT_EN_VOTER
+[    2.002563] logbuffer_usbpd: [   35] set voltage max 5000000 to gcpm, ret=0
+[    2.002574] logbuffer_usbpd: [   36] sink_enabled: N
+[    2.002615] google,charger google,charger: chg_psy_changed name=usb evt=0
+[    2.003781] google,charger google,charger: chg_psy_changed name=main-charger evt=0
+[    2.006171] google,charger google,charger: chg_psy_changed name=gcpm evt=0
+[    2.007068] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP use_case=0->0 CHG_CNFG_00=0->0
+[    2.007528] logbuffer_usbpd: [   37] ONLINE:1 USB_TYPE:5
+[    2.007552] google,charger google,charger: chg_psy_changed name=tcpm-source-psy-i2c-max77759tcpc evt=0
+[    2.007567] logbuffer_usbpd: [   38] icl_work_item: ONLINE:1 USB_TYPE:5 CURRENT_MAX:0 VOLTAGE_MAX:5000000
+[    2.008416] logbuffer_usbpd: [   39] set voltage max 5000000 to gcpm, ret=0
+[    2.008421] logbuffer_usbpd: [   40] sink_enabled: Y
+[    2.008428] google,charger google,charger: chg_psy_changed name=usb evt=0
+[    2.008460] sec_ts spi11.0: [sec_input] sec_ts_charger_work: force_wlc(0->0), usb_present(0->1), wlc_online(0->0), charger_mode(0x1->0x2)
+[    2.008572] sec_ts spi11.0: [sec_input] sec_ts_charger_work: charger_mode change from 0x1 to 0x2
+[    2.008979] google,charger google,charger: online:0->0 [USB:0/WLC:0/EXT:0], present:0->1 [USB:1/WLC:0/EXT:0] (stop_charging:1)
+[    2.009155] google_charger: MSC_CHG disable_charging -1 -> 0
+[    2.009158] google_charger: MSC_CHG disable_pwrsrc -1 -> 0
+[    2.010496] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI full=0 raw=0 stby_on=1, dc_on=0, chgr_on=0, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=1 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    2.019565] logbuffer_usbpd: [   41] pd_data_capable:0 no_bc_12:0 bc12_data_capable:1 attached:1 debug_acc:0 bc12_running:1 data_active:0
+[    2.019624] google,charger google,charger: chg_psy_changed name=usb evt=0
+[    2.020773] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP use_case=0->0 CHG_CNFG_00=0->0
+[    2.025000] google_cpm: gcpm_gbms_psy_set_property: ChargeDisable value=1 dc_index=0 dc_state=-1
+[    2.025884] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI full=0 raw=0 stby_on=1, dc_on=0, chgr_on=0, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=1 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    2.027434] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP use_case=0->0 CHG_CNFG_00=0->0
+[    2.027451] google_cpm: gcpm_gbms_psy_set_property: ChargeDisable value=1 dc_index=0 dc_state=-1 cop_offset=0->0
+[    2.028786] max77759-charger i2c-max77759chrg: max77759_mode_callback:PSP_DISABLE full=0 raw=0 stby_on=1, dc_on=0, chgr_on=0, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=1 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    2.029928] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP use_case=0->0 CHG_CNFG_00=0->0
+[    2.031023] google_battery: MSC_DIN chg_state=fb901030000 f=0x0 chg_s=Not Charging chg_t=N/A vchg=4025 icl=0
+[    2.034604] google_battery: MSC_JEITA temp=306 ok, enabling charging
+[    2.035361] google_battery: MSC_SEED temp=306 vb=4025625 temp_idx:-1->2, vbatt_idx:-1->0
+[    2.035374] google_battery: MSC_LOGIC temp_idx:-1->2, vbatt_idx:-1->0, fv=-1->4200000, cc_max=4910000, ui=30000 cv_cnt=3 ov_cnt=0
+[    2.035383] google_battery: MSC_VOTE msc_state=1 cv_cnt=3 ov_cnt=0 rl_sts=0 temp_idx:2, vbatt_idx:0  fv_uv=4200000 cc_max=4910000 update_interval=30000
+[    2.036105] ssoc=75 temp=306 CSI[speed=0,0,0 type=5 status=-1 lvl=0,0 TTF[cc=3168 time=2 0:0:0 (est=-1 max_ratio=0)]
+[    2.036514] ssoc=75 temp=306 CSI[speed=0,0,0 type=5 status=31 lvl=0,0 TTF[cc=3168 time=2 0:0:0 (est=-1 max_ratio=0)]
+[    2.037447] google_charger: MSC_CHG power source usb=0 wlc=0, ext=0 enabling charging
+[    2.038083] max77759-charger i2c-max77759chrg: max77759_mode_callback:PSP_ENABLED full=0 raw=0 stby_on=1, dc_on=0, chgr_on=1, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=1 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    2.041891] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP use_case=0->0 CHG_CNFG_00=0->0
+[    2.041905] google_cpm: gcpm_gbms_psy_set_property: ChargeDisable value=0 dc_index=0 dc_state=-1
+[    2.041912] google_cpm: gcpm_gbms_psy_set_property: ChargeDisable value=0 dc_index=0 dc_state=0
+[    2.043362] max77759-charger i2c-max77759chrg: max77759_mode_callback:PSP_ENABLED full=0 raw=0 stby_on=0, dc_on=0, chgr_on=1, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=1 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    2.047497] max77759-charger i2c-max77759chrg: max77759_mode_callback:CHGIN_SUSP use_case=0->0 CHG_CNFG_00=0->0
+[    2.053118] google_battery: MSC_DIN chg_state=fb901030000 f=0x0 chg_s=Not Charging chg_t=N/A vchg=4025 icl=0
+[    2.053678] google_battery: MSC_DSG vbatt_idx:0->0 vt=4200000 fv_uv=4200000 vb=4025625 ib=-466562 cv_cnt=3 ov_cnt=0
+[    2.053694] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4200000->4200000, cc_max=4910000, ui=30000 cv_cnt=3 ov_cnt=0
+[    2.057914] logbuffer_usbpd: [   42] pd_data_capable:0 no_bc_12:0 bc12_data_capable:1 attached:1 debug_acc:0 bc12_running:0 data_active:0
+[    2.061137] google_charger: MSC_CHG fv_uv=-1->-1 cc_max=-1->0 topoff=0->0 rc=0
+[    2.164315] phy_exynos_usbdrd 11100000.phy: exynos_usbdrd_usb_update: phy port[1]
+[    2.164322] exynos-dwc3 11110000.usb: turn on USB gadget
+[    2.164326] exynos-dwc3 11110000.usb: set desired role to device
+[    2.164684] logbuffer_usbpd: [   43] Succeeded turning on Device
+[    2.164815] exynos_pd_hsi0_ldo_manual_control ldo = 1
+[    2.166366] exynos_usbdrd_utmi_init: +++
+[    2.168627] exynos_usbdrd_utmi_init: ---
+[    2.178725] phy_exynos_usbdp_g2_v4_enable: reg000:000000007a360ab0, reg0001:00000000200c3ff1
+[    2.300403] exynos-dwc3 11110000.usb: role switched from none to device
+[    2.385815] cs40l2x i2c-c240l2x: Loaded 11 waveforms from cs40l20.bin, last modified on 2025-08-02
+[    2.389328] cs40l2x i2c-c240l2x: Firmware revision 10.7.9
+[    2.389343] cs40l2x i2c-c240l2x: Firmware ID 0x1400CB
+[    2.389353] cs40l2x i2c-c240l2x: Max. wavetable size: 1860 bytes (XM), 5250 bytes (YM)
+[    2.434327] sec_ts spi11.0: [sec_input] sec_ts_fw_update_work: Beginning firmware update after probe.
+[    2.434934] sec_ts spi11.0: [sec_input] sec_ts_read_calibration_report: count: 6, pass cnt: 6, fail cnt: 0, status: A2, param ver: 28 31 1 4
+[    2.434949] sec_ts spi11.0: [sec_input] sec_ts_firmware_update_on_probe: initial firmware update s6sy79x.bin, cal: A2
+[    2.436699] sec_ts spi11.0: [sec_input] sec_ts_firmware_update_on_probe: request firmware done! size = 218924
+[    2.436709] sec_ts spi11.0: [sec_input] sec_ts_save_version_of_bin: img_ver of bin: 28.31.1.19
+[    2.436716] sec_ts spi11.0: [sec_input] sec_ts_save_version_of_bin: core_ver of bin: 28.31.1.0
+[    2.436723] sec_ts spi11.0: [sec_input] sec_ts_save_version_of_bin: config_ver of bin: 28.31.1.4
+[    2.437255] sec_ts spi11.0: [sec_input] sec_ts_save_version_of_ic: IC Image version info: 28.31.1.19
+[    2.437517] sec_ts spi11.0: [sec_input] sec_ts_save_version_of_ic: IC Core version info: 28.31.1.0,
+[    2.437752] sec_ts spi11.0: [sec_input] sec_ts_save_version_of_ic: IC config version info: 28.31.1.4
+[    2.437761] sec_ts spi11.0: [sec_input] sec_ts_firmware_update_on_probe: skip fw update
+[    2.469389] logbuffer_usbpd: [   44] Succeeded setting polarity USB 1
+[    2.469405] logbuffer_usbpd: [   45] Succeeded setting polarity USB_HOST 1
+[    2.469495] logbuffer_usbpd: [   46] pd_data_capable:0 no_bc_12:0 bc12_data_capable:1 attached:1 debug_acc:0 bc12_running:0 data_active:1
+[    2.472982] google_battery: MSC_DIN chg_state=fb601030000 f=0x0 chg_s=Not Charging chg_t=N/A vchg=4022 icl=0
+[    2.474663] google_battery: MSC_DSG vbatt_idx:0->0 vt=4200000 fv_uv=4200000 vb=4022500 ib=-489375 cv_cnt=3 ov_cnt=0
+[    2.474681] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4200000->4200000, cc_max=4910000, ui=30000 cv_cnt=3 ov_cnt=0
+[    2.679226] sec_ts spi11.0: [sec_input] get_tsp_nvm_data: offset: 0 data: 00
+[    2.685478] android_work: sent uevent USB_STATE=CONNECTED
+[    2.836007] android_work: sent uevent USB_STATE=CONFIGURED
+[    2.836850] IPv6: ADDRCONF(NETDEV_CHANGE): usb0: link becomes ready
+[    2.923132] sec_ts spi11.0: [sec_input] get_tsp_nvm_data: offset: 1 data: 00
+[    3.053084] google_battery: MSC_DIN chg_state=fb901030000 f=0x0 chg_s=Not Charging chg_t=N/A vchg=4025 icl=0
+[    3.054640] google_battery: MSC_DSG vbatt_idx:0->0 vt=4200000 fv_uv=4200000 vb=4025000 ib=-450625 cv_cnt=3 ov_cnt=0
+[    3.055729] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4200000->4200000, cc_max=4910000, ui=30000 cv_cnt=3 ov_cnt=0
+[    3.122487] logbuffer_usbpd: [   47] ONLINE:1 USB_TYPE:5
+[    3.122932] logbuffer_usbpd: [   48] icl_work_item: ONLINE:1 USB_TYPE:5 CURRENT_MAX:0 VOLTAGE_MAX:5000000
+[    3.122948] logbuffer_usbpd: [   49] set voltage max 5000000 to gcpm, ret=0
+[    3.122959] logbuffer_usbpd: [   50] sink_enabled: Y
+[    3.128807] google_battery: MSC_DIN chg_state=fb901030000 f=0x0 chg_s=Not Charging chg_t=N/A vchg=4025 icl=0
+[    3.131880] google_battery: MSC_DSG vbatt_idx:0->0 vt=4200000 fv_uv=4200000 vb=4025000 ib=-450625 cv_cnt=3 ov_cnt=0
+[    3.131908] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4200000->4200000, cc_max=4910000, ui=30000 cv_cnt=3 ov_cnt=0
+[    3.166899] sec_ts spi11.0: [sec_input] get_tsp_nvm_data: offset: 54 data: FF
+[    3.410266] sec_ts spi11.0: [sec_input] get_tsp_nvm_data: offset: 55 data: FF
+[    3.410355] sec_ts spi11.0: [sec_input] sec_ts_read_init_info: fac_nv: 00, cal_count: 00
+[    3.410369] sec_ts spi11.0: [sec_input] execute_selftest: Self test start!
+[    3.513804] nfc: Unknown symbol rfkill_blocked (err -2)
+[    3.514036] nfc: Unknown symbol rfkill_alloc (err -2)
+[    3.514100] nfc: Unknown symbol rfkill_register (err -2)
+[    3.514168] nfc: Unknown symbol rfkill_destroy (err -2)
+[    3.514227] nfc: Unknown symbol rfkill_unregister (err -2)
+[    3.530024] st21nfc_dev_init: Loading st21nfc driver (version 2.0.1A)
+[    3.535626] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    3.535711] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    3.536148] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    3.536484] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    3.536742] [GPU cooling] index : 0, frequency : 848000
+[    3.536750] [GPU cooling] index : 1, frequency : 762000
+[    3.536757] [GPU cooling] index : 2, frequency : 701000
+[    3.536764] [GPU cooling] index : 3, frequency : 572000
+[    3.536771] [GPU cooling] index : 4, frequency : 510000
+[    3.536778] [GPU cooling] index : 5, frequency : 471000
+[    3.536784] [GPU cooling] index : 6, frequency : 400000
+[    3.536791] [GPU cooling] index : 7, frequency : 351000
+[    3.536797] [GPU cooling] index : 8, frequency : 302000
+[    3.536804] [GPU cooling] index : 9, frequency : 251000
+[    3.536810] [GPU cooling] index : 10, frequency : 202000
+[    3.536817] [GPU cooling] index : 11, frequency : 151000
+[    3.542607] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    3.543536] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    3.543566] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    3.543621] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    3.543662] mali 1c500000.mali: Priority control manager successfully loaded
+[    3.543667] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    3.544882] mali 1c500000.mali: Memory group manager is not ready
+[    3.555674] mali 1c500000.mali: Device initialization Deferred
+[    3.579924] logbuffer_usbpd: [   51] Succeeded setting polarity USB 1
+[    3.579953] logbuffer_usbpd: [   52] Succeeded setting polarity USB_HOST 1
+[    3.580046] logbuffer_usbpd: [   53] pd_data_capable:0 no_bc_12:0 bc12_data_capable:1 attached:1 debug_acc:0 bc12_running:0 data_active:1
+[    3.585004] google_battery: MSC_DIN chg_state=fbb01030000 f=0x0 chg_s=Not Charging chg_t=N/A vchg=4027 icl=0
+[    3.587235] google_battery: MSC_DSG vbatt_idx:0->0 vt=4200000 fv_uv=4200000 vb=4027812 ib=-455312 cv_cnt=3 ov_cnt=0
+[    3.587253] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4200000->4200000, cc_max=4910000, ui=30000 cv_cnt=3 ov_cnt=0
+[    4.232038] logbuffer_usbpd: [   54] ONLINE:1 USB_TYPE:5
+[    4.232294] logbuffer_usbpd: [   55] icl_work_item: ONLINE:1 USB_TYPE:5 CURRENT_MAX:0 VOLTAGE_MAX:5000000
+[    4.232320] logbuffer_usbpd: [   56] set voltage max 5000000 to gcpm, ret=0
+[    4.232343] logbuffer_usbpd: [   57] sink_enabled: Y
+[    4.235941] google_battery: MSC_DIN chg_state=fb801030000 f=0x0 chg_s=Not Charging chg_t=N/A vchg=4024 icl=0
+[    4.237414] google_battery: MSC_DSG vbatt_idx:0->0 vt=4200000 fv_uv=4200000 vb=4024531 ib=-476875 cv_cnt=3 ov_cnt=0
+[    4.237783] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4200000->4200000, cc_max=4910000, ui=30000 cv_cnt=3 ov_cnt=0
+[    4.682575] logbuffer_usbpd: [   58] ONLINE:1 USB_TYPE:5
+[    4.683211] logbuffer_usbpd: [   59] icl_work_item: ONLINE:1 USB_TYPE:5 CURRENT_MAX:0 VOLTAGE_MAX:5000000
+[    4.683253] logbuffer_usbpd: [   60] set voltage max 5000000 to gcpm, ret=0
+[    4.683291] logbuffer_usbpd: [   61] sink_enabled: Y
+[    4.688953] google_battery: MSC_DIN chg_state=f9401030000 f=0x0 chg_s=Not Charging chg_t=N/A vchg=3988 icl=0
+[    4.690016] google_battery: MSC_DSG vbatt_idx:0->0 vt=4200000 fv_uv=4200000 vb=3988281 ib=-800000 cv_cnt=3 ov_cnt=0
+[    4.690037] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4200000->4200000, cc_max=4910000, ui=30000 cv_cnt=3 ov_cnt=0
+[    4.931041] sec_ts spi11.0: [sec_input] sec_ts_wait_for_ready_with_count: 1D, 41, 00, 00, 00, 00, 00, 00 [0]
+[    4.931058] sec_ts spi11.0: [sec_input] execute_selftest: Self test done!
+
+[    4.938079] [sec_input] sec_ts : SIG 46, 4C, 45, 53  [sec_input] sec_ts : VER  0,  0,  2, 21  
+[    4.938101] [sec_input] sec_ts : SIZ  0,  0,  8, F0  [sec_input] sec_ts : CRC 91, 66, 96, 75  
+[    4.938119] [sec_input] sec_ts : RES  0,  0,  0,  0  [sec_input] sec_ts : COU  0,  0,  0, 7A  
+[    4.938137] [sec_input] sec_ts : PAS  0,  0,  0, 7A  [sec_input] sec_ts : FAI  0,  0,  0,  0  
+[    4.938156] [sec_input] sec_ts : CHA  0,  0, 12, 27  [sec_input] sec_ts : AMB  2,  8,  1, 73  
+[    4.938173] [sec_input] sec_ts : RXS  0,  0,  0,  0  [sec_input] sec_ts : TXS  0,  0,  0,  0  
+[    4.938191] [sec_input] sec_ts : RXO  0,  0,  0,  0  [sec_input] sec_ts : TXO  0,  0,  0,  0  
+[    4.938208] [sec_input] sec_ts : RXG  0,  0,  0,  0  [sec_input] sec_ts : TXG  0,  0,  0,  0  
+[    4.938225] [sec_input] sec_ts : RXR  0,  0,  0,  0  [sec_input] sec_ts : TXT  0,  0,  0,  0  
+[    4.938240] [sec_input] sec_ts : RXT  0,  0,  0,  0  [sec_input] sec_ts : TXR  0,  0,  0,  0  
+[    4.938263] sec_ts spi11.0: [sec_input] sec_ts_read_init_info: 00 00 00 00
+[    5.092110] google,charger google,charger: online:0->1 [USB:1/WLC:0/EXT:0], present:1->1 [USB:1/WLC:0/EXT:0] (stop_charging:0)
+[    5.093144] max77759-charger i2c-max77759chrg: max77759_mode_callback:PSP_ENABLED full=0 raw=0 stby_on=0, dc_on=0, chgr_on=1, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=0 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    5.100018] gs101_to_standby: use_case=0->1 from_otg=0 need_stby=0
+[    5.101974] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI use_case=0->1 CHG_CNFG_00=0->4
+[    5.103625] max77759-charger i2c-max77759chrg: INT : 00 80
+[    5.104724] max77759-charger i2c-max77759chrg: max77759_mode_callback:PSP_ENABLED full=0 raw=0 stby_on=0, dc_on=0, chgr_on=1, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=0 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    5.106661] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI use_case=1->1 CHG_CNFG_00=4->4
+[    5.106708] logbuffer_usbpd: [   62] set input max current 1500000 to gcpm, ret=0
+[    5.108073] google_charger: usbchg=USB_CDP typec=null usbv=5075 usbc=0 usbMv=5000 usbMc=1500 usbOc=0
+[    5.111860] google_battery: MSC_DIN chg_state=5dc0fb901030001 f=0x1 chg_s=Not Charging chg_t=N/A vchg=4025 icl=1500
+[    5.113097] google_battery: MSC_DSG vbatt_idx:0->0 vt=4200000 fv_uv=4200000 vb=4025781 ib=-459375 cv_cnt=3 ov_cnt=0
+[    5.113447] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4200000->4200000, cc_max=4910000, ui=30000 cv_cnt=3 ov_cnt=0
+[    5.114560] google_cpm: CHG_CHK: start PPS_Work for dc_index=1 at 5
+[    5.115444] max77759-charger i2c-max77759chrg: max77759_mode_callback:CC_MAX full=0 raw=0 stby_on=0, dc_on=0, chgr_on=2, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=0 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    5.116604] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI use_case=1->1 CHG_CNFG_00=4->5
+[    5.116608] google_charger: MSC_CHG fv_uv=-1->4200000 cc_max=0->4910000 topoff=0->-1 rc=0
+[    5.314047] sec_ts spi11.0: [sec_input] sec_ts_read_raw_data: 3, ALL
+[    5.314065] sec_ts spi11.0: [sec_input] sec_ts_fix_tmode: mode 2 state 2
+[    5.370723] sec_ts spi11.0: [sec_input] sec_ts_read_frame
+[    5.437583] sec_ts spi11.0: [sec_input] sec_ts_print_frame
+[    5.437682] sec_ts spi11.0: [sec_input]       TX 00  01  02  03  04  05  06  07  08  09  10  11  12  13  14  15  16  17 
+[    5.437742] sec_ts spi11.0: [sec_input]  +------------------------------------------------------------------------
+[    5.437818] sec_ts spi11.0: [sec_input] Rx00 |  -115 -109 -73 -63 -56 -52 -66 -98 -90 -85 -62 -52 -62 -78 -63 -100 -59 -83
+[    5.438084] sec_ts spi11.0: [sec_input] Rx01 |   13  25  28  30  26  26  30  30  33  33  33  27  25  29  29  31  22  10
+[    5.438168] sec_ts spi11.0: [sec_input] Rx02 |    9  11  13  13  11  15  15  14  20  14  16  16  13  17  15  17  12   7
+[    5.438243] sec_ts spi11.0: [sec_input] Rx03 |    7   7   8   9   4   8   6   8   7   7   5   9   5   9   9   7   7   6
+[    5.438319] sec_ts spi11.0: [sec_input] Rx04 |    6   6   4   6   3   4   5   4   3   3   3   3   4   5   6   6   3   3
+[    5.438396] sec_ts spi11.0: [sec_input] Rx05 |    6   6   4   4   2   4   4   1   5   4   1   3   2   3   5   2   4   3
+[    5.438469] sec_ts spi11.0: [sec_input] Rx06 |    4   4   4   4   3   3   3   4   6   3   0   2   1   3   4   7   0   4
+[    5.438549] sec_ts spi11.0: [sec_input] Rx07 |    6   6   4   4   2   4   4   6   3   7   3   1  -1   2   5   5   3   2
+[    5.438621] sec_ts spi11.0: [sec_input] Rx08 |    7   3   3   3   0   2   2   2   4   3   2   2   0   2   1   4   0   3
+[    5.438697] sec_ts spi11.0: [sec_input] Rx09 |    2   4   2   3   1   3   2   5   4   3   1   1   2   3   2   4   2   1
+[    5.438771] sec_ts spi11.0: [sec_input] Rx10 |    2   2   4   0   3   3   3   3   2   2   1   2   1   3   5   3   4   2
+[    5.438845] sec_ts spi11.0: [sec_input] Rx11 |    1   4   3   3   3   2   5   5   3   5   3   3   1   3   4   5   1   3
+[    5.438920] sec_ts spi11.0: [sec_input] Rx12 |    1   3   1   1   3   1   3   3   5   3   1   3   2   2   2   2   2   2
+[    5.438995] sec_ts spi11.0: [sec_input] Rx13 |    2   2   2   2   0   2   4   2  -1   1   1   3  -2   2   1   2   3   3
+[    5.439069] sec_ts spi11.0: [sec_input] Rx14 |    2   1   3   1   3   1   5   2   4   2   4   4   3   2   2   4   1   1
+[    5.439143] sec_ts spi11.0: [sec_input] Rx15 |    2   0   1   2   2   2   2   4   3   1   1   1   1   1   2   1   1   3
+[    5.439217] sec_ts spi11.0: [sec_input] Rx16 |    1  -1   2   1   1   3   3   3   1   1   0   3   1   0   4   3   3   1
+[    5.439291] sec_ts spi11.0: [sec_input] Rx17 |    3   0   2  -1   1   0   2   1   3   3   1   3   3   3   1   2   1   4
+[    5.439365] sec_ts spi11.0: [sec_input] Rx18 |    0   2   0   2   1   0   3   3   1   3   2   1   2   2   1   3   1   0
+[    5.439439] sec_ts spi11.0: [sec_input] Rx19 |   -2   1   1   1  -2   0   0   4   0   1   0   0   0   1   2   2  -1   0
+[    5.439512] sec_ts spi11.0: [sec_input] Rx20 |   -5   1  -5  -3   1  -1   1   3  -1   1  -1  -1   7  -2  -2   3  -4   4
+[    5.439582] sec_ts spi11.0: [sec_input] Rx21 |    2   0   4   4  -2   2   0   2   3   2   3   1   2   4   4   2   2   2
+[    5.439657] sec_ts spi11.0: [sec_input] Rx22 |    1   0   1  -1   2   0   2   4   0   1   2   3  -2   2   0   2   3   1
+[    5.439729] sec_ts spi11.0: [sec_input] Rx23 |    1   2   2  -2   0  -1   1   0  -2   2   1   0   1   1   1   1   2  -1
+[    5.439801] sec_ts spi11.0: [sec_input] Rx24 |    0   1  -1   1  -1  -2   1   0   0   1   2  -3   0   2   1   0   1   1
+[    5.439872] sec_ts spi11.0: [sec_input] Rx25 |    1  -1   3   1   0   3   2   1  -1   1   1  -1   2   1   1   1  -3   1
+[    5.439947] sec_ts spi11.0: [sec_input] Rx26 |    2   2   0   2   1  -1   3   3   4   1  -1   3   0  -2   0   2  -3  -1
+[    5.440021] sec_ts spi11.0: [sec_input] Rx27 |   -1   2  -1   0  -1  -1   3   2   1   0   1   3   1   1  -1   0   0   0
+[    5.440096] sec_ts spi11.0: [sec_input] Rx28 |    1   4   1   0   1   1   2   0   0   0   0   0  -1   1   3  -1   1   1
+[    5.440170] sec_ts spi11.0: [sec_input] Rx29 |    1  -1   1   1  -2  -1   4   2  -3   1   1  -1  -2   0  -2   0   1  -1
+[    5.440242] sec_ts spi11.0: [sec_input] Rx30 |    1   0   0  -1   2   0   2   2   1   1   0   1   0   3   1  -3   0   0
+[    5.440312] sec_ts spi11.0: [sec_input] Rx31 |   -1   1   1  -3  -1   0   3   1   1  -1  -1   3  -2  -2   2  -2  -2   0
+[    5.440381] sec_ts spi11.0: [sec_input] Rx32 |   -3  -1   2   1   1  -2   1   3  -1   3   0   1   0  -1  -4  -2  -2   0
+[    5.440450] sec_ts spi11.0: [sec_input] Rx33 |    1   1  -3   1   1   1   1   1  -3   1   1  -2   0   0   2  -2  -2   1
+[    5.440520] sec_ts spi11.0: [sec_input] Rx34 |   -2   0   0  -2  -3   1  -1   1  -3  -1   1   1   0  -2   0  -1  -1   1
+[    5.440590] sec_ts spi11.0: [sec_input] Rx35 |   -3  -2   0  -2  -3  -3  -2  -1  -3  -5  -1  -3  -2  -3  -4  -1  -1  -2
+[    5.440661] sec_ts spi11.0: [sec_input] Rx36 |    0   0  -8  -6  -5  -6  -5  -3 -13  -9  -7  -5  -7  -5  -4  -3  -2   0
+[    5.440734] sec_ts spi11.0: [sec_input] Rx37 |   -7  -9 -11 -12 -14 -15 -10 -16 -22 -22 -16 -12 -13 -13 -10 -10  -9  -6
+[    5.440809] sec_ts spi11.0: [sec_input] Rx38 |   -5 -15 -21 -23 -25 -22 -22 -20 -16 -14 -19 -22 -23 -20 -24 -20 -16  -1
+[    5.442243] sec_ts spi11.0: [sec_input] sec_ts_release_tmode
+[    5.634504] logbuffer_usbpd: [   63] ONLINE:1 USB_TYPE:5
+[    5.634639] logbuffer_usbpd: [   64] icl_work_item: ONLINE:1 USB_TYPE:5 CURRENT_MAX:0 VOLTAGE_MAX:5000000
+[    5.635190] logbuffer_usbpd: [   65] set voltage max 5000000 to gcpm, ret=0
+[    5.635223] logbuffer_usbpd: [   66] sink_enabled: Y
+[    5.643003] google_charger: usbchg=USB_CDP typec=null usbv=4600 usbc=1141 usbMv=5000 usbMc=1500 usbOc=1141
+[    5.646821] google_battery: MSC_DIN chg_state=5dc104332010009 f=0x9 chg_s=Charging chg_t=Taper vchg=4163 icl=1500
+[    5.648547] google_battery: MSC_ROUND: fv_uv=4215000 vtier=4200000 dc_fv_uv_max=4200000 fv_max=4305000 -> 4210000
+[    5.648557] google_battery: MSC_RAISE vt=4200000 vb=4163437 fv_uv=4200000->4210000
+[    5.648566] google_battery: MSC_WAIT s:12->13 vt=4200000 fv_uv=4210000 vb=4163437 ib=776250 cv_cnt=2 ov_cnt=0 t_cnt=0
+[    5.648579] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4200000->4210000, cc_max=4910000, ui=2000 cv_cnt=2 ov_cnt=0
+[    5.650511] google_cpm: CHG_CHK: dc_ena=0 dc_done=0 stop PPS_Work for dc_index=1
+[    5.650523] google_charger: MSC_CHG fv_uv=4200000->4210000 cc_max=4910000->4910000 topoff=-1->-1 rc=0
+[    5.651749] max77759-charger i2c-max77759chrg: max77759_mode_callback:CC_MAX full=0 raw=0 stby_on=0, dc_on=0, chgr_on=2, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=0 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    5.653112] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI use_case=1->1 CHG_CNFG_00=5->5
+[    5.653445] max77759-charger i2c-max77759chrg: max77759_mode_callback:CC_MAX full=0 raw=0 stby_on=0, dc_on=0, chgr_on=2, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=0 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    5.654827] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI use_case=1->1 CHG_CNFG_00=5->5
+[    5.655162] max77759-charger i2c-max77759chrg: max77759_mode_callback:PSP_ENABLED full=0 raw=0 stby_on=0, dc_on=0, chgr_on=2, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=0 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[    5.656520] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI use_case=1->1 CHG_CNFG_00=5->5
+[    5.656536] PPS_Work: done elap=0 dc_state=0 0->0
+[    6.121501] google_charger: usbchg=USB_CDP typec=null usbv=4600 usbc=1198 usbMv=5000 usbMc=1500 usbOc=1198
+[    6.123577] google_battery: MSC_TTF: est:3772(62min), max_ratio:161 [0:0,-467,750][1:0,0,0][2:0,0,0]
+[    6.125341] google_battery: MSC_DIN chg_state=5dc104b32010009 f=0x9 chg_s=Charging chg_t=Taper vchg=4171 icl=1500
+[    6.127334] google_battery: MSC_ROUND: fv_uv=4225000 vtier=4200000 dc_fv_uv_max=4200000 fv_max=4305000 -> 4220000
+[    6.127350] google_battery: MSC_RAISE vt=4200000 vb=4171250 fv_uv=4210000->4220000
+[    6.127360] google_battery: MSC_WAIT s:12->13 vt=4200000 fv_uv=4220000 vb=4171250 ib=816562 cv_cnt=2 ov_cnt=0 t_cnt=0
+[    6.131343] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4210000->4220000, cc_max=4910000, ui=2000 cv_cnt=2 ov_cnt=0
+[    6.132401] google_cpm: CHG_CHK: start PPS_Work for dc_index=1 at 6
+[    6.132960] google_charger: MSC_CHG fv_uv=4210000->4220000 cc_max=4910000->4910000 topoff=-1->-1 rc=0
+[    6.605836] max777x9_pmic_irq: 3 callbacks suppressed
+[    6.605851] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[    6.606740] max77759-charger i2c-max77759chrg: INT : 90 0c
+[    6.632941] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    6.633516] cfg80211: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    6.634078] cfg80211: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    6.634191] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    6.634205] cfg80211: failed to load regulatory.db
+[    6.658352] logbuffer_usbpd: [   67] ONLINE:1 USB_TYPE:5
+[    6.658388] chg_psy_changed: 15 callbacks suppressed
+[    6.658391] google,charger google,charger: chg_psy_changed name=tcpm-source-psy-i2c-max77759tcpc evt=0
+[    6.658455] logbuffer_usbpd: [   68] icl_work_item: ONLINE:1 USB_TYPE:5 CURRENT_MAX:0 VOLTAGE_MAX:5000000
+[    6.658756] logbuffer_usbpd: [   69] set voltage max 5000000 to gcpm, ret=0
+[    6.658766] logbuffer_usbpd: [   70] sink_enabled: Y
+[    6.658777] google,charger google,charger: chg_psy_changed name=usb evt=0
+[    6.666785] google_charger: usbchg=USB_CDP typec=null usbv=4600 usbc=1260 usbMv=5000 usbMc=1500 usbOc=1260
+[    6.668392] google_battery: MSC_DIN chg_state=5dc105303010005 f=0x5 chg_s=Charging chg_t=Fast vchg=4179 icl=1500
+[    6.669210] google_battery: MSC_FAST vt=4200000 vb=4179687 ib=878437 fv_uv=4220000->4220000 vchrg=4179 cv_cnt=2 no_back=0
+[    6.669214] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4220000->4220000, cc_max=4910000, ui=30000 cv_cnt=1 ov_cnt=0
+[    6.700993] [15:44:06.634777][dhd][wlan]_dhd_module_init in, retry=1
+[    6.702609] dhd_init_wlan_mem: WIFI MEM Allocated
+[    6.702895] [15:44:06.636680][dhd][wlan]dhd_wifi_init_gpio: gpio_request WL_REG_ON done - WLAN_EN: GPIO 160
+[    6.702910] [15:44:06.636696][dhd][wlan]dhd_wifi_init_gpio: WL_REG_ON is pulled up
+[    6.853260] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[    6.854750] max77759-charger i2c-max77759chrg: INT : 90 04
+[    6.911094] [15:44:06.844875][dhd][wlan]dhd_wifi_init_gpio: gpio_request WLAN_HOST_WAKE done - WLAN_HOST_WAKE: GPIO 53
+[    6.911469] [15:44:06.845252][dhd][wlan]dhd_wlan_init_hardware_info: hw_sku is G8V0U, val_sku is MMW
+[    6.911491] [15:44:06.845277][dhd][wlan]dhd_wlan_init: FINISH.......
+[    6.911507] wbrc_init
+[    6.913327] device class created correctly
+[    6.913354] [15:44:06.847138][dhd][wlan]wifi_platform_bus_enumerate device present 1
+[    6.914589] logbuffer_pcie1: [   71] OC Initial Status check: 0x5FC(0xf0)
+
+[    6.914653] exynos-pcie-rc 14520000.pcie: AFC cal mode set to restart
+[    6.947126] logbuffer_pcie1: [   72] D state: 0, LTSSM: 0
+[    6.947805] logbuffer_pcie1: [   73] L0(0x11)
+[    6.962364] pci 0001:01:00.0: [14e4:4441] type 00 class 0x028000
+[    6.962401] pci 0001:01:00.0: reg 0x10: [mem 0x00000000-0x0000ffff 64bit]
+[    6.962425] pci 0001:01:00.0: reg 0x18: [mem 0x00000000-0x003fffff 64bit]
+[    6.962568] pci 0001:01:00.0: supports D1 D2
+[    6.962576] pci 0001:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[    6.974201] pcieport 0001:00:00.0: BAR 14: assigned [mem 0x60200000-0x607fffff]
+[    6.974222] pci 0001:01:00.0: BAR 2: assigned [mem 0x60400000-0x607fffff 64bit]
+[    6.974243] pci 0001:01:00.0: BAR 0: assigned [mem 0x60200000-0x6020ffff 64bit]
+[    6.974328] exynos-pcie-rc 14520000.pcie: Wifi DMA operations are changed
+[    6.974521] [15:44:06.908305][dhd][wlan]PCI_PROBE:  bus 1, slot 0,vendor 14E4, device 4441(good PCI location)
+[    6.974539] [15:44:06.908324][dhd][wlan]dhdpcie_init: found adapter info 'DHD generic adapter'
+[    6.974567] [15:44:06.908352][dhd][wlan]succeed to alloc static buf
+[    6.974588] pcieh 0001:01:00.0: enabling device (0000 -> 0002)
+[    6.974702] [15:44:06.908488][dhd][wlan]Enable CTO
+[    6.974719] [15:44:06.908505][dhd][wlan]dhdpcie_cto_init: ctoctrl(0x8a049fb6) enable/disable 1 for chipid(0x4389)
+[    6.974869] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[    6.975341] si_sysmem_size: core not up, do si_core_reset, retry:4
+[    6.975398] si_sysmem_size: coreinfo:0x115 num_rom_banks:8 num_ram_baks:21
+[    6.975415] sysmem_banksize: bankidx:8 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975431] sysmem_banksize: bankidx:9 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975448] sysmem_banksize: bankidx:10 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975464] sysmem_banksize: bankidx:11 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975481] sysmem_banksize: bankidx:12 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975496] sysmem_banksize: bankidx:13 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975513] sysmem_banksize: bankidx:14 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975530] sysmem_banksize: bankidx:15 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975549] sysmem_banksize: bankidx:16 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975566] sysmem_banksize: bankidx:17 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975587] sysmem_banksize: bankidx:18 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975603] sysmem_banksize: bankidx:19 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975609] max77759-charger i2c-max77759chrg: INT : 90 08
+[    6.975619] sysmem_banksize: bankidx:20 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975636] sysmem_banksize: bankidx:21 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975654] sysmem_banksize: bankidx:22 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975671] sysmem_banksize: bankidx:23 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975688] sysmem_banksize: bankidx:24 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975704] sysmem_banksize: bankidx:25 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975720] sysmem_banksize: bankidx:26 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975737] sysmem_banksize: bankidx:27 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975754] sysmem_banksize: bankidx:28 bankinfo:0xf00060f banksize:131072(0x20000)
+[    6.975764] [15:44:06.909550][dhd][wlan]DHD: dongle ram size is set to 2752512(orig 2752512) at 0x200000
+[    6.978202] [15:44:06.911987][dhd][wlan]dhd_check_htput_chip: htput_support:1
+[    6.979192] [15:44:06.912978][cfg80211][wlan] wl_setup_wiphy : Registering Vendor80211
+[    6.979200] [15:44:06.912986][cfg80211][wlan] wl_cfgvendor_attach : Vendor: Register BRCM cfg80211 vendor cmd(0x67) interface 
+[    6.979207] [15:44:06.912993][cfg80211][wlan] wl_cfgvendor_apply_cmd_policy : Apply CMD_RAW_DATA policy
+[    6.979301] OTP boardtype:
+[    6.979304]   0000: 84 09 
+[    6.979306] OTP VID:
+[    6.979309]   0000: 19 99 
+[    6.979315] [15:44:06.913101][cfg80211][wlan] wl_set_ota_nvram_ext : Nvram extension prefix is [_ES19].
+[    6.980657] [15:44:06.914442][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980667] [15:44:06.914453][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980672] [15:44:06.914458][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980677] [15:44:06.914463][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980682] [15:44:06.914468][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980687] [15:44:06.914473][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980691] [15:44:06.914477][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980696] [15:44:06.914482][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980701] [15:44:06.914487][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980706] [15:44:06.914492][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980711] [15:44:06.914497][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980715] [15:44:06.914501][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980720] [15:44:06.914506][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980725] [15:44:06.914511][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980730] [15:44:06.914516][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980734] [15:44:06.914520][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980739] [15:44:06.914525][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980744] [15:44:06.914530][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980749] [15:44:06.914535][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980753] [15:44:06.914539][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980758] [15:44:06.914544][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980763] [15:44:06.914549][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980768] [15:44:06.914554][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980773] [15:44:06.914559][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980777] [15:44:06.914563][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980781] [15:44:06.914568][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980786] [15:44:06.914573][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980791] [15:44:06.914577][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980795] [15:44:06.914582][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980800] [15:44:06.914586][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980805] [15:44:06.914591][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980810] [15:44:06.914596][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980814] [15:44:06.914601][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980819] [15:44:06.914605][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980824] [15:44:06.914610][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980828] [15:44:06.914614][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980833] [15:44:06.914619][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980837] [15:44:06.914623][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980842] [15:44:06.914628][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980846] [15:44:06.914632][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980851] [15:44:06.914637][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980855] [15:44:06.914641][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980860] [15:44:06.914646][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980865] [15:44:06.914651][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980869] [15:44:06.914655][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.980873] [15:44:06.914659][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    6.981482] [15:44:06.915267][cfg80211][wlan] wl_cfg80211_get_tx_power : device is not ready
+[    6.981489] [15:44:06.915275][cfg80211][wlan] wl_cfgnan_register_nmi_ndev : aware_nmi0: NMI Interface Registered
+[    6.981496] [15:44:06.915283][dhd][wlan]dhd_log_dump_init: kernel log buf size = 4096KB; logdump_prsrv_tailsize = 80KB; limit prsrv tail size to = 614KB
+[    6.981669] [15:44:06.915455][dhd][wlan]EWPF-STARTED
+[    6.981709] mask:
+[    6.981711]   0000: ff ff 
+[    6.981713] pattern:
+[    6.981715]   0000: 88 8e 
+[    6.981720] mask:
+[    6.981722]   0000: ff ff 
+[    6.981723] pattern:
+[    6.981725]   0000: 08 06 
+[    6.981729] mask:
+[    6.981732]   0000: ff ff ff 00 00 00 00 00 00 00 00 ff 
+[    6.981734] pattern:
+[    6.981737]   0000: 08 00 45 00 00 00 00 00 00 00 00 01 
+[    6.981742] mask:
+[    6.981745]   0000: ff ff f0 00 00 00 00 00 ff 
+[    6.981747] pattern:
+[    6.981750]   0000: 86 dd 60 00 00 00 00 00 3a 
+[    6.981758] mask:
+[    6.981761]   0000: ff ff ff 00 00 00 00 00 00 00 00 ff 00 00 00 00 
+[    6.981764]   0010: 00 00 00 00 00 00 ff ff ff ff 
+[    6.981767] pattern:
+[    6.981769]   0000: 08 00 45 00 00 00 00 00 00 00 00 11 00 00 00 00 
+[    6.981772]   0010: 00 00 00 00 00 00 00 43 00 44 
+[    6.981783] mask:
+[    6.981786]   0000: ff ff ff 00 00 00 00 00 00 00 00 ff 00 00 00 00 
+[    6.981789]   0010: 00 00 00 00 00 00 ff ff ff ff 
+[    6.981791] pattern:
+[    6.981794]   0000: 08 00 45 00 00 00 00 00 00 00 00 11 00 00 00 00 
+[    6.981797]   0010: 00 00 00 00 00 00 00 44 00 43 
+[    6.981799] [15:44:06.915585][dhd][wlan]dhd_os_attach_pktlog(): dhd_os_attach_pktlog attach
+[    6.982201] [15:44:06.915987][dhd][wlan]dhd_dbg_attach_pkt_monitor(): packet monitor attach succeeded
+[    6.982450] [15:44:06.916236][dhd][wlan]dhd_rx_pktpool_init(): thread:dhd_rx_pktpool_thread:1dd started
+[    6.982780] [15:44:06.916565][dhd][wlan]dhd_attach(): thread:dhd_watchdog_thread:1de started
+[    6.983160] [15:44:06.916945][dhd][wlan]dhd_attach(): thread:dhd_rpm_state_thread:1df started
+[    6.983180] [15:44:06.916966][dhd][wlan]dhd_deferred_work_init: work queue initialized
+[    6.983197] [15:44:06.916983][dhd][wlan]dhd_cpumasks_init CPU masks primary(big)=0xf0 secondary(little)=0xe
+[    6.983490] [15:44:06.917270][dhd][wlan]dhd_cpu_startup_callback(): LB data is not initialized yet.
+[    6.984087] [15:44:06.917867][dhd][wlan]dhd_cpu_startup_callback(): LB data is not initialized yet.
+[    6.984278] [15:44:06.918060][dhd][wlan]dhd_cpu_startup_callback(): LB data is not initialized yet.
+[    6.984425] [15:44:06.918209][dhd][wlan]dhd_cpu_startup_callback(): LB data is not initialized yet.
+[    6.984578] [15:44:06.918363][dhd][wlan]dhd_cpu_startup_callback(): LB data is not initialized yet.
+[    6.984601] [15:44:06.918386][dhd][wlan]dhd_cpu_startup_callback(): LB data is not initialized yet.
+[    6.985010] [15:44:06.918795][dhd][wlan]dhd_cpu_startup_callback(): LB data is not initialized yet.
+[    6.985161] [15:44:06.918946][dhd][wlan]dhd_cpu_startup_callback(): LB data is not initialized yet.
+[    6.985661] [15:44:06.919447][dhd][wlan]dhd_init_logtrace_process(): thread:dhd_logtrace_thread:1e0 started
+[    6.985667] [15:44:06.919453][dhd][wlan]dhd_init_logtrace_process: thr_logtrace_ctl(480) not inited
+[    6.987191] [15:44:06.920976][dhd][wlan]dhd_get_memdump_info: MEMDUMP ENABLED = 2
+[    6.987202] [15:44:06.920988][dhd][wlan]dhdpcie_bus_attach: making DHD_BUS_DOWN
+[    6.987207] [15:44:06.920993][dhd][wlan]dhdpcie_init: rc_dev from dev->bus->self (144d:eced) is 000000004dbf129a
+[    6.987244] [15:44:06.921030][dhd][wlan]dhdpcie_init: rc_ep_aspm_cap: 1 rc_ep_l1ss_cap: 1
+[    6.987251] exynos-pcie-rc 14520000.pcie: Event 0x1 is registered for RC 1
+[    6.987254] dhd_plat_pcie_register_event(): Registered Event PCIe event pdev 00000000c05f7737 
+[    6.987281] [15:44:06.921068][dhd][wlan]
+               Dongle Host Driver, version 101.102.28.21 (wlan=r1097993)
+               /mnt/disks/build-disk/src/partner-android/android14-gs-pixel-6.1-25Q3-release/out/bazel/output_user_root/bad676a8cbfc0541a23b7e208e8b0b3d/sandbox/linux-sandbox/101/execroot/__main__/private/google-modules/wlan/bcm4389 compiled on Jul 15 2025 at 08:36:39
+
+[    6.987736] [15:44:06.921521][cfg80211][wlan] wl_cfg80211_get_tx_power : device is not ready
+[    6.987744] [15:44:06.921530][dhd][wlan]Register interface [wlan0]  MAC: 00:xx:xx:xx:x7:af
+
+[    6.987807] [15:44:06.921592][dhd][wlan]wl_android_wifi_off g_wifi_on=1 force_off=1
+[    6.987818] [15:44:06.921604][dhd][wlan]dhd_bus_devreset: == Power OFF ==
+[    6.987830] [15:44:06.921616][dhd][wlan]dhdpcie_oob_intr_unregister: irq is not registered
+[    6.987836] [15:44:06.921622][dhd][wlan]dhd_dpc_kill: tasklet disabled
+[    6.988335] [15:44:06.922121][dhd][wlan]dhd_bus_devreset:  WLAN OFF Done
+[    6.988344] [15:44:06.922130][dhd][wlan]wifi_platform_set_power = 0, delay: 10 msec
+[    6.999392] [15:44:06.933177][dhd][wlan]wifi_platform_set_power = 0, sleep done: 10 msec
+[    6.999412] [15:44:06.933198][cfg80211][wlan] wl_cfg80211_register_static_if : [STATIC_IF] Enter (wlan%d) iftype:2
+[    7.000497] [15:44:06.934282][cfg80211][wlan] wl_cfg80211_get_tx_power : device is not ready
+[    7.000507] [15:44:06.934293][dhd][wlan]Register interface [wlan1]  MAC: 42:xx:xx:xx:x0:69
+
+[    7.000513] [15:44:06.934299][cfg80211][wlan] wl_cfg80211_register_static_if : Static I/F (wlan1) Registered
+[    7.001696] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    7.001758] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    7.001988] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    7.002182] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    7.002327] [GPU cooling] index : 0, frequency : 848000
+[    7.002331] [GPU cooling] index : 1, frequency : 762000
+[    7.002333] [GPU cooling] index : 2, frequency : 701000
+[    7.002335] [GPU cooling] index : 3, frequency : 572000
+[    7.002338] [GPU cooling] index : 4, frequency : 510000
+[    7.002340] [GPU cooling] index : 5, frequency : 471000
+[    7.002342] [GPU cooling] index : 6, frequency : 400000
+[    7.002344] [GPU cooling] index : 7, frequency : 351000
+[    7.002347] [GPU cooling] index : 8, frequency : 302000
+[    7.002349] [GPU cooling] index : 9, frequency : 251000
+[    7.002351] [GPU cooling] index : 10, frequency : 202000
+[    7.002354] [GPU cooling] index : 11, frequency : 151000
+[    7.010496] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    7.010576] [15:44:06.944359][dhd][wlan]wl_android_post_init: 0
+[    7.011262] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    7.011291] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    7.011346] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    7.011385] mali 1c500000.mali: Priority control manager successfully loaded
+[    7.011389] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    7.011555] mali 1c500000.mali: Memory group manager is not ready
+[    7.012040] [15:44:06.945825][dhd][wlan]_dhd_module_init out
+[    7.016584] mali 1c500000.mali: Device initialization Deferred
+[    7.018297] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[    7.018367] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[    7.018705] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[    7.018965] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[    7.019074] [GPU cooling] index : 0, frequency : 848000
+[    7.019081] [GPU cooling] index : 1, frequency : 762000
+[    7.019087] [GPU cooling] index : 2, frequency : 701000
+[    7.019093] [GPU cooling] index : 3, frequency : 572000
+[    7.019099] [GPU cooling] index : 4, frequency : 510000
+[    7.019105] [GPU cooling] index : 5, frequency : 471000
+[    7.019111] [GPU cooling] index : 6, frequency : 400000
+[    7.019117] [GPU cooling] index : 7, frequency : 351000
+[    7.019122] [GPU cooling] index : 8, frequency : 302000
+[    7.019128] [GPU cooling] index : 9, frequency : 251000
+[    7.019134] [GPU cooling] index : 10, frequency : 202000
+[    7.019139] [GPU cooling] index : 11, frequency : 151000
+[    7.025326] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[    7.026499] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[    7.026537] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[    7.026613] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[    7.026689] mali 1c500000.mali: Priority control manager successfully loaded
+[    7.026698] mali 1c500000.mali: Large page support was disabled at compile-time!
+[    7.027017] mali 1c500000.mali: Memory group manager is not ready
+[    7.033429] mali 1c500000.mali: Device initialization Deferred
+[    7.130200] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[    7.131000] max77759-charger i2c-max77759chrg: INT : 90 04
+[    8.032192] [15:44:07.965968][dhd][wlan]dhd_open: ENTER
+[    8.032256] [15:44:07.966039][dhd][wlan]dhd_init_logstrs_array : turned off logstr parsing
+[    8.032301] [15:44:07.966084][dhd][wlan]dhd_open: ######### called for ifidx=0 #########
+[    8.032341] [15:44:07.966124][dhd][wlan]dhd_verify_firmware_mode_change: do_chip_bighammer:0
+[    8.032390] [15:44:07.966173][dhd][wlan]dhd_verify_firmware_mode_change: current_mode 0x1, prev_opmode 0x0
+[    8.032430] [15:44:07.966213][dhd][wlan]dhd_verify_firmware_mode_change: firmware path has changed, set force reg on
+[    8.032469] [15:44:07.966252][dhd][wlan]
+               
+               Dongle Host Driver, version 101.102.28.21 (wlan=r1097993)
+               /mnt/disks/build-disk/src/partner-android/android14-gs-pixel-6.1-25Q3-release/out/bazel/output_user_root/bad676a8cbfc0541a23b7e208e8b0b3d/sandbox/linux-sandbox/101/execroot/__main__/private/google-modules/wlan/bcm4389 compiled on Jul 15 2025 at 08:36:39
+
+[    8.032523] [15:44:07.966305][dhd][wlan]wl_android_wifi_accel_on: force_reg_on:1 g_wifi_accel_on:0
+[    8.032564] [15:44:07.966346][dhd][wlan]wl_android_wifi_on g_wifi_on=0
+[    8.032600] wbrc_wlan_on_started: reset wlan_on_ack
+[    8.032621] [15:44:07.966403][dhd][wlan]wifi_platform_set_power = 1, delay: 200 msec
+[    8.238971] [15:44:08.172751][dhd][wlan]wifi_platform_set_power = 1, sleep done: 200 msec
+[    8.239024] [15:44:08.172808][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 0 ret:-1
+[    8.239044] [15:44:08.172828][dhd][wlan]dhd_bus_devreset: == Power ON ==
+[    8.240117] logbuffer_pcie1: [   74] OC Initial Status check: 0x5FC(0xf0)
+
+[    8.240192] exynos-pcie-rc 14520000.pcie: AFC cal mode set to restart
+[    8.272585] logbuffer_pcie1: [   75] D state: 0, LTSSM: 0
+[    8.272814] logbuffer_pcie1: [   76] L0(0x11)
+[    8.276210] [15:44:08.209993][dhd][wlan]******** Perform FLR ********
+[    8.276243] [15:44:08.210027][dhd][wlan]config space 0x88 is 0x80080
+[    8.276267] [15:44:08.210052][dhd][wlan]******** device not in FLR ********
+[    8.276381] [15:44:08.210165][dhd][wlan]******** device force FLR only not set ********
+[    8.354962] [15:44:08.288742][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355048] [15:44:08.288832][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355113] [15:44:08.288897][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355178] [15:44:08.288962][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355245] [15:44:08.289029][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355313] [15:44:08.289097][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355379] [15:44:08.289163][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355446] [15:44:08.289230][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355512] [15:44:08.289297][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355578] [15:44:08.289362][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355644] [15:44:08.289429][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355695] [15:44:08.289481][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355747] [15:44:08.289533][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355799] [15:44:08.289585][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355850] [15:44:08.289636][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355902] [15:44:08.289688][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.355953] [15:44:08.289739][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356003] [15:44:08.289790][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356055] [15:44:08.289841][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356106] [15:44:08.289892][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356157] [15:44:08.289943][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356208] [15:44:08.289995][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356259] [15:44:08.290045][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356311] [15:44:08.290097][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356362] [15:44:08.290148][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356413] [15:44:08.290199][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356463] [15:44:08.290249][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356513] [15:44:08.290299][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356564] [15:44:08.290350][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356615] [15:44:08.290401][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356666] [15:44:08.290452][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356717] [15:44:08.290503][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356769] [15:44:08.290555][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356820] [15:44:08.290606][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356871] [15:44:08.290658][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356922] [15:44:08.290709][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.356974] [15:44:08.290760][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357026] [15:44:08.290812][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357078] [15:44:08.290864][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357129] [15:44:08.290915][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357181] [15:44:08.290967][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357232] [15:44:08.291018][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357282] [15:44:08.291068][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357334] [15:44:08.291120][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357386] [15:44:08.291172][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357437] [15:44:08.291223][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357487] [15:44:08.291273][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357538] [15:44:08.291325][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357589] [15:44:08.291375][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357639] [15:44:08.291426][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357690] [15:44:08.291476][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357741] [15:44:08.291527][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357793] [15:44:08.291579][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357844] [15:44:08.291630][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357895] [15:44:08.291681][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357943] [15:44:08.291729][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.357990] [15:44:08.291776][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358038] [15:44:08.291824][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358084] [15:44:08.291870][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358133] [15:44:08.291919][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358183] [15:44:08.291970][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358234] [15:44:08.292020][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358284] [15:44:08.292070][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358336] [15:44:08.292122][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358386] [15:44:08.292172][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358437] [15:44:08.292223][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358488] [15:44:08.292274][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358539] [15:44:08.292325][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358591] [15:44:08.292377][dhd][wlan]read_config: reg=0x88 read val=0x82080
+[    8.358642] [15:44:08.292429][dhd][wlan]read_config: reg=0x88 read val=0x80080
+[    8.358782] [15:44:08.292568][dhd][wlan]******** FLR Succedeed ********
+[    8.358793] [15:44:08.292579][dhd][wlan]Enable CTO
+[    8.358810] [15:44:08.292596][dhd][wlan]dhdpcie_cto_init: ctoctrl(0x8a049fb6) enable/disable 1 for chipid(0x4389)
+[    8.359441] [15:44:08.293226][dhd][wlan]dhd_dump_pcie_slave_wrapper_regs: ##### Dumping PCIe slave wrapper regs #####
+[    8.359453] [15:44:08.293239][dhd][wlan]sbreg: addr:0x18102900 val:0x40 read:1
+[    8.359463] [15:44:08.293250][dhd][wlan]sbreg: addr:0x18102904 val:0x0 read:1
+[    8.359473] [15:44:08.293259][dhd][wlan]sbreg: addr:0x18102908 val:0x0 read:1
+[    8.359484] [15:44:08.293270][dhd][wlan]sbreg: addr:0x1810290c val:0x0 read:1
+[    8.359492] [15:44:08.293278][dhd][wlan]sbreg: addr:0x18102910 val:0x0 read:1
+[    8.359502] [15:44:08.293288][dhd][wlan]sbreg: addr:0x18102914 val:0x0 read:1
+[    8.359512] [15:44:08.293298][dhd][wlan]sbreg: addr:0x18102918 val:0x0 read:1
+[    8.359520] [15:44:08.293307][dhd][wlan]sbreg: addr:0x1810291c val:0x0 read:1
+[    8.359525] [15:44:08.293311][dhd][wlan]dhd_dump_pcie_slave_wrapper_regs: ##### ##### #####
+[    8.359553] si_sysmem_size: core not up, do si_core_reset, retry:4
+[    8.359611] si_sysmem_size: coreinfo:0x115 num_rom_banks:8 num_ram_baks:21
+[    8.359628] sysmem_banksize: bankidx:8 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359646] sysmem_banksize: bankidx:9 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359663] sysmem_banksize: bankidx:10 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359681] sysmem_banksize: bankidx:11 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359698] sysmem_banksize: bankidx:12 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359715] sysmem_banksize: bankidx:13 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359734] sysmem_banksize: bankidx:14 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359750] sysmem_banksize: bankidx:15 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359770] sysmem_banksize: bankidx:16 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359788] sysmem_banksize: bankidx:17 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359805] sysmem_banksize: bankidx:18 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359822] sysmem_banksize: bankidx:19 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359839] sysmem_banksize: bankidx:20 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359855] sysmem_banksize: bankidx:21 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359872] sysmem_banksize: bankidx:22 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359891] sysmem_banksize: bankidx:23 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359911] sysmem_banksize: bankidx:24 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359928] sysmem_banksize: bankidx:25 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359948] sysmem_banksize: bankidx:26 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359965] sysmem_banksize: bankidx:27 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359981] sysmem_banksize: bankidx:28 bankinfo:0xf00060f banksize:131072(0x20000)
+[    8.359990] [15:44:08.293776][dhd][wlan]DHD: dongle ram size is set to 2752512(orig 2752512) at 0x200000
+[    8.360029] [15:44:08.293814][dhd][wlan]dhd_check_module_bcm: failed to get module infomaion
+[    8.360120] OTP boardtype:
+[    8.360123]   0000: 84 09 
+[    8.360125] OTP VID:
+[    8.360127]   0000: 19 99 
+[    8.360173] pcieh 0001:01:00.0: Direct firmware load for bcmdhd.cal_ES19_MP1.0_MMW failed with error -2
+[    8.360180] [15:44:08.293966][dhd][wlan]dhd_os_get_img_fwreq: request_firmware err: -2
+[    8.361889] [15:44:08.295675][dhd][wlan]dhd_set_blob_support: ----- blob file exists (bcmdhd_clm.blob) -----
+[    8.361901] [15:44:08.295687][dhd][wlan]dhd_bus_download_firmware: firmware path=fw_bcmdhd.bin, nvram path=bcmdhd.cal_ES19_MP1.0
+[    8.362018] [15:44:08.295804][dhd][wlan]dhdpcie_download_code_file: dhd_tcm_test_enable 0, dhd_tcm_test_status 0, dhd_tcm_test_mode 2
+[    8.362024] [15:44:08.295810][dhd][wlan]dhdpcie_download_code_file: download firmware fw_bcmdhd.bin
+[    8.365040] [15:44:08.298824][dhd][wlan]dhd_os_get_img(Request Firmware API) success
+[    8.376444] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[    8.377496] max77759-charger i2c-max77759chrg: INT : 90 08
+[    8.678619] [21:32:44.938637][dhd][wlan]dhd_os_get_img(Request Firmware API) success
+[    8.727824] panel-samsung-s6e3hc3 1c2c0000.drmdsim.0: attach bridge 0000000016b20952 to encoder 00000000cffbd5d1
+[    8.727862] dsim_update_clock_config: exynos-dsim[0]: hs_clk is changed to 1346
+[    8.727867] panel-samsung-s6e3hc3 1c2c0000.drmdsim.0: mode change at boot to 1440x3120x120
+[    8.727869] panel-samsung-s6e3hc3 1c2c0000.drmdsim.0: skip mode 1440x3120x120 switch when panel isn't active, mode_in_progress=2
+[    8.727896] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[    8.727996] exynos-decon[0]: decon_enable +
+[    8.728384] exynos-decon[0]: command mode. hw trigger. DSI0 output.(1440x3120@120hz, bts 120hz)
+[    8.728389] exynos-decon[0]: decon_enable -
+[    8.729255] _dsim_enable: exynos-dsim[0]: dsim handover. skip_init=0
+[    8.738095] panel-samsung-s6e3hc3 1c2c0000.drmdsim.0: panel_rev: 0x800
+[    8.738411] panel-samsung-s6e3hc3 1c2c0000.drmdsim.0: req: 315, br: 315
+[    8.760601] [21:32:45.020620][dhd][wlan]dhdpcie_bus_write_vars: Download, Upload and compare of NVRAM succeeded.
+[    8.760609] [21:32:45.020628][dhd][wlan]New varsize is 21280, length token(nvram_csm)=0xeb3714c8
+[    8.761181] [21:32:45.021200][dhd][wlan]Download and compare of TLV 0xfeedc0de succeeded (size 128, addr 49ac54).
+[    8.761225] [21:32:45.021245][dhd][wlan]dhd_bus_support_dar_sec_status: buscorerev=72 chipid=0x4389
+[    8.761298] [21:32:45.021318][dhd][wlan]dhdpcie_bus_download_state: Took ARM out of Reset
+[    9.057099] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[    9.059188] max77759-charger i2c-max77759chrg: INT : 90 04
+[    9.316953] [21:32:45.576969][dhd][wlan]dhdpcie_readshared: addr=0x4636c8 nvram_csm=0xeb3714c8
+[    9.316992] [21:32:45.577011][dhd][wlan]### Total time ARM OOR to Readshared pass took 555726 usec ###
+[    9.317008] [21:32:45.577027][dhd][wlan]PCIe shared addr (0x004636c8) read took 490000 usec before dongle is ready
+[    9.317065] [21:32:45.577083][dhd][wlan]FW supports Inband dw ? Y
+[    9.317080] [21:32:45.577098][dhd][wlan]FW supports DAR ? N
+[    9.317316] [21:32:45.577334][dhd][wlan]H2D DMA WR INDX : array size 172 = 4 * 43
+[    9.317336] [21:32:45.577354][dhd][wlan]D2H DMA RD INDX : array size 16 = 4 * 4
+[    9.317355] [21:32:45.577373][dhd][wlan]D2H DMA WR INDX : array size 16 = 4 * 4
+[    9.317373] [21:32:45.577392][dhd][wlan]H2D DMA RD INDX : array size 172 = 4 * 43
+[    9.317392] [21:32:45.577410][dhd][wlan]dhdpcie_readshared: max H2D queues 40
+[    9.317407] [21:32:45.577425][dhd][wlan]FW supports minidump ? N 
+[    9.317420] [21:32:45.577439][dhd][wlan]d2h_minidump: 0 d2h_minidump_override: 0
+[    9.317435] [21:32:45.577453][dhd][wlan]Dongle EDL support: 1
+[    9.317452] [21:32:45.577470][dhd][wlan]FW supports MD ring ? N
+[    9.317500] [21:32:45.577518][dhd][wlan]dhd_bus_init: Enabling bus->intr_enabled
+[    9.318085] [21:32:45.578104][dhd][wlan]dhd_prot_init:4258: h2d_max_txpost = 512
+[    9.318097] [21:32:45.578117][dhd][wlan]dhd_prot_init:4264: h2d_htput_max_txpost = 2048
+[    9.318119] [21:32:45.578139][dhd][wlan]dhd_prot_init: max_rxbufpost:1535 rx_buf_burst:64 rx_bufpost_threshold:64
+[    9.318129] [21:32:45.578148][dhd][wlan]ENABLING DW:2
+[    9.318141] [21:32:45.578160][dhd][wlan]Enable EDL host cap
+[    9.318496] [21:32:45.578515][dhd][wlan]dhd_prot_d2h_sync_init(): D2H sync mechanism is XORCSUM 
+[    9.318554] [21:32:45.578573][dhd][wlan]Attach flowrings pool for 40 rings
+[    9.318713] [21:32:45.578732][dhd][wlan]dhd_check_create_edl_rings: about to create EDL ring, ringid: 46 
+[    9.318724] [21:32:45.578743][dhd][wlan]dhd_send_d2h_ringcreate ringid: 3 idx: 46 max_h2d: 43
+[    9.318731] [21:32:45.578751][dhd][wlan]dhd_send_d2h_ringcreate: sending d2h EDL ring create: 
+                max items=256; len_item=2048; ring_id=3; low_addr=0xff980000; high_addr=0x0
+[    9.320499] [21:32:45.580515][dhd][wlan]dhd_prot_process_d2h_ring_create_complete ring create Response status = 0 ring 3, id 0xfffc
+[    9.320569] [21:32:45.580588][dhd][wlan]
+               wlc_ver_major 14, wlc_ver_minor 4
+[    9.320578] [21:32:45.580598][dhd][wlan]dhd_get_memdump_info: MEMDUMP ENABLED = 2
+[    9.321068] [21:32:45.581087][dhd][wlan]dhd_sync_with_dongle: GET_REVINFO device 0x4441, vendor 0x14e4, chipnum 0x4389
+[    9.321612] [21:32:45.581631][dhd][wlan]dhd_sync_with_dongle: RxBuf Post : 2040
+[    9.321619] [21:32:45.581639][dhd][wlan]dhd_sync_with_dongle: RxBuf Post Alloc : 3648
+[    9.325744] [21:32:45.585763][dhd][wlan]dhd_alloc_cis: Local CIS buffer is alloced
+[    9.326439] [21:32:45.586457][dhd][wlan]dhd_preinit_ioctls: preinit_status IOVAR present, use optimised preinit
+[    9.326933] [21:32:45.586952][dhd][wlan]Firmware version = wl0: Apr 17 2025 18:00:17 version 20.101.87 (wlan=r1098710 c1 release2) FWID 01-c353f81c
+[    9.329786] [21:32:45.589804][dhd][wlan]dhd_optimised_preinit_ioctls: hostwake_oob enabled
+[    9.330086] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[    9.330240] [21:32:45.590259][dhd][wlan]dhd_optimised_preinit_ioctls: axierror_logbuf_addr : 0x44ec64
+[    9.330827] max77759-charger i2c-max77759chrg: INT : 90 08
+[    9.330852] pcieh 0001:01:00.0: Direct firmware load for bcmdhd_clm.blob_ES19_MP1.0_MMW failed with error -2
+[    9.330868] [21:32:45.590886][dhd][wlan]dhd_os_get_img_fwreq: request_firmware err: -2
+[    9.330918] pcieh 0001:01:00.0: Direct firmware load for bcmdhd_clm.blob_ES19_MP1.0 failed with error -2
+[    9.330928] [21:32:45.590947][dhd][wlan]dhd_os_get_img_fwreq: request_firmware err: -2
+[    9.330975] pcieh 0001:01:00.0: Direct firmware load for bcmdhd_clm.blob_ES19_MMW failed with error -2
+[    9.330985] [21:32:45.591003][dhd][wlan]dhd_os_get_img_fwreq: request_firmware err: -2
+[    9.331106] [21:32:45.591124][dhd][wlan]Clmblob file : bcmdhd_clm.blob_ES19
+[    9.331144] [21:32:45.591162][dhd][wlan]dhd_os_get_img(Request Firmware API) success
+[    9.331785] [21:32:45.591804][dhd][wlan]dhd_check_current_clm_data: ----- This FW is not included CLM data -----
+[    9.347732] [21:32:45.607749][dhd][wlan]dhd_apply_default_clm: CLM download succeeded 
+[    9.348591] [21:32:45.608609][dhd][wlan]MACEVENT: WLC_E_COUNTRY_CODE_CHANGED: Country code changed to US
+[    9.348601] [21:32:45.608620][dhd][wlan]dhd_rx_frame: net device is NOT registered. drop event packet
+[    9.348636] [21:32:45.608655][dhd][wlan]dhd_check_current_clm_data: ----- This FW is included CLM data -----
+[    9.348649] [21:32:45.608669][dhd][wlan]Firmware up: op_mode=0x0405, MAC=dc:xx:xx:xx:x8:e8
+[    9.358305] [21:32:45.618324][dhd][wlan]dhd_optimised_preinit_ioctls: tdls_enable=1 ret=0
+[    9.361637] [21:32:45.621656][dhd][wlan]dhd_optimised_preinit_ioctls: event_log_max_sets: 35 ret: 0
+[    9.363023] [21:32:45.623041][dhd][wlan]arp_enable:1 arp_ol:0
+[    9.363621] [21:32:45.623639][dhd][wlan]CLM version = Google.R4sub6
+[    9.364649] [21:32:45.624667][dhd][wlan]dhd_pno_init: Support Android Location Service
+[    9.365320] [21:32:45.625338][dhd][wlan]dhd_rtt_init : FTM is supported
+[    9.365343] [21:32:45.625361][dhd][wlan]dhd_rtt_init EXIT, err = 0
+[    9.371309] [21:32:45.631327][dhd][wlan]dhd_optimised_preinit_ioctls: Monitor mode is not enabled in FW cap
+[    9.372337] [21:32:45.632355][dhd][wlan]dhd_get_preserve_log_numbers: use optimised use_logset_all_type
+[    9.372676] [21:32:45.632694][dhd][wlan]dhd_optimised_preinit_ioctls: d3_hostwake_delay IOVAR not present, proceed
+[    9.373706] [21:32:45.633724][dhd][wlan]dhd_optimised_preinit_ioctls: fr_phase_nibble enabled
+[    9.373725] [21:32:45.633743][dhd][wlan]dhd_clear_cis: Local CIS buffer is freed
+[    9.373779] [21:32:45.633798][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 1 ret:0
+[    9.373793] [21:32:45.633812][dhd][wlan]dhd_bus_devreset: WLAN Power On Done
+[    9.373809] wbrc_wlan_on_ack: set wlan_on_ack
+[    9.373936] [21:32:45.633953][dhd][wlan]dhd_ndev_upd_features_handler: rtnl_lock held mostly by dhd_open, wait
+[    9.375839] [21:32:45.635856][cfgp2p][wlan] wl_cfgp2p_supported : p2p is supported
+[    9.375876] [21:32:45.635895][cfg80211][wlan] wl_cfgp2p_generate_bss_mac : P2P Discovery address:16:xx:xx:xx:x5:1d
+[    9.400121] [drm] exynos_crtc_atomic_check: plane-less update is detected, mask=0x00000000
+[    9.428451] [21:32:45.688466][dhd][wlan]dhd_update_interface_flow_info: ifindex:0 previous role:0 new role:0
+[    9.428499] [21:32:45.688517][dhd][wlan]MACEVENT: WLC_E_IF, opcode:0x1  ifidx:0 role:0
+[    9.428508] [21:32:45.688526][cfg80211][wlan] wl_dongle_up : wl up
+[    9.428527] [21:32:45.688546][dhd][wlan]dhd_rx_frame: net device is NOT registered. drop event packet
+[    9.434276] [21:32:45.694288][dhd][wlan]dhd_ndev_upd_features_handler: rtnl_lock held mostly by dhd_open, wait
+[    9.434857] [21:32:45.694875][cfg80211][wlan] wl_config_chre : successfully enabled CHRE
+[    9.434903] [21:32:45.694921][cfg80211][wlan] __wl_update_wiphybands : __wl_update_wiphybands: Enter
+[    9.494199] [21:32:45.754212][dhd][wlan]dhd_ndev_upd_features_handler: rtnl_lock held mostly by dhd_open, wait
+[    9.544519] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[    9.545098] max77759-charger i2c-max77759chrg: INT : 90 04
+[    9.549456] [21:32:45.809471][cfg80211][wlan] wl_cellavoid_verify_avail_chan_list : chanspec 165/80(e0ab) is removed from avail list
+[    9.549523] [21:32:45.809539][cfg80211][wlan] wl_cellavoid_verify_avail_chan_list : chanspec 165l(d8a7) is removed from avail list
+[    9.550218] [21:32:45.810234][cfg80211][wlan] wl_cellavoid_dump_chan_info_list : wl_cellavoid_dump_chan_info_list: cellavoid_info->cell_chan_info_cnt(0), mandatory_flag(0), cell_chan_info_cnt(0), avail_chan_info_cnt(36)
+[    9.554381] [21:32:45.814398][cfg80211][wlan] __wl_cfg80211_up : scan_params version:3
+[    9.554410] [21:32:45.814428][cfg80211][wlan] __wl_cfg80211_up : join_ver:1
+[    9.556671] [21:32:45.816688][cfg80211][wlan] __wl_cfg80211_up : actframe_params v2
+[    9.557925] [21:32:45.817943][dhd][wlan]dhd_ndev_upd_features_handler: rtnl_lock held mostly by dhd_open, wait
+[    9.568493] [21:32:45.828510][cfg80211][wlan] wl_cfg80211_up : Roam channel cache enabled
+[    9.573069] [21:32:45.833087][cfg80211][wlan] wl_cfg80211_scan_mac_config : scanmac configured[21:32:45.835612][dhd][wlan]dhd_tcpack_suppress_set 377: already set to 0
+[    9.579866] [21:32:45.839885][dhd][wlan]DHD Runtime PM Timer ON
+[    9.579888] [21:32:45.839907][dhd][wlan]dhd_open: EXIT
+[    9.579950] [21:32:45.839968][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    9.581024] [21:32:45.841040][cfg80211][wlan] wl_cfg80211_netdev_notifier_call : wdev null. Do nothing
+[    9.618299] [21:32:45.878317][dhd][wlan]dhd_ndev_upd_features_handler: netdev_update_features
+[   10.556767] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   10.557212] max77759-charger i2c-max77759chrg: INT : 90 08
+[   10.605694] [21:32:46.865712][cfg80211][wlan] wl_cfgscan_map_nl80211_scan_type : scan flags. wl:0 cfg80211:4000
+[   10.605710] [21:32:46.865729][cfg80211][wlan] wl_scan_prep : n_channels:99 n_ssids:1 ver:3
+[   10.609086] [21:32:46.869105][cfg80211][wlan] wl_run_escan : LEGACY_SCAN sync ID: 1, bssidx: 0
+[   10.613527] [21:32:46.873545][dhd][wlan]dhd_dbg_msgtrace_seqchk lost 4 packets
+[   11.125461] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   11.126001] max77759-charger i2c-max77759chrg: INT : 90 04
+[   11.587148] alsa: aoc_card_init
+[   11.587284] alsa: aoc_snd_card_probe
+[   11.587293] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[   14.618300] [drm] exynos_crtc_atomic_check: plane-less update is detected, mask=0x00000000
+[   14.836971] [21:32:51.096988][dhd][wlan]MACEVENT: WLC_E_ESCAN_RESULT 69, status 0 sync-id 1
+[   14.837034] [21:32:51.097052][cfg80211][wlan] wl_cfg80211_event : Enqueing escan completion (0). WQ state:0x1 
+[   14.837404] [21:32:51.097422][cfg80211][wlan] wl_print_event_data : event_type (69), ifidx: 0 bssidx: 0 scan_type:0
+[   14.837427] [21:32:51.097445][cfg80211][wlan] wl_escan_handler : ESCAN COMPLETED
+[   14.837528] [21:32:51.097547][cfg80211][wlan] wl_notify_escan_complete : [wlan0] Report scan done.
+[   15.004669] [21:32:51.264679][cfg80211][wlan] _wl_cfg80211_add_if : if name: p2p-dev-wlan0, wl_iftype:7 
+[   15.004709] [21:32:51.264728][cfgp2p][wlan] wl_cfgp2p_add_p2p_disc_if : P2P interface registered
+[   15.004722] [21:32:51.264741][cfg80211][wlan] _wl_cfg80211_add_if : Vif created. dev->ifindex:255 cfg_iftype:10, vif_count:1
+[   15.060368] [21:32:51.320386][cfgp2p][wlan] wl_cfgp2p_set_firm_p2p : p2p dev addr : 16:xx:xx:xx:x5:1d
+[   15.071321] [21:32:51.331338][cfgp2p][wlan] wl_cfgp2p_get_disc_idx : p2p_dev bsscfg_idx=2 ret=0
+[   15.119181] [21:32:51.379198][cfg80211][wlan] wl_cfgscan_map_nl80211_scan_type : scan flags. wl:0 cfg80211:f0
+[   15.119215] [21:32:51.379234][cfg80211][wlan] wl_scan_prep : n_channels:99 n_ssids:1 ver:3
+[   15.165978] [21:32:51.425995][cfg80211][wlan] wl_run_escan : LEGACY_SCAN sync ID: 2, bssidx: 0
+[   19.156886] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   19.401569] [21:32:55.661586][dhd][wlan]MACEVENT: WLC_E_ESCAN_RESULT 69, status 0 sync-id 2
+[   19.401606] [21:32:55.661625][cfg80211][wlan] wl_cfg80211_event : Enqueing escan completion (0). WQ state:0x1 
+[   19.401618] [21:32:55.661636][cfg80211][wlan] wl_print_event_data : event_type (69), ifidx: 0 bssidx: 0 scan_type:0
+[   19.401631] [21:32:55.661651][cfg80211][wlan] wl_escan_handler : ESCAN COMPLETED
+[   19.401663] [21:32:55.661683][cfg80211][wlan] wl_notify_escan_complete : [wlan0] Report scan done.
+[   19.411160] [21:32:55.671179][cfg80211][wlan] wl_handle_assoc_hints : channel_hint: chspec(100b)
+[   19.418276] [21:32:55.678295][dhd][wlan]dhd_dbg_start_pkt_monitor(): packet monitor started
+[   19.418298] [21:32:55.678317][cfg80211][wlan] wl_set_wpa_version : wpa_version:0x2
+[   19.432302] [21:32:55.692321][cfg80211][wlan] wl_set_key_mgmt : No of akms 1
+[   19.432315] [21:32:55.692334][cfg80211][wlan] wl_set_key_mgmt : akms idx:0 0xfac02
+[   19.508864] [21:32:55.768879][cfg80211][wlan] wl_conn_debug_info : [wlan0] Connecting with ff:xx:xx:xx:xf:ff ssid_len:14 chan_cnt:1 eidx:17
+[   19.632718] [21:32:55.892736][dhd][wlan]MACEVENT: WLC_E_ASSOC_REQ_IE
+[   19.632774] [21:32:55.892793][dhd][wlan]MACEVENT: WLC_E_AUTH, MAC f8:xx:xx:xx:x4:5e, Open System, SUCCESS
+[   19.632819] [21:32:55.892839][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:1 event:3 status:0 reason:0 e_idx:18 f8:xx:xx:xx:x4:5e
+[   19.637926] [21:32:55.897945][dhd][wlan]MACEVENT: WLC_E_ASSOC_RESP_IE
+[   19.637956] [21:32:55.897975][dhd][wlan]MACEVENT: WLC_E_LINK UP flags:0x1 status:0 reason:0
+[   19.637964] [21:32:55.897983][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:1 event:88 status:0 reason:0 e_idx:19 00:xx:xx:xx:x0:00
+[   19.637972] [21:32:55.897992][cfg80211][wlan] wl_print_event_data : event_type (16), ifidx: 0 bssidx: 0 status:0 reason:0
+[   19.637980] [21:32:55.898000][dhd][wlan]
+[   19.637981] [21:32:55.898000][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:1 event:16 status:0 reason:0 e_idx:20 f8:xx:xx:xx:x4:5e
+[   19.637984] MACEVENT: WLC_E_ASSOC, MAC f8:xx:xx:xx:x4:5e, SUCCESS
+[   19.637988] [2[cfg80211][wlan] wl_handle_sta_link_action : assoc_state:ASSOCIATING link action:ASSOC_DONE
+[   19.638062] [21:32:55.898081][cfg80211][wlan] _wl_cfgscan_cancel_scan : No scan in progress
+[   19.639992] [21:32:55.900010][dhd][wlan]ETHER_TYPE_802_1X[wlan0] [RX]: EAPOL Packet, 4-way handshake, M1
+[   19.648038] [21:32:55.908057][cfg80211][wlan] wl_update_bss_info : Update bssinfo for ASSOCIATED bssid
+[   19.650058] [21:32:55.910077][cfg80211][wlan] wl_update_bss_info : Found AP in the cache - BSSID f8:xx:xx:xx:x4:5e
+[   19.653741] [21:32:55.913758][cfg80211][wlan] wl_connected_channel_debuggability : Connected center_freq:2462 flags:30
+[   19.653820] [21:32:55.913837][cfg80211][wlan] wl_bss_connect_done : [wlan0] Report connect result - connection succeeded
+[   19.655810] [21:32:55.915829][dhd][wlan]dhd_prot_flow_ring_create: Send Flow Create Req flow ID 37 for peer f8:xx:xx:xx:x4:5e prio 3 ifindex 0 items 512
+[   19.656650] [21:32:55.916668][dhd][wlan]dhd_prot_flow_ring_create_response_process: Flow Create Response status = 0 Flow 37
+[   19.656673] [21:32:55.916693][dhd][wlan]ETHER_TYPE_802_1X[wlan0] [TX]: EAPOL Packet, 4-way handshake, M2 TX_PKTHASH:0x0 TX_PKT_FATE:N/A
+[   19.658014] [21:32:55.918032][dhd][wlan]dhd_dump_mod_pkt_timer: Arm the pktcnt timer. reason=3
+[   19.660514] [21:32:55.920532][dhd][wlan]ETHER_TYPE_802_1X[wlan0] [TX]: EAPOL Packet, 4-way handshake, M2 TX_PKTHASH:0x0 TX_PKT_FATE:TX_PKT_FATE_ACKED
+[   19.664083] [21:32:55.924102][dhd][wlan]ETHER_TYPE_802_1X[wlan0] [RX]: EAPOL Packet, 4-way handshake, M3
+[   19.664251] [21:32:55.924271][dhd][wlan]ETHER_TYPE_802_1X[wlan0] [TX]: EAPOL Packet, 4-way handshake, M4 TX_PKTHASH:0x0 TX_PKT_FATE:N/A
+[   19.664309] [21:32:55.924328][cfg80211][wlan] wl_add_keyext : key index (0)
+[   19.666170] [21:32:55.926186][cfg80211][wlan] wl_roam_off_config : roam enabled for wlan0
+[   19.666208] [21:32:55.926226][cfg80211][wlan] wl_android_rcroam_turn_on : RCROAM mode enable
+[   19.668129] [21:32:55.928143][dhd][wlan]ETHER_TYPE_802_1X[wlan0] [TX]: EAPOL Packet, 4-way handshake, M4 TX_PKTHASH:0x0 TX_PKT_FATE:TX_PKT_FATE_ACKED
+[   19.669915] [21:32:55.929934][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:2 event:7 status:0 reason:0 e_idx:21 f8:xx:xx:xx:x4:5e
+[   19.680214] [21:32:55.940230][cfg80211][wlan] wl_add_keyext : [wlan0] wsec key set. key_idx:0 cipher:0xfac04, key.iv_initialized 1
+[   19.682989] [21:32:55.943008][dhd][wlan]MACEVENT: WLC_E_JOIN, MAC f8:xx:xx:xx:x4:5e
+[   19.683031] [21:32:55.943050][dhd][wlan]MACEVENT: WLC_E_SET_SSID, MAC f8:xx:xx:xx:x4:5e
+[   19.683161] [21:32:55.943180][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:2 event:1 status:0 reason:0 e_idx:22 f8:xx:xx:xx:x4:5e
+[   19.683182] [21:32:55.943201][cfg80211][wlan] wl_handle_assoc_events : [wlan0] Mode BSS. assoc_state:2 event:0 status:0 reason:0 e_idx:23 f8:xx:xx:xx:x4:5e
+[   19.704321] [21:32:55.964339][cfg80211][wlan] wl_cfg80211_add_key : wsec_key applied. key_idx:1 cipher:0xfac04, key.iv_initialized 1
+[   19.712238] [21:32:55.972255][cfg80211][wlan] wl_cfg80211_change_station : [wlan0] WLC_SCB_AUTHORIZE f8:xx:xx:xx:x4:5e
+[   19.712285] [21:32:55.972303][cfg80211][wlan] wl_apply_per_sta_conn_suspend_settings : apply sta settings for suspend:0
+[   19.722249] [21:32:55.982267][dhd][wlan]dhd_prot_flow_ring_create: Send Flow Create Req flow ID 41 for peer 33:xx:xx:xx:x0:16 prio 0 ifindex 0 items 2048
+[   19.722656] [21:32:55.982674][dhd][wlan]dhd_prot_flow_ring_create_response_process: Flow Create Response status = 0 Flow 41
+[   20.257169] [21:32:56.517187][dhd][wlan]DHCP REQUEST[REQUEST][wlan0] [TX] - TX_PKTHASH:0x0 TX_PKT_FATE:N/A
+[   20.264180] [21:32:56.524197][dhd][wlan]DHCP REQUEST[REQUEST][wlan0] [TX] - TX_PKTHASH:0x0 TX_PKT_FATE:TX_PKT_FATE_ACKED
+[   20.270570] [21:32:56.530588][dhd][wlan]DHCP ACK[REPLY][wlan0] [RX]
+[   21.034204] [21:32:57.294216][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   21.034249] [21:32:57.294268][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   21.730117] exynos_pd_dbg dbgdev-pd-bus1: deferred probe timeout, ignoring dependency
+[   21.730129] exynos_pd_dbg: probe of dbgdev-pd-bus1 failed with error -110
+[   21.730257] exynos_pd_dbg dbgdev-pd-bus2: deferred probe timeout, ignoring dependency
+[   21.730259] exynos_pd_dbg: probe of dbgdev-pd-bus2 failed with error -110
+[   21.730292] exynos_pd_dbg dbgdev-pd-hsi2: deferred probe timeout, ignoring dependency
+[   21.730294] exynos_pd_dbg: probe of dbgdev-pd-hsi2 failed with error -110
+[   21.730356] exynos_pd_dbg dbgdev-pd-aoc: deferred probe timeout, ignoring dependency
+[   21.730358] exynos_pd_dbg: probe of dbgdev-pd-aoc failed with error -110
+[   21.730445] alsa: aoc_snd_card_probe
+[   21.730446] alsa: aoc_snd_card_probe: wait for aoc output ctrl
+[   21.730458] platform aoc_gpiochip: deferred probe pending
+[   21.730463] platform sound-aoc: deferred probe pending
+[   21.730799] mali 1c500000.mali: Kernel DDK version r51p0-00eac0
+[   21.730852] mali 1c500000.mali: GPU metrics tracepoint support enabled
+[   21.731015] mali 1c500000.mali: autosuspend delay set to 500ms for TOP domain
+[   21.731113] mali 1c500000.mali: GPU max frequency initialized to 848000 KHz
+[   21.731197] [GPU cooling] index : 0, frequency : 848000
+[   21.731199] [GPU cooling] index : 1, frequency : 762000
+[   21.731201] [GPU cooling] index : 2, frequency : 701000
+[   21.731202] [GPU cooling] index : 3, frequency : 572000
+[   21.731204] [GPU cooling] index : 4, frequency : 510000
+[   21.731205] [GPU cooling] index : 5, frequency : 471000
+[   21.731207] [GPU cooling] index : 6, frequency : 400000
+[   21.731209] [GPU cooling] index : 7, frequency : 351000
+[   21.731210] [GPU cooling] index : 8, frequency : 302000
+[   21.731212] [GPU cooling] index : 9, frequency : 251000
+[   21.731213] [GPU cooling] index : 10, frequency : 202000
+[   21.731215] [GPU cooling] index : 11, frequency : 151000
+[   21.732316] gpu cooling registered for thermal-gpufreq-0, capacitance: 9490, power_callback: true
+[   21.735792] mali 1c500000.mali: Register LUT 00090200 initialized for GPU arch 0x00090200
+[   21.735838] mali 1c500000.mali: GPU identified as 0x2 arch 9.2.0 r0p1 status 0
+[   21.735950] mali 1c500000.mali: _find_key: OPP table not found (-19)
+[   21.736065] mali 1c500000.mali: Priority control manager successfully loaded
+[   21.736076] mali 1c500000.mali: Large page support was disabled at compile-time!
+[   21.736597] mali 1c500000.mali: Memory group manager is not ready
+[   21.741820] mali 1c500000.mali: Device initialization Deferred
+[   22.186160] [21:32:58.446176][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   22.186178] [21:32:58.446198][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   22.706081] [21:32:58.966093][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   22.706125] [21:32:58.966143][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   23.230243] [21:32:59.490258][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   23.230297] [21:32:59.490315][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   24.166084] [21:33:00.426098][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   24.166129] [21:33:00.426147][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   24.685933] [21:33:00.945947][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   24.685970] [21:33:00.945989][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   24.802014] [21:33:01.062029][dhd][wlan]============= PACKET COUNT SUMMARY ============
+[   24.802055] [21:33:01.062073][dhd][wlan]- Reason: CONNECT_SUCCESS
+[   24.802072] [21:33:01.062090][dhd][wlan]- Duration: 5000 msec(s)
+[   24.802087] [21:33:01.062105][dhd][wlan]- ARP PACKETS: tx_success:1 tx_fail:0 rx_cnt:1
+[   24.802104] [21:33:01.062122][dhd][wlan]- DNS PACKETS: tx_success:0 tx_fail:0 rx_cnt:0
+[   24.802120] [21:33:01.062138][dhd][wlan]============= END OF COUNT SUMMARY ============
+[   25.206092] [21:33:01.466109][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   25.206109] [21:33:01.466129][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   25.729903] [21:33:01.989921][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   25.729923] [21:33:01.989942][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   26.874305] [21:33:03.134320][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   26.874381] [21:33:03.134399][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   27.393910] [21:33:03.653927][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   27.393932] [21:33:03.653951][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   27.914142] [21:33:04.174160][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   27.914166] [21:33:04.174186][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   28.182217] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   28.434556] [21:33:04.694569][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   28.434615] [21:33:04.694633][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   28.958069] [21:33:05.218079][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   28.958117] [21:33:05.218136][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   29.478118] [21:33:05.738132][dhd][wlan]dhd_os_check_wakelock_all wakelock c-0 wl-0 wd-0 rx-0 ctl-0 intr-0 scan-0 evt-0, pm-1, txfl-0 nan-0
+[   29.478165] [21:33:05.738183][dhd][wlan]dhd_runtimepm_state : bus active dhd_bus_busy_state:0x0 cfg_in_progress:0
+[   30.538002] [21:33:06.798020][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 0 ret:0
+[   31.714627] S2MPG11_LDO4: disabling
+[   31.714901] S2MPG11_LDO14: disabling
+[   32.225892] google_cpm: PPS_Work: ACTIVE timeout=25, start=26 elap=6 dc_state=3 (0)
+[   33.250741] max77759-charger i2c-max77759chrg: max77759_mode_callback:PSP_ENABLED full=0 raw=0 stby_on=0, dc_on=0, chgr_on=2, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=0 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[   33.251835] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI use_case=1->1 CHG_CNFG_00=5->5
+[   33.252093] max77759-charger i2c-max77759chrg: max77759_mode_callback:PSP_ENABLED full=0 raw=0 stby_on=0, dc_on=0, chgr_on=2, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=0 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[   33.253175] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI use_case=1->1 CHG_CNFG_00=5->5
+[   33.253183] PPS_Work: donefor the session elap=27 dc_state=-1 0->0
+[   36.672546] google_charger: usbchg=USB_CDP typec=null usbv=4600 usbc=1284 usbMv=5000 usbMc=1500 usbOc=1284
+[   36.674075] google_battery: MSC_DIN chg_state=5dc0ffc03010005 f=0x5 chg_s=Charging chg_t=Fast vchg=4092 icl=1500
+[   36.674527] google_battery: MSC_FAST vt=4200000 vb=4092031 ib=106875 fv_uv=4220000->4220000 vchrg=4092 cv_cnt=1 no_back=0
+[   36.674830] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4220000->4220000, cc_max=4910000, ui=30000 cv_cnt=0 ov_cnt=0
+[   38.115546] logbuffer_pcie1: [   77] OC Initial Status check: 0x5FC(0xf0)
+
+[   38.115628] exynos-pcie-rc 14520000.pcie: AFC cal mode set to restart
+[   38.147715] logbuffer_pcie1: [   78] D state: 0, LTSSM: 0
+[   38.147872] logbuffer_pcie1: [   79] L0(0x11)
+[   38.161973] pcieh 0001:01:00.0: enabling device (0000 -> 0002)
+[   38.162117] [21:33:14.422136][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 1 ret:0
+[   38.511849] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   38.872335] max777x9_pmic_irq: 1 callbacks suppressed
+[   38.872358] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   38.873617] max77759_chgr_irq: 1 callbacks suppressed
+[   38.873654] max77759-charger i2c-max77759chrg: INT : 90 04
+[   38.984798] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   38.985125] max77759-charger i2c-max77759chrg: INT : 90 08
+[   39.121050] [21:33:15.381066][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 0 ret:0
+[   39.240100] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   39.240744] max77759-charger i2c-max77759chrg: INT : 90 04
+[   39.525038] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   39.525464] max77759-charger i2c-max77759chrg: INT : 90 08
+[   39.745949] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   39.747034] max77759-charger i2c-max77759chrg: INT : 90 04
+[   40.036843] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   40.037612] max77759-charger i2c-max77759chrg: INT : 90 08
+[   40.248851] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   40.249182] max77759-charger i2c-max77759chrg: INT : 90 04
+[   40.545184] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   40.545314] max77759-charger i2c-max77759chrg: INT : 90 08
+[   40.742038] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   40.742682] max77759-charger i2c-max77759chrg: INT : 90 04
+[   41.025651] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   41.026954] max77759-charger i2c-max77759chrg: INT : 90 08
+[   44.008019] max777x9_pmic_irq: 12 callbacks suppressed
+[   44.008033] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   44.008353] max77759_chgr_irq: 12 callbacks suppressed
+[   44.008361] max77759-charger i2c-max77759chrg: INT : 90 04
+[   44.321041] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   44.321825] max77759-charger i2c-max77759chrg: INT : 90 08
+[   44.510398] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   44.511222] max77759-charger i2c-max77759chrg: INT : 90 04
+[   44.827844] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   44.828522] max77759-charger i2c-max77759chrg: INT : 90 08
+[   45.044135] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   45.044904] max77759-charger i2c-max77759chrg: INT : 90 04
+[   45.304902] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   45.305467] max77759-charger i2c-max77759chrg: INT : 90 08
+[   45.505835] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   45.507119] max77759-charger i2c-max77759chrg: INT : 90 04
+[   45.796843] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   45.797275] max77759-charger i2c-max77759chrg: INT : 90 08
+[   46.017712] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   46.018411] max77759-charger i2c-max77759chrg: INT : 90 04
+[   46.300583] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   46.301421] max77759-charger i2c-max77759chrg: INT : 90 08
+[   48.960108] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   49.064831] max777x9_pmic_irq: 10 callbacks suppressed
+[   49.064843] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   49.065611] max77759_chgr_irq: 10 callbacks suppressed
+[   49.065619] max77759-charger i2c-max77759chrg: INT : 90 04
+[   49.156755] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   49.157330] max77759-charger i2c-max77759chrg: INT : 90 08
+[   49.342023] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   49.342319] max77759-charger i2c-max77759chrg: INT : 90 04
+[   49.657654] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   49.658589] max77759-charger i2c-max77759chrg: INT : 90 08
+[   49.845573] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   49.846340] max77759-charger i2c-max77759chrg: INT : 90 04
+[   50.172581] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   50.172919] max77759-charger i2c-max77759chrg: INT : 90 08
+[   50.357528] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   50.358046] max77759-charger i2c-max77759chrg: INT : 90 04
+[   50.669293] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   50.670110] max77759-charger i2c-max77759chrg: INT : 90 08
+[   50.848579] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   50.849288] max77759-charger i2c-max77759chrg: INT : 90 04
+[   51.161201] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   51.161912] max77759-charger i2c-max77759chrg: INT : 90 08
+[   54.137361] max777x9_pmic_irq: 11 callbacks suppressed
+[   54.137375] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   54.137827] max77759_chgr_irq: 11 callbacks suppressed
+[   54.137836] max77759-charger i2c-max77759chrg: INT : 90 08
+[   54.277775] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   54.398559] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   54.399328] max77759-charger i2c-max77759chrg: INT : 90 04
+[   54.497090] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   54.497531] max77759-charger i2c-max77759chrg: INT : 90 08
+[   54.674410] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   54.674745] max77759-charger i2c-max77759chrg: INT : 90 04
+[   54.969157] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   54.969586] max77759-charger i2c-max77759chrg: INT : 90 08
+[   55.154007] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   55.154349] max77759-charger i2c-max77759chrg: INT : 90 04
+[   55.464970] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   55.465447] max77759-charger i2c-max77759chrg: INT : 90 08
+[   55.682304] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   55.682623] max77759-charger i2c-max77759chrg: INT : 90 04
+[   55.964701] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   55.965177] max77759-charger i2c-max77759chrg: INT : 90 08
+[   56.152612] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   56.153391] max77759-charger i2c-max77759chrg: INT : 90 04
+[   58.179051] max777x9-pmic 12-0066: max777x9_pmic_irq intsrc 0
+[   59.147870] max777x9_pmic_irq: 10 callbacks suppressed
+[   59.147886] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   59.148502] max77759_chgr_irq: 11 callbacks suppressed
+[   59.148510] max77759-charger i2c-max77759chrg: INT : 90 04
+[   59.468440] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   59.468895] max77759-charger i2c-max77759chrg: INT : 90 08
+[   59.616715] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   59.741314] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   59.741730] max77759-charger i2c-max77759chrg: INT : 90 04
+[   59.853331] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   59.854008] max77759-charger i2c-max77759chrg: INT : 90 08
+[   60.028218] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   60.028898] max77759-charger i2c-max77759chrg: INT : 90 04
+[   60.368168] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   60.368932] max77759-charger i2c-max77759chrg: INT : 90 08
+[   60.531103] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   60.531730] max77759-charger i2c-max77759chrg: INT : 90 04
+[   60.869029] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   60.869760] max77759-charger i2c-max77759chrg: INT : 90 08
+[   61.047906] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   61.048682] max77759-charger i2c-max77759chrg: INT : 90 04
+[   61.205125] MOG1: G: alive tick=20
+[   61.388741] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   61.389483] max77759-charger i2c-max77759chrg: INT : 90 08
+[   64.461460] max777x9_pmic_irq: 11 callbacks suppressed
+[   64.461476] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   64.461987] max77759_chgr_irq: 11 callbacks suppressed
+[   64.461994] max77759-charger i2c-max77759chrg: INT : 90 08
+[   64.573261] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   64.573617] max77759-charger i2c-max77759chrg: INT : 90 04
+[   64.969241] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   64.970009] max77759-charger i2c-max77759chrg: INT : 90 08
+[   65.076461] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   65.077120] max77759-charger i2c-max77759chrg: INT : 90 04
+[   65.115676] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   65.337166] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   65.337927] max77759-charger i2c-max77759chrg: INT : 90 08
+[   65.497976] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   65.499068] max77759-charger i2c-max77759chrg: INT : 90 04
+[   65.828810] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   65.829257] max77759-charger i2c-max77759chrg: INT : 90 08
+[   65.987803] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   65.988769] max77759-charger i2c-max77759chrg: INT : 90 04
+[   66.325591] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   66.326268] max77759-charger i2c-max77759chrg: INT : 90 08
+[   66.449457] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   66.449834] max77759-charger i2c-max77759chrg: INT : 90 04
+[   66.681509] google_charger: usbchg=USB_CDP typec=null usbv=4650 usbc=958 usbMv=5000 usbMc=1500 usbOc=958
+[   66.688960] google_battery: MSC_DIN chg_state=5dc105532010009 f=0x9 chg_s=Charging chg_t=Taper vchg=4181 icl=1500
+[   66.689435] google_battery: MSC_STEADY vt=4200000 vb=4181250 fv_uv=4220000 margin=20000
+[   66.689438] google_battery: MSC_NYET s:10->16 vt=4200000 vb=4181250 ib=805312 cc_next_max=3430000 t_cnt=1
+[   66.689747] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4220000->4220000, cc_max=4910000, ui=2000 cv_cnt=0 ov_cnt=0
+[   68.580286] logbuffer_pcie1: [   80] OC Initial Status check: 0x5FC(0xf0)
+
+[   68.580384] exynos-pcie-rc 14520000.pcie: AFC cal mode set to restart
+[   68.612408] logbuffer_pcie1: [   81] D state: 0, LTSSM: 0
+[   68.612536] logbuffer_pcie1: [   82] L0(0x11)
+[   68.615966] pcieh 0001:01:00.0: enabling device (0000 -> 0002)
+[   68.616184] [21:33:44.876202][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 1 ret:0
+[   68.696576] google_charger: usbchg=USB_CDP typec=null usbv=4675 usbc=1277 usbMv=5000 usbMc=1500 usbOc=1277
+[   68.702166] google_battery: MSC_DIN chg_state=5dc105632010009 f=0x9 chg_s=Charging chg_t=Taper vchg=4182 icl=1500
+[   68.704356] google_battery: MSC_STEADY vt=4200000 vb=4182187 fv_uv=4220000 margin=20000
+[   68.704378] google_battery: MSC_NYET s:10->16 vt=4200000 vb=4182187 ib=790312 cc_next_max=3430000 t_cnt=2
+[   68.705477] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4220000->4220000, cc_max=4910000, ui=2000 cv_cnt=0 ov_cnt=0
+[   69.500301] max777x9_pmic_irq: 11 callbacks suppressed
+[   69.500321] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   69.500879] max77759_chgr_irq: 11 callbacks suppressed
+[   69.500897] max77759-charger i2c-max77759chrg: INT : 90 04
+[   69.578459] [21:33:45.838477][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 0 ret:0
+[   69.829013] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   69.829488] max77759-charger i2c-max77759chrg: INT : 90 08
+[   69.997839] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   69.998637] max77759-charger i2c-max77759chrg: INT : 90 04
+[   70.345640] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   70.346503] max77759-charger i2c-max77759chrg: INT : 90 08
+[   70.457576] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   70.458576] max77759-charger i2c-max77759chrg: INT : 90 04
+[   70.486024] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   70.710966] google_charger: usbchg=USB_CDP typec=null usbv=4600 usbc=1181 usbMv=5000 usbMc=1500 usbOc=1181
+[   70.712628] google_battery: MSC_DIN chg_state=5dc104c32010009 f=0x9 chg_s=Charging chg_t=Taper vchg=4172 icl=1500
+[   70.713113] google_battery: MSC_TIERCNTING vt=4200000 vb=4172343 fv_uv=4220000 margin=20000
+[   70.713117] google_battery: MSC_NYET s:11->16 vt=4200000 vb=4172343 ib=714687 cc_next_max=3430000 t_cnt=3
+[   70.713444] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->0, fv=4220000->4220000, cc_max=4910000, ui=2000 cv_cnt=0 ov_cnt=0
+[   70.733238] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   70.733639] max77759-charger i2c-max77759chrg: INT : 90 08
+[   70.891447] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   70.892169] max77759-charger i2c-max77759chrg: INT : 90 04
+[   71.229201] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   71.229698] max77759-charger i2c-max77759chrg: INT : 90 08
+[   71.401222] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   71.401784] max77759-charger i2c-max77759chrg: INT : 90 04
+[   71.756987] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[   71.757684] max77759-charger i2c-max77759chrg: INT : 90 08
+[   72.719027] google_charger: usbchg=USB_CDP typec=null usbv=4600 usbc=947 usbMv=5000 usbMc=1500 usbOc=947
+[   72.720667] google_battery: MSC_DIN chg_state=5dc105732010009 f=0x9 chg_s=Charging chg_t=Taper vchg=4183 icl=1500
+[   72.721143] google_battery: MSC_STEADY vt=4200000 vb=4183593 fv_uv=4220000 margin=20000
+[   72.721147] google_battery: MSC_NEXT s:10->15 tier vb=4183593 ib=799375 vbatt_idx=0->1
+[   72.721463] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:0->1, fv=4220000->4300000, cc_max=3430000, ui=2000 cv_cnt=0 ov_cnt=0
+[   72.722704] max77759-charger i2c-max77759chrg: max77759_mode_callback:CC_MAX full=0 raw=0 stby_on=0, dc_on=0, chgr_on=2, buck_on=1, boost_on=0, otg_on=0, uno_on=0 wlc_tx=0 wlc_rx=0 usb_wlc=0 chgin_off=0 wlcin_off=0 frs_on=0 pogo_vout=0 pogo_vin=0
+[   72.723870] max77759-charger i2c-max77759chrg: max77759_mode_callback:TCPCI use_case=1->1 CHG_CNFG_00=5->5
+[   72.724513] google_charger: MSC_CHG fv_uv=4220000->4300000 cc_max=4910000->3430000 topoff=-1->-1 rc=0
+[   74.730607] google_charger: usbchg=USB_CDP typec=null usbv=4600 usbc=1277 usbMv=5000 usbMc=1500 usbOc=1277
+[   74.732420] google_battery: MSC_DIN chg_state=5dc106403010005 f=0x5 chg_s=Charging chg_t=Fast vchg=4196 icl=1500
+[   74.732955] google_battery: MSC_FAST vt=4300000 vb=4196406 ib=921875 fv_uv=4300000->4300000 vchrg=4196 cv_cnt=1 no_back=0
+[   74.733302] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:1->1, fv=4300000->4300000, cc_max=3430000, ui=30000 cv_cnt=0 ov_cnt=0
+[   75.995444] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   81.455881] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   86.910343] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   92.259408] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   93.207043] logbuffer_pcie1: [   83] OC Initial Status check: 0x5FC(0xf0)
+
+[   93.207137] exynos-pcie-rc 14520000.pcie: AFC cal mode set to restart
+[   93.238734] logbuffer_pcie1: [   84] D state: 0, LTSSM: 0
+[   93.245923] logbuffer_pcie1: [   85] L0(0x11)
+[   93.249593] pcieh 0001:01:00.0: enabling device (0000 -> 0002)
+[   93.249771] [21:34:09.509789][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 1 ret:0
+[   94.106579] [21:34:10.366596][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 0 ret:0
+[   97.596123] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[   99.759674] logbuffer_pcie1: [   86] OC Initial Status check: 0x5FC(0xf0)
+
+[   99.759783] exynos-pcie-rc 14520000.pcie: AFC cal mode set to restart
+[   99.800837] logbuffer_pcie1: [   87] D state: 0, LTSSM: 0
+[   99.801029] logbuffer_pcie1: [   88] L0(0x11)
+[   99.804269] pcieh 0001:01:00.0: enabling device (0000 -> 0002)
+[   99.804457] [21:34:16.064475][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 1 ret:0
+[  100.762034] [21:34:17.022051][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 0 ret:0
+[  103.139460] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[  104.740259] google_charger: usbchg=USB_CDP typec=null usbv=4600 usbc=1283 usbMv=5000 usbMc=1500 usbOc=1283
+[  104.742128] google_battery: MSC_DIN chg_state=5dc105d03010005 f=0x5 chg_s=Charging chg_t=Fast vchg=4189 icl=1500
+[  104.742600] google_battery: MSC_FAST vt=4300000 vb=4189531 ib=775625 fv_uv=4300000->4300000 vchrg=4189 cv_cnt=1 no_back=0
+[  104.742914] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:1->1, fv=4300000->4300000, cc_max=3430000, ui=30000 cv_cnt=0 ov_cnt=0
+[  113.601395] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[  118.953218] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[  121.215558] MOG1: G: alive tick=40
+[  124.284833] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[  125.923699] logbuffer_pcie1: [   89] OC Initial Status check: 0x5FC(0xf0)
+
+[  125.923842] exynos-pcie-rc 14520000.pcie: AFC cal mode set to restart
+[  125.955982] logbuffer_pcie1: [   90] D state: 0, LTSSM: 0
+[  125.956159] logbuffer_pcie1: [   91] L0(0x11)
+[  125.959493] pcieh 0001:01:00.0: enabling device (0000 -> 0002)
+[  125.959718] [21:34:42.219737][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 1 ret:0
+[  126.926243] [21:34:43.186260][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 0 ret:0
+[  129.652058] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[  134.749616] google_charger: usbchg=USB_CDP typec=null usbv=4600 usbc=1280 usbMv=5000 usbMc=1500 usbOc=1280
+[  134.752681] google_battery: MSC_DIN chg_state=5dc107403010005 f=0x5 chg_s=Charging chg_t=Fast vchg=4212 icl=1500
+[  134.753194] google_battery: MSC_FAST vt=4300000 vb=4212812 ib=1007500 fv_uv=4300000->4300000 vchrg=4212 cv_cnt=1 no_back=0
+[  134.753536] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:1->1, fv=4300000->4300000, cc_max=3430000, ui=30000 cv_cnt=0 ov_cnt=0
+[  135.420406] max1720x i2c-max1720x_fg: 0x524D 06:4802 FF:48BE 1F:063E 05:063F 10:0875 35:08AD 23:0875 4C:0646 4D:0655 45:024B 46:3613 0C:0000 3D:1008 28:266E 39:3402 29:C623 0F:063E 4A:0632 09:D32A 0A:0D9C 38:096E 17:E8CC CC:3194000
+[  135.420777] google,charger google,charger: chg_psy_changed name=maxfg evt=0
+[  135.428673] google_battery: MSC_TTF: est:3906(65min), max_ratio:311 [0:0,70,1453][1:1,857,1500][2:0,0,0]
+[  135.428690] ssoc=75 temp=304 CSI[speed=30,0,100 type=5 status=31 lvl=0,0 TTF[cc=3194 time=135 1:5:6 (est=3906 max_ratio=311)]
+[  135.431884] max777x9_pmic_irq: 4 callbacks suppressed
+[  135.431893] max777x9-pmic 12-0066: irq=238 INTSRC:8
+[  135.718532] google,charger google,charger: chg_psy_changed name=battery evt=0
+[  135.724322] google_charger: usbchg=USB_CDP typec=null usbv=4600 usbc=1279 usbMv=5000 usbMc=1500 usbOc=1279
+[  135.730441] google_battery: MSC_DIN chg_state=5dc107f03010005 f=0x5 chg_s=Charging chg_t=Fast vchg=4223 icl=1500
+[  135.741321] google_battery: MSC_FAST vt=4300000 vb=4223281 ib=1088750 fv_uv=4300000->4300000 vchrg=4223 cv_cnt=1 no_back=0
+[  135.748336] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:1->1, fv=4300000->4300000, cc_max=3430000, ui=30000 cv_cnt=0 ov_cnt=0

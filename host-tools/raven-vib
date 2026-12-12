@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# raven-vib [мс] [сила] — вибрация телефона
+set -o pipefail
+KEY="${RAVEN_KEY:-<local>/.ssh/id_ed25519}"; HOST="${RAVEN_HOST:-192.168.7.2}"
+SSHBASE=(ssh -n -i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+         -o LogLevel=ERROR -o ConnectTimeout=5 -o BatchMode=yes root@"$HOST")
+if ! "${SSHBASE[@]}" "echo ok" >/dev/null 2>&1; then
+  HOST=192.168.0.102
+  SSHBASE=(ssh -n -i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+           -o LogLevel=ERROR -o ConnectTimeout=5 -o BatchMode=yes root@"$HOST")
+  "${SSHBASE[@]}" "echo ok" >/dev/null 2>&1 || { echo "FAIL: нет связи"; exit 1; }
+fi
+"${SSHBASE[@]}" "/usr/local/bin/mogen-vib ${1:-200} ${2:-200}" && echo "  вибрация ${1:-200} мс"

@@ -1,0 +1,14 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# MOGEN OS: разбудить панель — DPMS On, bl_power=0, кадры заново
+A=/sys/kernel/debug/dri/0/state
+B=/sys/class/backlight/panel0-backlight
+[ -w "$B/bl_power" ] && echo 0 > "$B/bl_power" 2>/dev/null
+# DPMS включаем через блиттер (у него DRM-мастер)
+pkill -x mogen-phosh 2>/dev/null
+sleep 1
+if [ "$(cat /etc/mogen/display 2>/dev/null)" = "phosh" ]; then
+    setsid /usr/local/bin/mogen-phosh /dev/shm/phosh.png >>/var/log/mogen-phosh.log 2>&1 &
+fi
+sleep 2
+echo "wake: dpms=$(cat /sys/class/drm/card0-DSI-1/dpms) bl_power=$(cat $B/bl_power)"

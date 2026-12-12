@@ -1,0 +1,103 @@
+=== 14. vendor_dlkm GPU modules ===
+/mnt/vdlkm/lib/modules/acpm_flexpmu_dbg.ko
+/mnt/vdlkm/lib/modules/acpm_mbox_test.ko
+/mnt/vdlkm/lib/modules/cmupmucal.ko
+/mnt/vdlkm/lib/modules/exynos-pd-dbg.ko
+/mnt/vdlkm/lib/modules/exynos-pd.ko
+/mnt/vdlkm/lib/modules/exynos-pd_el3.ko
+/mnt/vdlkm/lib/modules/exynos-pd_hsi0.ko
+/mnt/vdlkm/lib/modules/gpu_cooling.ko
+/mnt/vdlkm/lib/modules/gs_acpm.ko
+/mnt/vdlkm/lib/modules/haptics-cs40l2x.ko
+/mnt/vdlkm/lib/modules/i2c-acpm.ko
+/mnt/vdlkm/lib/modules/mali_kbase.ko
+/mnt/vdlkm/lib/modules/mali_kutf.ko
+/mnt/vdlkm/lib/modules/mali_kutf_clk_rate_trace_test_portal.ko
+/mnt/vdlkm/lib/modules/mali_pixel.ko
+/mnt/vdlkm/lib/modules/pptp.ko
+/mnt/vdlkm/lib/modules/slc_acpm.ko
+/mnt/vdlkm/lib/modules/slc_dummy.ko
+/mnt/vdlkm/lib/modules/slc_pmon.ko
+/mnt/vdlkm/lib/modules/slc_pt.ko
+/mnt/vdlkm/lib/modules/slcan.ko
+/mnt/vdlkm/lib/modules/vh_preemptirq_long.ko
+=== /mnt/vdlkm/lib/modules/acpm_flexpmu_dbg.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        gs_acpm
+=== /mnt/vdlkm/lib/modules/acpm_mbox_test.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        slc_pt,gs_acpm,gs-chipid,exynos_devfreq,cmupmucal
+=== /mnt/vdlkm/lib/modules/cmupmucal.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        gs-chipid,ect_parser,gs_acpm,exynos-pmu-if,dss,exynos-pd_el3
+=== /mnt/vdlkm/lib/modules/exynos-pd-dbg.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        
+=== /mnt/vdlkm/lib/modules/exynos-pd.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        cmupmucal,exynos-cpupm,exynos-pd_hsi0,phy-exynos-usbdrd-super,dwc3-exynos-usb
+=== /mnt/vdlkm/lib/modules/exynos-pd_el3.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        
+=== /mnt/vdlkm/lib/modules/exynos-pd_hsi0.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        
+=== /mnt/vdlkm/lib/modules/gpu_cooling.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        ect_parser,cmupmucal
+=== /mnt/vdlkm/lib/modules/gs_acpm.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        systrace,kernel-top,dss
+=== /mnt/vdlkm/lib/modules/haptics-cs40l2x.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        
+=== /mnt/vdlkm/lib/modules/i2c-acpm.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        
+=== /mnt/vdlkm/lib/modules/mali_kbase.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        systrace,google_bcl,exynos-pmu-if,exynos-pd,itmon,cmupmucal,exynos_pm_qos,bts,gpu_cooling,mali_pixel
+=== /mnt/vdlkm/lib/modules/mali_kutf.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        
+=== /mnt/vdlkm/lib/modules/mali_kutf_clk_rate_trace_test_portal.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        mali_kutf,mali_kbase
+=== /mnt/vdlkm/lib/modules/mali_pixel.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        pixel_stat_sysfs,pixel_stat_mm,slc_pt
+=== /mnt/vdlkm/lib/modules/pptp.ko ===
+vermagic=6.1.134-android14-11-g66e758f7d0c0-ab13748739 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g66e758f7d0c0-ab13748739 SMP preempt mod_unload modversions aarch64
+depends:        pppox,ppp_generic
+=== /mnt/vdlkm/lib/modules/slc_acpm.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        slc_pt,gs_acpm,slc_pmon
+=== /mnt/vdlkm/lib/modules/slc_dummy.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        slc_pt
+=== /mnt/vdlkm/lib/modules/slc_pmon.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        gs_acpm
+=== /mnt/vdlkm/lib/modules/slc_pt.ko ===
+vermagic=6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+vermagic:       6.1.134-android14-11-g2bae8aca899a-ab13787428 SMP preempt mod_unload modversions aarch64
+depends:        

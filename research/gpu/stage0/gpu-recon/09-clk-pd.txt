@@ -1,0 +1,8 @@
+=== 9. Клоки и домены питания ===
+GATE_GPU
+pd-embedded_g3d                 off-0                                              0
+    /devices/platform/dbgdev-pd-embedded_g3d            suspended                  0
+pd-g3d                          off-0                                              0
+                                                pd-embedded_g3d
+    /devices/platform/17462000.pd-embedded_g3d          suspended                  0
+    /devices/platform/dbgdev-pd-g3d                     suspended                  0

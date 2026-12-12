@@ -1,0 +1,53 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# MOGEN OS: Phosh на панели. Порядок важен: композитор → режим → оболочка → тач → кадры.
+R=/run/user/0
+LOG=/var/log/mogen-phosh.log
+mkdir -p $R; chmod 700 $R
+: > $LOG
+
+# 1) udev
+pgrep -x systemd-udevd >/dev/null || /lib/systemd/systemd-udevd --daemon 2>/dev/null
+sleep 1
+
+# 2) D-Bus сессии
+pgrep -x dbus-daemon >/dev/null || dbus-daemon --session --fork --print-address > /tmp/dbus.addr 2>/dev/null
+DBUS=$(grep -o 'unix:path=[^,]*' /tmp/dbus.addr 2>/dev/null | head -1)
+[ -z "$DBUS" ] && DBUS="unix:path=$R/bus"
+export DBUS_SESSION_BUS_ADDRESS="$DBUS"
+export XDG_RUNTIME_DIR=$R
+export LANG=C.UTF-8 LC_ALL=C.UTF-8
+
+# 3) освобождаем DRM
+pkill -9 -x clock 2>/dev/null; pkill -9 -x term_final 2>/dev/null
+for p in $(pgrep -f "^bash -i$"); do kill -9 $p 2>/dev/null; done
+sleep 0.5
+
+# 4) композитор без оболочки
+pkill -x phoc 2>/dev/null; pkill -x mogen-phosh 2>/dev/null; pkill -x mogen-inject 2>/dev/null; sleep 1
+setsid sh -c "export XDG_RUNTIME_DIR=$R LANG=C.UTF-8 LC_ALL=C.UTF-8 DBUS_SESSION_BUS_ADDRESS=$DBUS \
+  XDG_SESSION_TYPE=wayland WLR_BACKENDS=headless WLR_HEADLESS_OUTPUTS=1 WLR_RENDERER=pixman; \
+  exec /usr/bin/phoc -S" >>$LOG 2>&1 &
+sleep 6
+
+# 5) разрешение (до появления оболочки — иначе падает)
+RES=$(cat /etc/mogen/phosh-res 2>/dev/null); [ -z "$RES" ] && RES=720x1560
+XDG_RUNTIME_DIR=$R wlr-randr --output HEADLESS-1 --custom-mode $RES >>$LOG 2>&1
+SCALE=$(cat /etc/mogen/phosh-scale 2>/dev/null); [ -z "$SCALE" ] && SCALE=2
+XDG_RUNTIME_DIR=$R wlr-randr --output HEADLESS-1 --scale $SCALE >>$LOG 2>&1
+sleep 1
+
+# 6) оболочка
+setsid env XDG_RUNTIME_DIR=$R WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS="$DBUS" \
+  LANG=C.UTF-8 LC_ALL=C.UTF-8 /usr/libexec/phosh >>$LOG 2>&1 &
+sleep 8
+
+# 7) тач
+setsid env XDG_RUNTIME_DIR=$R WAYLAND_DISPLAY=wayland-0 /usr/local/bin/mogen-inject >/tmp/inject.log 2>&1 &
+
+# 8) кадры на панель
+setsid env MOGEN_MODE=1440x3120 /usr/local/bin/mogen-phosh /dev/shm/phosh.png >>$LOG 2>&1 &
+
+echo phosh > /etc/mogen/display 2>/dev/null
+sleep 1
+echo "phoc=$(pgrep -x phoc) phosh=$(pgrep -x phosh) inject=$(pgrep -x mogen-inject) blit=$(pgrep -x mogen-phosh)"

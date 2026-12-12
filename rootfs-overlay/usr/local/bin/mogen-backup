@@ -1,0 +1,18 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# MOGEN OS: бэкап рабочего состояния (всё, что не входит в образ boot.img)
+# /root/mogen-backup-ГГГГММДД-ЧЧММ.tar.gz
+D=$(date +%Y%m%d-%H%M)
+OUT=/root/mogen-backup-$D.tar.gz
+M=$(ls -d /lib/modules/*/ | head -1)
+tar czf "$OUT" \
+    /usr/local/bin \
+    /lib/firmware \
+    ${M}extra \
+    /etc/wpa_supplicant \
+    /etc/mogen \
+    /etc/apt/apt.conf.d/99force-ipv4 \
+    /root/.bashrc \
+    /lib/modules/*/modules.dep 2>/dev/null
+echo "$OUT ($(du -h "$OUT" | cut -f1))"
+exit 0

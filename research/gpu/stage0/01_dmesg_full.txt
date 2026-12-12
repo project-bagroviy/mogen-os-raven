@@ -1,0 +1,200 @@
+[Thu Dec  3 07:43:46 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:46 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:46 2026] [07:43:47.009433][dhd][wlan]dhd_plat_l1ss_ctrl: Control L1ss RC side 0 ret:0
+[Thu Dec  3 07:43:46 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:46 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:46 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:46 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:47 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:47 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:48 2026] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[Thu Dec  3 07:43:50 2026] max777x9_pmic_irq: 9 callbacks suppressed
+[Thu Dec  3 07:43:50 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:50 2026] max77759_chgr_irq: 9 callbacks suppressed
+[Thu Dec  3 07:43:50 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:50 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:50 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:50 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:50 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:50 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:50 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:51 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:51 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:51 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:51 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:51 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:51 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:51 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:51 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:52 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:52 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:52 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:52 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:55 2026] max777x9_pmic_irq: 9 callbacks suppressed
+[Thu Dec  3 07:43:55 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:55 2026] max77759_chgr_irq: 9 callbacks suppressed
+[Thu Dec  3 07:43:55 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:55 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:55 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:55 2026] perf: interrupt took too long (2501 > 2500), lowering kernel.perf_event_max_sample_rate to 79750
+[Thu Dec  3 07:43:55 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:55 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:55 2026] MOG1: G: alive tick=180
+[Thu Dec  3 07:43:56 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:56 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:56 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:56 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:56 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:56 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:56 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:56 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:56 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:56 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:56 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:56 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:43:57 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:43:57 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:43:58 2026] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[Thu Dec  3 07:44:00 2026] max777x9_pmic_irq: 13 callbacks suppressed
+[Thu Dec  3 07:44:00 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:00 2026] max77759_chgr_irq: 13 callbacks suppressed
+[Thu Dec  3 07:44:00 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:00 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:00 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:00 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:00 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:01 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:01 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:01 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:01 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:01 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:01 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:01 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:01 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:01 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:01 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:01 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:01 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:02 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:02 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:04 2026] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[Thu Dec  3 07:44:05 2026] max777x9_pmic_irq: 11 callbacks suppressed
+[Thu Dec  3 07:44:05 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:05 2026] max77759_chgr_irq: 11 callbacks suppressed
+[Thu Dec  3 07:44:05 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:05 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:05 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:06 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:06 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:06 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:06 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:06 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:06 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:06 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:06 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:06 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:06 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:07 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:07 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:07 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:07 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:07 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:07 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:09 2026] max1720x i2c-max1720x_fg: 0x524D 06:4E00 FF:4F4A 1F:06B6 05:06C4 10:0874 35:08AD 23:087E 4C:06DA 4D:071B 45:0250 46:3675 0C:0001 3D:1008 28:266E 39:3402 29:C623 0F:06B7 4A:06C2 09:D646 0A:0CDE 38:0961 17:E8D1 CC:3436000
+[Thu Dec  3 07:44:09 2026] google,charger google,charger: chg_psy_changed name=maxfg evt=0
+[Thu Dec  3 07:44:09 2026] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[Thu Dec  3 07:44:09 2026] google_charger: usbchg=USB_CDP typec=null usbv=4600 usbc=1302 usbMv=5000 usbMc=1500 usbOc=1302
+[Thu Dec  3 07:44:09 2026] google_battery: MSC_DIN chg_state=5dc10bd03010005 f=0x5 chg_s=Charging chg_t=Fast vchg=4285 icl=1500
+[Thu Dec  3 07:44:09 2026] google_battery: MSC_FAST vt=4300000 vb=4285468 ib=700937 fv_uv=4360000->4360000 vchrg=4285 cv_cnt=1 no_back=0
+[Thu Dec  3 07:44:09 2026] google_battery: MSC_LOGIC temp_idx:2->2, vbatt_idx:1->1, fv=4360000->4360000, cc_max=3430000, ui=30000 cv_cnt=0 ov_cnt=0
+[Thu Dec  3 07:44:10 2026] max777x9_pmic_irq: 11 callbacks suppressed
+[Thu Dec  3 07:44:10 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:10 2026] max77759_chgr_irq: 11 callbacks suppressed
+[Thu Dec  3 07:44:10 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:10 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:10 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:11 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:11 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:11 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:11 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:11 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:11 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:11 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:11 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:12 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:12 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:12 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:12 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:12 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:12 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:12 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:12 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:15 2026] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[Thu Dec  3 07:44:15 2026] max777x9_pmic_irq: 12 callbacks suppressed
+[Thu Dec  3 07:44:15 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:15 2026] max77759_chgr_irq: 12 callbacks suppressed
+[Thu Dec  3 07:44:15 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:16 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:16 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:16 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:16 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:16 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:16 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:16 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:16 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:17 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:17 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:17 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:17 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:17 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:17 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:17 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:17 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:18 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:18 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:20 2026] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[Thu Dec  3 07:44:20 2026] max777x9_pmic_irq: 9 callbacks suppressed
+[Thu Dec  3 07:44:20 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:20 2026] max77759_chgr_irq: 9 callbacks suppressed
+[Thu Dec  3 07:44:20 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:21 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:21 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:21 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:21 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:21 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:21 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:22 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:22 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:22 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:22 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:22 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:22 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:22 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:22 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:23 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:23 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:23 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:23 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:25 2026] exynos-decon[0]: update decon bts for mode: 1440x3120x120(0:597240)(bts fps:120 mode:120 op:0)
+[Thu Dec  3 07:44:26 2026] max777x9_pmic_irq: 11 callbacks suppressed
+[Thu Dec  3 07:44:26 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:26 2026] max77759_chgr_irq: 11 callbacks suppressed
+[Thu Dec  3 07:44:26 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:26 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:26 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:26 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:26 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:26 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:26 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:27 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:27 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:27 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:27 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:27 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:27 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:27 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:27 2026] max77759-charger i2c-max77759chrg: INT : 90 08
+[Thu Dec  3 07:44:28 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:28 2026] max77759-charger i2c-max77759chrg: INT : 90 04
+[Thu Dec  3 07:44:28 2026] max777x9-pmic 12-0066: irq=238 INTSRC:1
+[Thu Dec  3 07:44:28 2026] max77759-charger i2c-max77759chrg: INT : 90 08

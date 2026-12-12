@@ -1,0 +1,130 @@
+100b0000.G3D
+17461c00.pd-eh
+17461e00.pd-g3d
+17462000.pd-embedded_g3d
+17462080.pd-hsi0
+17462200.pd-dpu
+17462280.pd-disp
+17462300.pd-g2d
+17462380.pd-mfc
+17462400.pd-csis
+17462480.pd-pdp
+17462500.pd-dns
+17462580.pd-g3aa
+17462600.pd-ipp
+17462680.pd-itp
+17462700.pd-mcsc
+17462780.pd-gdc
+17462800.pd-tnr
+17462880.pd-bo
+17462900.pd-tpu
+20080000.s2mpu_g3d0
+20090000.s2mpu_g3d1
+200a0000.s2mpu_g3d2
+200b0000.s2mpu_g3d3
+dbgdev-pd-aoc
+dbgdev-pd-bo
+dbgdev-pd-bus1
+dbgdev-pd-bus2
+dbgdev-pd-csis
+dbgdev-pd-disp
+dbgdev-pd-dns
+dbgdev-pd-dpu
+dbgdev-pd-eh
+dbgdev-pd-embedded_g3d
+dbgdev-pd-g2d
+dbgdev-pd-g3aa
+dbgdev-pd-g3d
+dbgdev-pd-gdc
+dbgdev-pd-hsi0
+dbgdev-pd-hsi2
+dbgdev-pd-ipp
+dbgdev-pd-itp
+dbgdev-pd-mcsc
+dbgdev-pd-mfc
+dbgdev-pd-pdp
+dbgdev-pd-tnr
+dbgdev-pd-tpu
+sub-pd-hsi0
+domain                          status          children                           performance
+    /device                                             runtime status
+----------------------------------------------------------------------------------------------
+pd-tpu                          off-0                                              0
+    /devices/platform/1cc40000.sysmmu                   suspended                  0
+    /devices/platform/dbgdev-pd-tpu                     suspended                  0
+pd-bo                           off-0                                              0
+    /devices/platform/1ca40000.sysmmu                   suspended                  0
+    /devices/platform/dbgdev-pd-bo                      suspended                  0
+pd-tnr                          off-0                                              0
+    /devices/platform/1bc70000.sysmmu                   suspended                  0
+    /devices/platform/1bca0000.sysmmu                   suspended                  0
+    /devices/platform/1bcd0000.sysmmu                   suspended                  0
+    /devices/platform/1bd00000.sysmmu                   suspended                  0
+    /devices/platform/1bd30000.sysmmu                   suspended                  0
+    /devices/platform/dbgdev-pd-tnr                     suspended                  0
+pd-gdc                          off-0                                              0
+    /devices/platform/1baa0000.sysmmu                   suspended                  0
+    /devices/platform/1bad0000.sysmmu                   suspended                  0
+    /devices/platform/1bb00000.sysmmu                   suspended                  0
+    /devices/platform/dbgdev-pd-gdc                     suspended                  0
+pd-mcsc                         off-0                                              0
+    /devices/platform/1b780000.sysmmu                   suspended                  0
+    /devices/platform/1b7b0000.sysmmu                   suspended                  0
+    /devices/platform/dbgdev-pd-mcsc                    suspended                  0
+    /devices/platform/1b7e0000.sysmmu                   suspended                  0
+pd-ipp                          off-0                                              0
+    /devices/platform/dbgdev-pd-ipp                     suspended                  0
+    /devices/platform/1ad00000.sysmmu                   suspended                  0
+pd-g3aa                         off-0                                              0
+    /devices/platform/dbgdev-pd-g3aa                    suspended                  0
+    /devices/platform/1a880000.sysmmu                   suspended                  0
+pd-dns                          off-0                                              0
+    /devices/platform/dbgdev-pd-dns                     suspended                  0
+    /devices/platform/1b080000.sysmmu                   suspended                  0
+pd-itp                          off-0                                              0
+                                                pd-dns
+    /devices/platform/17462500.pd-dns                   suspended                  0
+    /devices/platform/dbgdev-pd-itp                     suspended                  0
+pd-pdp                          off-0                                              0
+                                                pd-ipp
+    /devices/platform/17462600.pd-ipp                   suspended                  0
+    /devices/platform/dbgdev-pd-pdp                     suspended                  0
+pd-csis                         off-0                                              0
+    /devices/platform/dbgdev-pd-csis                    suspended                  0
+    /devices/platform/1a510000.sysmmu                   suspended                  0
+    /devices/platform/1a540000.sysmmu                   suspended                  0
+pd-mfc                          off-0                                              0
+    /devices/platform/dbgdev-pd-mfc                     suspended                  0
+    /devices/platform/1c870000.sysmmu                   suspended                  0
+    /devices/platform/1c8a0000.sysmmu                   suspended                  0
+pd-g2d                          off-0                                              0
+    /devices/platform/dbgdev-pd-g2d                     suspended                  0
+    /devices/platform/1c660000.sysmmu                   suspended                  0
+    /devices/platform/1c690000.sysmmu                   suspended                  0
+    /devices/platform/1c710000.sysmmu                   suspended                  0
+    /devices/platform/1c700000.smfc                     suspended                  0
+pd-dpu                          on                                                 0
+    /devices/platform/dbgdev-pd-dpu                     suspended                  0
+    /devices/platform/1c100000.sysmmu                   active                     0
+    /devices/platform/1c110000.sysmmu                   active                     0
+    /devices/platform/1c120000.sysmmu                   active                     0
+    /devices/platform/1c300000.drmdecon                 active                     0
+    /devices/platform/1c302000.drmdecon                 suspended                  0
+pd-disp                         on                                                 0
+                                                pd-dpu
+    /devices/platform/17462200.pd-dpu                   suspended                  0
+    /devices/platform/dbgdev-pd-disp                    suspended                  0
+pd-hsi0                         on                                                 0
+    /devices/platform/sub-pd-hsi0                       suspended                  0
+    /devices/platform/dbgdev-pd-hsi0                    suspended                  0
+    /devices/platform/11100000.phy                      suspended                  0
+    /devices/platform/11110000.usb                      active                     0
+pd-embedded_g3d                 off-0                                              0
+    /devices/platform/dbgdev-pd-embedded_g3d            suspended                  0
+pd-g3d                          off-0                                              0
+                                                pd-embedded_g3d
+    /devices/platform/17462000.pd-embedded_g3d          suspended                  0
+    /devices/platform/dbgdev-pd-g3d                     suspended                  0
+pd-eh                           on                                                 0
+    /devices/platform/17100000.eh                       active                     0
+    /devices/platform/dbgdev-pd-eh                      suspended                  0

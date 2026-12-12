@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# raven-screen [on|off|status] — включить/выключить панель (bl_power)
+set -o pipefail
+KEY="${RAVEN_KEY:-<local>/.ssh/id_ed25519}"
+HOST="${RAVEN_HOST:-192.168.7.2}"
+SSHBASE=(ssh -n -i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+         -o LogLevel=ERROR -o ConnectTimeout=5 -o BatchMode=yes root@"$HOST")
+case "${1:-status}" in
+  on)  "${SSHBASE[@]}" "/usr/local/bin/mogen-hw screen on" ;;
+  off) "${SSHBASE[@]}" "/usr/local/bin/mogen-hw screen off" ;;
+  *)   "${SSHBASE[@]}" "/usr/local/bin/mogen-hw disp" ;;
+esac

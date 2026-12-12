@@ -1,0 +1,21 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# MOGEN OS: статистика на диск (CSV), с ротацией при 512 КБ
+F=/var/log/mogen-stats.csv
+if [ -f "$F" ] && [ "$(stat -c %s "$F")" -gt 524288 ]; then
+    mv -f "$F" "$F.1"
+fi
+[ -f "$F" ] || echo "time,cap,vbat_mv,ibat_ma,temp_c,cycles,uptime_s,procs,bright,wifi_dbm,clock" > "$F"
+M=$(ls -d /lib/modules/*/ 2>/dev/null | head -1)
+CAP=$(cat /sys/class/power_supply/battery/capacity 2>/dev/null)
+VB=$(cat /sys/class/power_supply/battery/voltage_now 2>/dev/null)
+IB=$(cat /sys/class/power_supply/battery/current_now 2>/dev/null)
+TP=$(cat /sys/class/power_supply/battery/temp 2>/dev/null)
+CY=$(cat /sys/class/power_supply/battery/cycle_count 2>/dev/null)
+UP=$(cut -d" " -f1 /proc/uptime)
+PR=$(ls /proc | grep -cE "^[0-9]+$")
+BR=$(cat /sys/class/backlight/panel0-backlight/brightness 2>/dev/null)
+DB=$(iw dev wlan0 link 2>/dev/null | sed -n "s/.*signal: \([-0-9]*\).*/\1/p")
+CL=$(pgrep -x clock >/dev/null && echo 1 || echo 0)
+echo "$(date +%s),$CAP,$((VB/1000)),$((IB/1000)),$((TP/10)),$CY,$UP,$PR,$BR,$DB,$CL" >> "$F"
+exit 0

@@ -1,0 +1,952 @@
+=== 8. devlink ===
+amba:25004000.etf--amba:25007000.funnel
+amba:25004000.etf--amba:25009000.funnel
+amba:25005000.etf--amba:25008000.funnel
+amba:25005000.etf--amba:25009000.funnel
+amba:25007000.funnel--amba:25004000.etf
+amba:25007000.funnel--amba:25840000.etm
+amba:25007000.funnel--amba:25940000.etm
+amba:25007000.funnel--amba:25e40000.etm
+amba:25007000.funnel--amba:25f40000.etm
+amba:25008000.funnel--amba:25005000.etf
+amba:25008000.funnel--amba:25a40000.etm
+amba:25008000.funnel--amba:25b40000.etm
+amba:25008000.funnel--amba:25c40000.etm
+amba:25008000.funnel--amba:25d40000.etm
+amba:25009000.funnel--amba:25004000.etf
+amba:25009000.funnel--amba:25005000.etf
+amba:25009000.funnel--amba:2500a000.etr
+amba:2500a000.etr--amba:25009000.funnel
+amba:25840000.etm--amba:25007000.funnel
+amba:25940000.etm--amba:25007000.funnel
+amba:25a40000.etm--amba:25008000.funnel
+amba:25b40000.etm--amba:25008000.funnel
+amba:25c40000.etm--amba:25008000.funnel
+amba:25d40000.etm--amba:25008000.funnel
+amba:25e40000.etm--amba:25007000.funnel
+amba:25f40000.etm--amba:25007000.funnel
+gpio:gpiochip10--gpio:gpiochip51
+gpio:gpiochip10--i2c:12-0025
+gpio:gpiochip10--i2c:12-0066
+gpio:gpiochip10--i2c:12-0069
+gpio:gpiochip10--i2c:7-0008
+gpio:gpiochip16--spi:spi6.0
+gpio:gpiochip21--spi:spi5.0
+gpio:gpiochip22--spi:spi5.0
+gpio:gpiochip36--i2c:1-0029
+gpio:gpiochip37--spi:spi13.0
+gpio:gpiochip43--i2c:1-0029
+gpio:gpiochip44--spi:spi13.1
+gpio:gpiochip45--i2c:7-0008
+gpio:gpiochip45--i2c:8-0043
+gpio:gpiochip45--mipi-dsi:1c2c0000.drmdsim.0
+gpio:gpiochip47--i2c:7-0008
+gpio:gpiochip47--spi:spi14.0
+gpio:gpiochip50--i2c:7-0075
+gpio:gpiochip50--platform:sensor@3
+gpio:gpiochip53--i2c:12-0025
+gpio:gpiochip6--i2c:12-0036
+gpio:gpiochip6--spi:spi13.1
+gpio:gpiochip8--i2c:12-0057
+gpio:gpiochip8--i2c:8-0043
+gpio:gpiochip8--spi:spi13.0
+gpio:gpiochip8--spi:spi5.0
+gpio:gpiochip9--i2c:1-0029
+gpio:gpiochip9--spi:spi10.0
+i2c:12-0025--platform:11100000.phy
+i2c:12-0025--platform:11110000.usb
+i2c:12-0025--platform:google,cpm
+i2c:12-0025--platform:google,usbc_port_cooling_dev
+i2c:12-0036--platform:google,mitigation
+i2c:i2c-max77759tcpc--usb_role:max77759tcpc@25-role-switch
+i2c:i2c-s2mpg10--mipi-dsi:1c2c0000.drmdsim.0
+i2c:i2c-s2mpg10--platform:11920000.pcie
+i2c:i2c-s2mpg10--platform:14520000.pcie
+i2c:i2c-s2mpg10--platform:sub-pd-hsi0
+i2c:i2c-s2mpg10--spi:spi11.0
+i2c:i2c-s2mpg11--platform:19000000.aoc
+i2c:i2c-s2mpg11--spi:spi10.0
+i2c:i2c-s2mpg11--spi:spi13.0
+i2c:i2c-s2mpg11--spi:spi13.1
+phy:phy-11100000.phy.10--platform:11110000.dwc3
+phy:phy-11100000.phy.9--platform:11110000.dwc3
+phy:phy-11100000.phy.9--platform:11110000.usb
+phy:phy-dphy_m4s4_dsim0@1C2E0000.0--platform:1c2c0000.drmdsim
+platform:10840000.pinctrl--i2c:8-003c
+platform:10840000.pinctrl--platform:10900000.hsi2c
+platform:10840000.pinctrl--platform:10910000.hsi2c
+platform:10840000.pinctrl--platform:10920000.hsi2c
+platform:10840000.pinctrl--platform:10930000.hsi2c
+platform:10840000.pinctrl--platform:10940000.spi
+platform:10840000.pinctrl--platform:10960000.hsi2c
+platform:10840000.pinctrl--platform:10970000.hsi2c
+platform:10840000.pinctrl--platform:10a20000.spi
+platform:10840000.pinctrl--platform:10d60000.spi
+platform:10840000.pinctrl--platform:14520000.pcie
+platform:10840000.pinctrl--platform:19000000.aoc
+platform:10840000.pinctrl--platform:1c2c0000.drmdsim
+platform:10840000.pinctrl--platform:odm:btbcm
+platform:10840000.pinctrl--platform:sensor@0
+platform:10840000.pinctrl--platform:sensor@1
+platform:10840000.pinctrl--platform:sensor@2
+platform:10840000.pinctrl--platform:sensor@3
+platform:10840000.pinctrl--spi:spi10.0
+platform:10840000.pinctrl--spi:spi13.0
+platform:10840000.pinctrl--spi:spi5.0
+platform:10840000.pinctrl--spi:spi6.0
+platform:10c40000.pinctrl--i2c:7-0008
+platform:10c40000.pinctrl--i2c:8-003c
+platform:10c40000.pinctrl--i2c:8-0043
+platform:10c40000.pinctrl--platform:10960000.hsi2c
+platform:10c40000.pinctrl--platform:10a20000.spi
+platform:10c40000.pinctrl--platform:10d20000.spi
+platform:10c40000.pinctrl--platform:10d30000.spi
+platform:10c40000.pinctrl--platform:10d50000.hsi2c
+platform:10c40000.pinctrl--platform:10d60000.spi
+platform:10c40000.pinctrl--spi:spi10.0
+platform:10c40000.pinctrl--spi:spi11.0
+platform:10c40000.pinctrl--spi:spi13.1
+platform:11100000.phy--platform:11110000.dwc3
+platform:11100000.phy--platform:11110000.usb
+platform:11840000.pinctrl--platform:11920000.pcie
+platform:11840000.pinctrl--platform:cpif
+platform:11840000.pinctrl--spi:spi6.0
+platform:14440000.pinctrl--platform:14520000.pcie
+platform:14440000.pinctrl--platform:14700000.ufs
+platform:17461c00.pd-eh--platform:17100000.eh
+platform:17461c00.pd-eh--platform:dbgdev-pd-eh
+platform:17461e00.pd-g3d--platform:17462000.pd-embedded_g3d
+platform:17461e00.pd-g3d--platform:1c500000.mali
+platform:17461e00.pd-g3d--platform:dbgdev-pd-g3d
+platform:17462000.pd-embedded_g3d--platform:1c500000.mali
+platform:17462000.pd-embedded_g3d--platform:dbgdev-pd-embedded_g3d
+platform:17462080.pd-hsi0--platform:11100000.phy
+platform:17462080.pd-hsi0--platform:11110000.usb
+platform:17462080.pd-hsi0--platform:dbgdev-pd-hsi0
+platform:17462080.pd-hsi0--platform:sub-pd-hsi0
+platform:17462200.pd-dpu--platform:1c100000.sysmmu
+platform:17462200.pd-dpu--platform:1c110000.sysmmu
+platform:17462200.pd-dpu--platform:1c120000.sysmmu
+platform:17462200.pd-dpu--platform:1c300000.drmdecon
+platform:17462200.pd-dpu--platform:1c302000.drmdecon
+platform:17462200.pd-dpu--platform:dbgdev-pd-dpu
+platform:17462280.pd-disp--platform:17462200.pd-dpu
+platform:17462280.pd-disp--platform:dbgdev-pd-disp
+platform:17462300.pd-g2d--platform:1c660000.sysmmu
+platform:17462300.pd-g2d--platform:1c690000.sysmmu
+platform:17462300.pd-g2d--platform:1c700000.smfc
+platform:17462300.pd-g2d--platform:1c710000.sysmmu
+platform:17462300.pd-g2d--platform:dbgdev-pd-g2d
+platform:17462380.pd-mfc--platform:1c870000.sysmmu
+platform:17462380.pd-mfc--platform:1c8a0000.sysmmu
+platform:17462380.pd-mfc--platform:dbgdev-pd-mfc
+platform:17462400.pd-csis--platform:1a4e0000.lwis_votf
+platform:17462400.pd-csis--platform:1a510000.sysmmu
+platform:17462400.pd-csis--platform:1a540000.sysmmu
+platform:17462400.pd-csis--platform:dbgdev-pd-csis
+platform:17462480.pd-pdp--platform:17462600.pd-ipp
+platform:17462480.pd-pdp--platform:1a440000.lwis_csi
+platform:17462480.pd-pdp--platform:1a4e0000.lwis_votf
+platform:17462480.pd-pdp--platform:1aa40000.lwis_pdp
+platform:17462480.pd-pdp--platform:dbgdev-pd-pdp
+platform:17462500.pd-dns--platform:1b080000.sysmmu
+platform:17462500.pd-dns--platform:dbgdev-pd-dns
+platform:17462580.pd-g3aa--platform:1a880000.sysmmu
+platform:17462580.pd-g3aa--platform:dbgdev-pd-g3aa
+platform:17462600.pd-ipp--platform:1ad00000.sysmmu
+platform:17462600.pd-ipp--platform:dbgdev-pd-ipp
+platform:17462680.pd-itp--platform:17462500.pd-dns
+platform:17462680.pd-itp--platform:1a4e0000.lwis_votf
+platform:17462680.pd-itp--platform:dbgdev-pd-itp
+platform:17462700.pd-mcsc--platform:1a4e0000.lwis_votf
+platform:17462700.pd-mcsc--platform:1b780000.sysmmu
+platform:17462700.pd-mcsc--platform:1b7b0000.sysmmu
+platform:17462700.pd-mcsc--platform:1b7e0000.sysmmu
+platform:17462700.pd-mcsc--platform:dbgdev-pd-mcsc
+platform:17462780.pd-gdc--platform:1a4e0000.lwis_votf
+platform:17462780.pd-gdc--platform:1baa0000.sysmmu
+platform:17462780.pd-gdc--platform:1bad0000.sysmmu
+platform:17462780.pd-gdc--platform:1bb00000.sysmmu
+platform:17462780.pd-gdc--platform:dbgdev-pd-gdc
+platform:17462800.pd-tnr--platform:1a4e0000.lwis_votf
+platform:17462800.pd-tnr--platform:1bc70000.sysmmu
+platform:17462800.pd-tnr--platform:1bca0000.sysmmu
+platform:17462800.pd-tnr--platform:1bcd0000.sysmmu
+platform:17462800.pd-tnr--platform:1bd00000.sysmmu
+platform:17462800.pd-tnr--platform:1bd30000.sysmmu
+platform:17462800.pd-tnr--platform:dbgdev-pd-tnr
+platform:17462880.pd-bo--platform:1ca40000.sysmmu
+platform:17462880.pd-bo--platform:1cb00000.bigocean
+platform:17462880.pd-bo--platform:dbgdev-pd-bo
+platform:17462900.pd-tpu--platform:1cc40000.sysmmu
+platform:17462900.pd-tpu--platform:dbgdev-pd-tpu
+platform:174d0000.pinctrl--i2c:12-0036
+platform:174d0000.pinctrl--i2c:20-001f
+platform:174d0000.pinctrl--i2c:21-002f
+platform:174d0000.pinctrl--i2c:8-003c
+platform:174d0000.pinctrl--platform:175b0000.serial
+platform:174d0000.pinctrl--platform:cpif
+platform:174d0000.pinctrl--platform:gpio_keys
+platform:174d0000.pinctrl--spi:spi10.0
+platform:174d0000.pinctrl--spi:spi11.0
+platform:174d0000.pinctrl--spi:spi13.1
+platform:174e0000.pinctrl--i2c:1-0029
+platform:174e0000.pinctrl--i2c:12-0025
+platform:174e0000.pinctrl--i2c:12-0057
+platform:174e0000.pinctrl--i2c:12-0066
+platform:174e0000.pinctrl--i2c:8-0043
+platform:174e0000.pinctrl--platform:14520000.pcie
+platform:174e0000.pinctrl--platform:cpif
+platform:174e0000.pinctrl--platform:gpio_keys
+platform:174e0000.pinctrl--platform:odm:btbcm
+platform:174e0000.pinctrl--spi:spi10.0
+platform:174e0000.pinctrl--spi:spi13.0
+platform:174e0000.pinctrl--spi:spi5.0
+platform:176a0000.mbox--platform:19000000.aoc
+platform:1a090000.sysmmu--platform:19000000.aoc
+platform:1a4f1300.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi
+platform:1a4f1b00.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi
+platform:1a4f2300.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi
+platform:1a4f2600.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi
+platform:1a4f2b00.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi
+platform:1a4f2e00.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi
+platform:1a4f3300.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi
+platform:1a4f3600.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi
+platform:1c100000.sysmmu--platform:1c300000.drmdecon
+platform:1c100000.sysmmu--platform:1c302000.drmdecon
+platform:1c110000.sysmmu--platform:1c300000.drmdecon
+platform:1c110000.sysmmu--platform:1c302000.drmdecon
+platform:1c120000.sysmmu--platform:1c300000.drmdecon
+platform:1c120000.sysmmu--platform:1c302000.drmdecon
+platform:1c300000.drmdecon--platform:1c2c0000.drmdsim
+platform:1c660000.sysmmu--platform:1c640000.g2d
+platform:1c690000.sysmmu--platform:1c640000.g2d
+platform:1c710000.sysmmu--platform:1c700000.smfc
+platform:1c870000.sysmmu--platform:1c8d0000.MFC-0
+platform:1c870000.sysmmu--platform:mfc
+platform:1c8a0000.sysmmu--platform:1c8d0000.MFC-0
+platform:1c8a0000.sysmmu--platform:mfc
+platform:1e080000.clock-controller--amba:10110000.pdma0
+platform:1e080000.clock-controller--amba:25004000.etf
+platform:1e080000.clock-controller--amba:25005000.etf
+platform:1e080000.clock-controller--amba:25007000.funnel
+platform:1e080000.clock-controller--amba:25008000.funnel
+platform:1e080000.clock-controller--amba:25009000.funnel
+platform:1e080000.clock-controller--amba:2500a000.etr
+platform:1e080000.clock-controller--amba:25840000.etm
+platform:1e080000.clock-controller--amba:25940000.etm
+platform:1e080000.clock-controller--amba:25a40000.etm
+platform:1e080000.clock-controller--amba:25b40000.etm
+platform:1e080000.clock-controller--amba:25c40000.etm
+platform:1e080000.clock-controller--amba:25d40000.etm
+platform:1e080000.clock-controller--amba:25e40000.etm
+platform:1e080000.clock-controller--amba:25f40000.etm
+platform:1e080000.clock-controller--i2c:7-0008
+platform:1e080000.clock-controller--platform:10050000.mct
+platform:1e080000.clock-controller--platform:10060000.watchdog_cl0
+platform:1e080000.clock-controller--platform:10070000.watchdog_cl1
+platform:1e080000.clock-controller--platform:10900000.hsi2c
+platform:1e080000.clock-controller--platform:10910000.hsi2c
+platform:1e080000.clock-controller--platform:10920000.hsi2c
+platform:1e080000.clock-controller--platform:10930000.hsi2c
+platform:1e080000.clock-controller--platform:10940000.spi
+platform:1e080000.clock-controller--platform:10950000.spi
+platform:1e080000.clock-controller--platform:10960000.hsi2c
+platform:1e080000.clock-controller--platform:10970000.hsi2c
+platform:1e080000.clock-controller--platform:10a00000.uart
+platform:1e080000.clock-controller--platform:10a20000.spi
+platform:1e080000.clock-controller--platform:10d20000.spi
+platform:1e080000.clock-controller--platform:10d30000.spi
+platform:1e080000.clock-controller--platform:10d40000.spi
+platform:1e080000.clock-controller--platform:10d50000.hsi2c
+platform:1e080000.clock-controller--platform:10d60000.spi
+platform:1e080000.clock-controller--platform:11100000.phy
+platform:1e080000.clock-controller--platform:11110000.usb
+platform:1e080000.clock-controller--platform:14700000.ufs
+platform:1e080000.clock-controller--platform:17000010.devfreq_mif
+platform:1e080000.clock-controller--platform:17100000.eh
+platform:1e080000.clock-controller--platform:175b0000.serial
+platform:1e080000.clock-controller--platform:1a440000.lwis_csi
+platform:1e080000.clock-controller--platform:1a4e0000.lwis_votf
+platform:1e080000.clock-controller--platform:1a840000.lwis_g3aa
+platform:1e080000.clock-controller--platform:1aa40000.lwis_pdp
+platform:1e080000.clock-controller--platform:1ac40000.lwis_ipp
+platform:1e080000.clock-controller--platform:1ac80000.lwis_gtnr_align
+platform:1e080000.clock-controller--platform:1b450000.lwis_itp
+platform:1e080000.clock-controller--platform:1b760000.lwis_mcsc
+platform:1e080000.clock-controller--platform:1ba40000.lwis_gdc
+platform:1e080000.clock-controller--platform:1ba60000.lwis_gdc
+platform:1e080000.clock-controller--platform:1ba80000.lwis_scsc
+platform:1e080000.clock-controller--platform:1bc40000.lwis_gtnr_merge
+platform:1e080000.clock-controller--platform:1c640000.g2d
+platform:1e080000.clock-controller--platform:1c700000.smfc
+platform:1e080000.clock-controller--platform:1c8d0000.MFC-0
+platform:1e080000.clock-controller--platform:exynos-cpuphp
+platform:1e080000.clock-controller--platform:sensor@0
+platform:1e080000.clock-controller--platform:sensor@1
+platform:1e080000.clock-controller--platform:sensor@2
+platform:1e080000.clock-controller--platform:sensor@3
+platform:aoc_gpiochip--spi:spi10.0
+platform:cs35l41_dummy_regulator@0--spi:spi13.0
+platform:cs35l41_dummy_regulator@0--spi:spi13.1
+platform:dphy_m4s4_dsim0@1C2E0000--platform:1c2c0000.drmdsim
+platform:fixedregulator@0--platform:14700000.ufs
+regulator:regulator.0--i2c:8-0050
+regulator:regulator.0--i2c:i2c-c240l2x
+regulator:regulator.0--i2c:i2c-max77759tcpc
+regulator:regulator.1--spi:spi13.0
+regulator:regulator.1--spi:spi13.1
+regulator:regulator.19--platform:sub-pd-hsi0
+regulator:regulator.2--platform:14700000.ufs
+regulator:regulator.20--platform:sub-pd-hsi0
+regulator:regulator.21--platform:sub-pd-hsi0
+regulator:regulator.22--platform:sub-pd-hsi0
+regulator:regulator.34--mipi-dsi:1c2c0000.drmdsim.0
+regulator:regulator.37--spi:spi11.0
+regulator:regulator.38--spi:spi11.0
+regulator:regulator.40--mipi-dsi:1c2c0000.drmdsim.0
+regulator:regulator.43--mipi-dsi:1c2c0000.drmdsim.0
+regulator:regulator.55--spi:spi13.0
+regulator:regulator.55--spi:spi13.1
+regulator:regulator.62--platform:19000000.aoc
+regulator:regulator.63--platform:19000000.aoc
+scsi:0:0:0:49488--scsi:0:0:0:0
+scsi:0:0:0:49488--scsi:0:0:0:1
+scsi:0:0:0:49488--scsi:0:0:0:2
+scsi:0:0:0:49488--scsi:0:0:0:3
+scsi:0:0:0:49488--scsi:0:0:0:49456
+scsi:0:0:0:49488--scsi:0:0:0:49476
+=== amba:25004000.etf--amba:25007000.funnel ===
+dormant
+=== amba:25004000.etf--amba:25009000.funnel ===
+dormant
+=== amba:25005000.etf--amba:25008000.funnel ===
+dormant
+=== amba:25005000.etf--amba:25009000.funnel ===
+dormant
+=== amba:25007000.funnel--amba:25004000.etf ===
+dormant
+=== amba:25007000.funnel--amba:25840000.etm ===
+dormant
+=== amba:25007000.funnel--amba:25940000.etm ===
+dormant
+=== amba:25007000.funnel--amba:25e40000.etm ===
+dormant
+=== amba:25007000.funnel--amba:25f40000.etm ===
+dormant
+=== amba:25008000.funnel--amba:25005000.etf ===
+dormant
+=== amba:25008000.funnel--amba:25a40000.etm ===
+dormant
+=== amba:25008000.funnel--amba:25b40000.etm ===
+dormant
+=== amba:25008000.funnel--amba:25c40000.etm ===
+dormant
+=== amba:25008000.funnel--amba:25d40000.etm ===
+dormant
+=== amba:25009000.funnel--amba:25004000.etf ===
+dormant
+=== amba:25009000.funnel--amba:25005000.etf ===
+dormant
+=== amba:25009000.funnel--amba:2500a000.etr ===
+dormant
+=== amba:2500a000.etr--amba:25009000.funnel ===
+dormant
+=== amba:25840000.etm--amba:25007000.funnel ===
+dormant
+=== amba:25940000.etm--amba:25007000.funnel ===
+dormant
+=== amba:25a40000.etm--amba:25008000.funnel ===
+dormant
+=== amba:25b40000.etm--amba:25008000.funnel ===
+dormant
+=== amba:25c40000.etm--amba:25008000.funnel ===
+dormant
+=== amba:25d40000.etm--amba:25008000.funnel ===
+dormant
+=== amba:25e40000.etm--amba:25007000.funnel ===
+dormant
+=== amba:25f40000.etm--amba:25007000.funnel ===
+dormant
+=== gpio:gpiochip10--gpio:gpiochip51 ===
+active
+=== gpio:gpiochip10--i2c:12-0025 ===
+active
+=== gpio:gpiochip10--i2c:12-0066 ===
+active
+=== gpio:gpiochip10--i2c:12-0069 ===
+active
+=== gpio:gpiochip10--i2c:7-0008 ===
+active
+=== gpio:gpiochip16--spi:spi6.0 ===
+active
+=== gpio:gpiochip21--spi:spi5.0 ===
+active
+=== gpio:gpiochip22--spi:spi5.0 ===
+active
+=== gpio:gpiochip36--i2c:1-0029 ===
+available
+=== gpio:gpiochip37--spi:spi13.0 ===
+active
+=== gpio:gpiochip43--i2c:1-0029 ===
+available
+=== gpio:gpiochip44--spi:spi13.1 ===
+active
+=== gpio:gpiochip45--i2c:7-0008 ===
+active
+=== gpio:gpiochip45--i2c:8-0043 ===
+active
+=== gpio:gpiochip45--mipi-dsi:1c2c0000.drmdsim.0 ===
+active
+=== gpio:gpiochip47--i2c:7-0008 ===
+active
+=== gpio:gpiochip47--spi:spi14.0 ===
+active
+=== gpio:gpiochip50--i2c:7-0075 ===
+available
+=== gpio:gpiochip50--platform:sensor@3 ===
+available
+=== gpio:gpiochip53--i2c:12-0025 ===
+active
+=== gpio:gpiochip6--i2c:12-0036 ===
+active
+=== gpio:gpiochip6--spi:spi13.1 ===
+active
+=== gpio:gpiochip8--i2c:12-0057 ===
+active
+=== gpio:gpiochip8--i2c:8-0043 ===
+active
+=== gpio:gpiochip8--spi:spi13.0 ===
+active
+=== gpio:gpiochip8--spi:spi5.0 ===
+active
+=== gpio:gpiochip9--i2c:1-0029 ===
+available
+=== gpio:gpiochip9--spi:spi10.0 ===
+available
+=== i2c:12-0025--platform:11100000.phy ===
+active
+=== i2c:12-0025--platform:11110000.usb ===
+active
+=== i2c:12-0025--platform:google,cpm ===
+active
+=== i2c:12-0025--platform:google,usbc_port_cooling_dev ===
+active
+=== i2c:12-0036--platform:google,mitigation ===
+active
+=== i2c:i2c-max77759tcpc--usb_role:max77759tcpc@25-role-switch ===
+available
+=== i2c:i2c-s2mpg10--mipi-dsi:1c2c0000.drmdsim.0 ===
+active
+=== i2c:i2c-s2mpg10--platform:11920000.pcie ===
+active
+=== i2c:i2c-s2mpg10--platform:14520000.pcie ===
+active
+=== i2c:i2c-s2mpg10--platform:sub-pd-hsi0 ===
+active
+=== i2c:i2c-s2mpg10--spi:spi11.0 ===
+active
+=== i2c:i2c-s2mpg11--platform:19000000.aoc ===
+active
+=== i2c:i2c-s2mpg11--spi:spi10.0 ===
+available
+=== i2c:i2c-s2mpg11--spi:spi13.0 ===
+active
+=== i2c:i2c-s2mpg11--spi:spi13.1 ===
+active
+=== phy:phy-11100000.phy.10--platform:11110000.dwc3 ===
+not tracked
+=== phy:phy-11100000.phy.9--platform:11110000.dwc3 ===
+not tracked
+=== phy:phy-11100000.phy.9--platform:11110000.usb ===
+not tracked
+=== phy:phy-dphy_m4s4_dsim0@1C2E0000.0--platform:1c2c0000.drmdsim ===
+not tracked
+=== platform:10840000.pinctrl--i2c:8-003c ===
+active
+=== platform:10840000.pinctrl--platform:10900000.hsi2c ===
+active
+=== platform:10840000.pinctrl--platform:10910000.hsi2c ===
+active
+=== platform:10840000.pinctrl--platform:10920000.hsi2c ===
+active
+=== platform:10840000.pinctrl--platform:10930000.hsi2c ===
+active
+=== platform:10840000.pinctrl--platform:10940000.spi ===
+active
+=== platform:10840000.pinctrl--platform:10960000.hsi2c ===
+active
+=== platform:10840000.pinctrl--platform:10970000.hsi2c ===
+active
+=== platform:10840000.pinctrl--platform:10a20000.spi ===
+active
+=== platform:10840000.pinctrl--platform:10d60000.spi ===
+active
+=== platform:10840000.pinctrl--platform:14520000.pcie ===
+active
+=== platform:10840000.pinctrl--platform:19000000.aoc ===
+active
+=== platform:10840000.pinctrl--platform:1c2c0000.drmdsim ===
+active
+=== platform:10840000.pinctrl--platform:odm:btbcm ===
+available
+=== platform:10840000.pinctrl--platform:sensor@0 ===
+available
+=== platform:10840000.pinctrl--platform:sensor@1 ===
+available
+=== platform:10840000.pinctrl--platform:sensor@2 ===
+available
+=== platform:10840000.pinctrl--platform:sensor@3 ===
+available
+=== platform:10840000.pinctrl--spi:spi10.0 ===
+available
+=== platform:10840000.pinctrl--spi:spi13.0 ===
+active
+=== platform:10840000.pinctrl--spi:spi5.0 ===
+active
+=== platform:10840000.pinctrl--spi:spi6.0 ===
+active
+=== platform:10c40000.pinctrl--i2c:7-0008 ===
+active
+=== platform:10c40000.pinctrl--i2c:8-003c ===
+active
+=== platform:10c40000.pinctrl--i2c:8-0043 ===
+active
+=== platform:10c40000.pinctrl--platform:10960000.hsi2c ===
+active
+=== platform:10c40000.pinctrl--platform:10a20000.spi ===
+active
+=== platform:10c40000.pinctrl--platform:10d20000.spi ===
+active
+=== platform:10c40000.pinctrl--platform:10d30000.spi ===
+active
+=== platform:10c40000.pinctrl--platform:10d50000.hsi2c ===
+active
+=== platform:10c40000.pinctrl--platform:10d60000.spi ===
+active
+=== platform:10c40000.pinctrl--spi:spi10.0 ===
+available
+=== platform:10c40000.pinctrl--spi:spi11.0 ===
+active
+=== platform:10c40000.pinctrl--spi:spi13.1 ===
+active
+=== platform:11100000.phy--platform:11110000.dwc3 ===
+active
+=== platform:11100000.phy--platform:11110000.usb ===
+active
+=== platform:11840000.pinctrl--platform:11920000.pcie ===
+active
+=== platform:11840000.pinctrl--platform:cpif ===
+active
+=== platform:11840000.pinctrl--spi:spi6.0 ===
+active
+=== platform:14440000.pinctrl--platform:14520000.pcie ===
+active
+=== platform:14440000.pinctrl--platform:14700000.ufs ===
+active
+=== platform:17461c00.pd-eh--platform:17100000.eh ===
+active
+=== platform:17461c00.pd-eh--platform:dbgdev-pd-eh ===
+active
+=== platform:17461e00.pd-g3d--platform:17462000.pd-embedded_g3d ===
+active
+=== platform:17461e00.pd-g3d--platform:1c500000.mali ===
+available
+=== platform:17461e00.pd-g3d--platform:dbgdev-pd-g3d ===
+active
+=== platform:17462000.pd-embedded_g3d--platform:1c500000.mali ===
+available
+=== platform:17462000.pd-embedded_g3d--platform:dbgdev-pd-embedded_g3d ===
+active
+=== platform:17462080.pd-hsi0--platform:11100000.phy ===
+active
+=== platform:17462080.pd-hsi0--platform:11110000.usb ===
+active
+=== platform:17462080.pd-hsi0--platform:dbgdev-pd-hsi0 ===
+active
+=== platform:17462080.pd-hsi0--platform:sub-pd-hsi0 ===
+active
+=== platform:17462200.pd-dpu--platform:1c100000.sysmmu ===
+active
+=== platform:17462200.pd-dpu--platform:1c110000.sysmmu ===
+active
+=== platform:17462200.pd-dpu--platform:1c120000.sysmmu ===
+active
+=== platform:17462200.pd-dpu--platform:1c300000.drmdecon ===
+active
+=== platform:17462200.pd-dpu--platform:1c302000.drmdecon ===
+active
+=== platform:17462200.pd-dpu--platform:dbgdev-pd-dpu ===
+active
+=== platform:17462280.pd-disp--platform:17462200.pd-dpu ===
+active
+=== platform:17462280.pd-disp--platform:dbgdev-pd-disp ===
+active
+=== platform:17462300.pd-g2d--platform:1c660000.sysmmu ===
+active
+=== platform:17462300.pd-g2d--platform:1c690000.sysmmu ===
+active
+=== platform:17462300.pd-g2d--platform:1c700000.smfc ===
+active
+=== platform:17462300.pd-g2d--platform:1c710000.sysmmu ===
+active
+=== platform:17462300.pd-g2d--platform:dbgdev-pd-g2d ===
+active
+=== platform:17462380.pd-mfc--platform:1c870000.sysmmu ===
+active
+=== platform:17462380.pd-mfc--platform:1c8a0000.sysmmu ===
+active
+=== platform:17462380.pd-mfc--platform:dbgdev-pd-mfc ===
+active
+=== platform:17462400.pd-csis--platform:1a4e0000.lwis_votf ===
+available
+=== platform:17462400.pd-csis--platform:1a510000.sysmmu ===
+active
+=== platform:17462400.pd-csis--platform:1a540000.sysmmu ===
+active
+=== platform:17462400.pd-csis--platform:dbgdev-pd-csis ===
+active
+=== platform:17462480.pd-pdp--platform:17462600.pd-ipp ===
+active
+=== platform:17462480.pd-pdp--platform:1a440000.lwis_csi ===
+available
+=== platform:17462480.pd-pdp--platform:1a4e0000.lwis_votf ===
+available
+=== platform:17462480.pd-pdp--platform:1aa40000.lwis_pdp ===
+available
+=== platform:17462480.pd-pdp--platform:dbgdev-pd-pdp ===
+active
+=== platform:17462500.pd-dns--platform:1b080000.sysmmu ===
+active
+=== platform:17462500.pd-dns--platform:dbgdev-pd-dns ===
+active
+=== platform:17462580.pd-g3aa--platform:1a880000.sysmmu ===
+active
+=== platform:17462580.pd-g3aa--platform:dbgdev-pd-g3aa ===
+active
+=== platform:17462600.pd-ipp--platform:1ad00000.sysmmu ===
+active
+=== platform:17462600.pd-ipp--platform:dbgdev-pd-ipp ===
+active
+=== platform:17462680.pd-itp--platform:17462500.pd-dns ===
+active
+=== platform:17462680.pd-itp--platform:1a4e0000.lwis_votf ===
+available
+=== platform:17462680.pd-itp--platform:dbgdev-pd-itp ===
+active
+=== platform:17462700.pd-mcsc--platform:1a4e0000.lwis_votf ===
+available
+=== platform:17462700.pd-mcsc--platform:1b780000.sysmmu ===
+active
+=== platform:17462700.pd-mcsc--platform:1b7b0000.sysmmu ===
+active
+=== platform:17462700.pd-mcsc--platform:1b7e0000.sysmmu ===
+active
+=== platform:17462700.pd-mcsc--platform:dbgdev-pd-mcsc ===
+active
+=== platform:17462780.pd-gdc--platform:1a4e0000.lwis_votf ===
+available
+=== platform:17462780.pd-gdc--platform:1baa0000.sysmmu ===
+active
+=== platform:17462780.pd-gdc--platform:1bad0000.sysmmu ===
+active
+=== platform:17462780.pd-gdc--platform:1bb00000.sysmmu ===
+active
+=== platform:17462780.pd-gdc--platform:dbgdev-pd-gdc ===
+active
+=== platform:17462800.pd-tnr--platform:1a4e0000.lwis_votf ===
+available
+=== platform:17462800.pd-tnr--platform:1bc70000.sysmmu ===
+active
+=== platform:17462800.pd-tnr--platform:1bca0000.sysmmu ===
+active
+=== platform:17462800.pd-tnr--platform:1bcd0000.sysmmu ===
+active
+=== platform:17462800.pd-tnr--platform:1bd00000.sysmmu ===
+active
+=== platform:17462800.pd-tnr--platform:1bd30000.sysmmu ===
+active
+=== platform:17462800.pd-tnr--platform:dbgdev-pd-tnr ===
+active
+=== platform:17462880.pd-bo--platform:1ca40000.sysmmu ===
+active
+=== platform:17462880.pd-bo--platform:1cb00000.bigocean ===
+available
+=== platform:17462880.pd-bo--platform:dbgdev-pd-bo ===
+active
+=== platform:17462900.pd-tpu--platform:1cc40000.sysmmu ===
+active
+=== platform:17462900.pd-tpu--platform:dbgdev-pd-tpu ===
+active
+=== platform:174d0000.pinctrl--i2c:12-0036 ===
+active
+=== platform:174d0000.pinctrl--i2c:20-001f ===
+active
+=== platform:174d0000.pinctrl--i2c:21-002f ===
+active
+=== platform:174d0000.pinctrl--i2c:8-003c ===
+active
+=== platform:174d0000.pinctrl--platform:175b0000.serial ===
+active
+=== platform:174d0000.pinctrl--platform:cpif ===
+active
+=== platform:174d0000.pinctrl--platform:gpio_keys ===
+active
+=== platform:174d0000.pinctrl--spi:spi10.0 ===
+available
+=== platform:174d0000.pinctrl--spi:spi11.0 ===
+active
+=== platform:174d0000.pinctrl--spi:spi13.1 ===
+active
+=== platform:174e0000.pinctrl--i2c:1-0029 ===
+available
+=== platform:174e0000.pinctrl--i2c:12-0025 ===
+active
+=== platform:174e0000.pinctrl--i2c:12-0057 ===
+active
+=== platform:174e0000.pinctrl--i2c:12-0066 ===
+active
+=== platform:174e0000.pinctrl--i2c:8-0043 ===
+active
+=== platform:174e0000.pinctrl--platform:14520000.pcie ===
+active
+=== platform:174e0000.pinctrl--platform:cpif ===
+active
+=== platform:174e0000.pinctrl--platform:gpio_keys ===
+active
+=== platform:174e0000.pinctrl--platform:odm:btbcm ===
+available
+=== platform:174e0000.pinctrl--spi:spi10.0 ===
+available
+=== platform:174e0000.pinctrl--spi:spi13.0 ===
+active
+=== platform:174e0000.pinctrl--spi:spi5.0 ===
+active
+=== platform:176a0000.mbox--platform:19000000.aoc ===
+active
+=== platform:1a090000.sysmmu--platform:19000000.aoc ===
+not tracked
+=== platform:1a4f1300.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi ===
+available
+=== platform:1a4f1b00.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi ===
+available
+=== platform:1a4f2300.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi ===
+available
+=== platform:1a4f2600.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi ===
+available
+=== platform:1a4f2b00.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi ===
+available
+=== platform:1a4f2e00.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi ===
+available
+=== platform:1a4f3300.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi ===
+available
+=== platform:1a4f3600.dcphy_m0s4s4s4s4s4_csi0--platform:1a440000.lwis_csi ===
+available
+=== platform:1c100000.sysmmu--platform:1c300000.drmdecon ===
+not tracked
+=== platform:1c100000.sysmmu--platform:1c302000.drmdecon ===
+not tracked
+=== platform:1c110000.sysmmu--platform:1c300000.drmdecon ===
+not tracked
+=== platform:1c110000.sysmmu--platform:1c302000.drmdecon ===
+not tracked
+=== platform:1c120000.sysmmu--platform:1c300000.drmdecon ===
+not tracked
+=== platform:1c120000.sysmmu--platform:1c302000.drmdecon ===
+not tracked
+=== platform:1c300000.drmdecon--platform:1c2c0000.drmdsim ===
+active
+=== platform:1c660000.sysmmu--platform:1c640000.g2d ===
+not tracked
+=== platform:1c690000.sysmmu--platform:1c640000.g2d ===
+not tracked
+=== platform:1c710000.sysmmu--platform:1c700000.smfc ===
+not tracked
+=== platform:1c870000.sysmmu--platform:1c8d0000.MFC-0 ===
+not tracked
+=== platform:1c870000.sysmmu--platform:mfc ===
+not tracked
+=== platform:1c8a0000.sysmmu--platform:1c8d0000.MFC-0 ===
+not tracked
+=== platform:1c8a0000.sysmmu--platform:mfc ===
+not tracked
+=== platform:1e080000.clock-controller--amba:10110000.pdma0 ===
+active
+=== platform:1e080000.clock-controller--amba:25004000.etf ===
+available
+=== platform:1e080000.clock-controller--amba:25005000.etf ===
+available
+=== platform:1e080000.clock-controller--amba:25007000.funnel ===
+available
+=== platform:1e080000.clock-controller--amba:25008000.funnel ===
+available
+=== platform:1e080000.clock-controller--amba:25009000.funnel ===
+available
+=== platform:1e080000.clock-controller--amba:2500a000.etr ===
+available
+=== platform:1e080000.clock-controller--amba:25840000.etm ===
+available
+=== platform:1e080000.clock-controller--amba:25940000.etm ===
+available
+=== platform:1e080000.clock-controller--amba:25a40000.etm ===
+available
+=== platform:1e080000.clock-controller--amba:25b40000.etm ===
+available
+=== platform:1e080000.clock-controller--amba:25c40000.etm ===
+available
+=== platform:1e080000.clock-controller--amba:25d40000.etm ===
+available
+=== platform:1e080000.clock-controller--amba:25e40000.etm ===
+available
+=== platform:1e080000.clock-controller--amba:25f40000.etm ===
+available
+=== platform:1e080000.clock-controller--i2c:7-0008 ===
+active
+=== platform:1e080000.clock-controller--platform:10050000.mct ===
+active
+=== platform:1e080000.clock-controller--platform:10060000.watchdog_cl0 ===
+active
+=== platform:1e080000.clock-controller--platform:10070000.watchdog_cl1 ===
+active
+=== platform:1e080000.clock-controller--platform:10900000.hsi2c ===
+active
+=== platform:1e080000.clock-controller--platform:10910000.hsi2c ===
+active
+=== platform:1e080000.clock-controller--platform:10920000.hsi2c ===
+active
+=== platform:1e080000.clock-controller--platform:10930000.hsi2c ===
+active
+=== platform:1e080000.clock-controller--platform:10940000.spi ===
+active
+=== platform:1e080000.clock-controller--platform:10950000.spi ===
+active
+=== platform:1e080000.clock-controller--platform:10960000.hsi2c ===
+active
+=== platform:1e080000.clock-controller--platform:10970000.hsi2c ===
+active
+=== platform:1e080000.clock-controller--platform:10a00000.uart ===
+active
+=== platform:1e080000.clock-controller--platform:10a20000.spi ===
+active
+=== platform:1e080000.clock-controller--platform:10d20000.spi ===
+active
+=== platform:1e080000.clock-controller--platform:10d30000.spi ===
+active
+=== platform:1e080000.clock-controller--platform:10d40000.spi ===
+active
+=== platform:1e080000.clock-controller--platform:10d50000.hsi2c ===
+active
+=== platform:1e080000.clock-controller--platform:10d60000.spi ===
+active
+=== platform:1e080000.clock-controller--platform:11100000.phy ===
+active
+=== platform:1e080000.clock-controller--platform:11110000.usb ===
+active
+=== platform:1e080000.clock-controller--platform:14700000.ufs ===
+active
+=== platform:1e080000.clock-controller--platform:17000010.devfreq_mif ===
+active
+=== platform:1e080000.clock-controller--platform:17100000.eh ===
+active
+=== platform:1e080000.clock-controller--platform:175b0000.serial ===
+active
+=== platform:1e080000.clock-controller--platform:1a440000.lwis_csi ===
+available
+=== platform:1e080000.clock-controller--platform:1a4e0000.lwis_votf ===
+available
+=== platform:1e080000.clock-controller--platform:1a840000.lwis_g3aa ===
+available
+=== platform:1e080000.clock-controller--platform:1aa40000.lwis_pdp ===
+available
+=== platform:1e080000.clock-controller--platform:1ac40000.lwis_ipp ===
+available
+=== platform:1e080000.clock-controller--platform:1ac80000.lwis_gtnr_align ===
+available
+=== platform:1e080000.clock-controller--platform:1b450000.lwis_itp ===
+available
+=== platform:1e080000.clock-controller--platform:1b760000.lwis_mcsc ===
+available
+=== platform:1e080000.clock-controller--platform:1ba40000.lwis_gdc ===
+available
+=== platform:1e080000.clock-controller--platform:1ba60000.lwis_gdc ===
+available
+=== platform:1e080000.clock-controller--platform:1ba80000.lwis_scsc ===
+available
+=== platform:1e080000.clock-controller--platform:1bc40000.lwis_gtnr_merge ===
+available
+=== platform:1e080000.clock-controller--platform:1c640000.g2d ===
+active
+=== platform:1e080000.clock-controller--platform:1c700000.smfc ===
+active
+=== platform:1e080000.clock-controller--platform:1c8d0000.MFC-0 ===
+active
+=== platform:1e080000.clock-controller--platform:exynos-cpuphp ===
+active
+=== platform:1e080000.clock-controller--platform:sensor@0 ===
+available
+=== platform:1e080000.clock-controller--platform:sensor@1 ===
+available
+=== platform:1e080000.clock-controller--platform:sensor@2 ===
+available
+=== platform:1e080000.clock-controller--platform:sensor@3 ===
+available
+=== platform:aoc_gpiochip--spi:spi10.0 ===
+dormant
+=== platform:cs35l41_dummy_regulator@0--spi:spi13.0 ===
+active
+=== platform:cs35l41_dummy_regulator@0--spi:spi13.1 ===
+active
+=== platform:dphy_m4s4_dsim0@1C2E0000--platform:1c2c0000.drmdsim ===
+active
+=== platform:fixedregulator@0--platform:14700000.ufs ===
+active
+=== regulator:regulator.0--i2c:8-0050 ===
+not tracked
+=== regulator:regulator.0--i2c:i2c-c240l2x ===
+not tracked
+=== regulator:regulator.0--i2c:i2c-max77759tcpc ===
+not tracked
+=== regulator:regulator.1--spi:spi13.0 ===
+not tracked
+=== regulator:regulator.1--spi:spi13.1 ===
+not tracked
+=== regulator:regulator.19--platform:sub-pd-hsi0 ===
+not tracked
+=== regulator:regulator.2--platform:14700000.ufs ===
+not tracked
+=== regulator:regulator.20--platform:sub-pd-hsi0 ===
+not tracked
+=== regulator:regulator.21--platform:sub-pd-hsi0 ===
+not tracked
+=== regulator:regulator.22--platform:sub-pd-hsi0 ===
+not tracked
+=== regulator:regulator.34--mipi-dsi:1c2c0000.drmdsim.0 ===
+not tracked
+=== regulator:regulator.37--spi:spi11.0 ===
+not tracked
+=== regulator:regulator.38--spi:spi11.0 ===
+not tracked
+=== regulator:regulator.40--mipi-dsi:1c2c0000.drmdsim.0 ===
+not tracked
+=== regulator:regulator.43--mipi-dsi:1c2c0000.drmdsim.0 ===
+not tracked
+=== regulator:regulator.55--spi:spi13.0 ===
+not tracked
+=== regulator:regulator.55--spi:spi13.1 ===
+not tracked
+=== regulator:regulator.62--platform:19000000.aoc ===
+not tracked
+=== regulator:regulator.63--platform:19000000.aoc ===
+not tracked
+=== scsi:0:0:0:49488--scsi:0:0:0:0 ===
+active
+=== scsi:0:0:0:49488--scsi:0:0:0:1 ===
+active
+=== scsi:0:0:0:49488--scsi:0:0:0:2 ===
+active
+=== scsi:0:0:0:49488--scsi:0:0:0:3 ===
+active
+=== scsi:0:0:0:49488--scsi:0:0:0:49456 ===
+available
+=== scsi:0:0:0:49488--scsi:0:0:0:49476 ===
+available

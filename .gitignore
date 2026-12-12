@@ -1,0 +1,91 @@
+# =============================================================================
+# MOGEN-OS — .gitignore
+# Правило: в git попадают ТОЛЬКО исходники и документация.
+# Скомпилированные бинари, образы, модули и прочие артефакты сборки — НЕ входят
+# и НЕ публикуются нигде (ни git, ни GitHub Releases — GPL v3 запрещает
+# распространять бинарь без исходника). Локальное хранилище собранных
+# артефактов — каталог artifacts/ (тоже вне git), см. README и artifacts/README.md.
+# =============================================================================
+
+# --- Образы, модули и архивы (артефакты сборки, не исходники) ---------------
+*.img
+*.ko
+*.o
+*.ko.*
+*.tar.gz
+*.tgz
+*.zip
+*.xz
+
+# --- Скомпилированные бинари (ELF aarch64 со stripped/not-stripped) ----------
+# rootfs-overlay: готовые ELF-бинари без исходника в репозитории.
+# Шелл-скрипты (mogen-aoc, mogen-audio, mogen-backup, mogen-boot.sh, ...) —
+# наоборот, источники, НЕ игнорируются.
+rootfs-overlay/usr/local/bin/mogen-display
+rootfs-overlay/usr/local/bin/mogen-hw
+rootfs-overlay/usr/local/bin/mogen-inject
+rootfs-overlay/usr/local/bin/mogen-keys
+rootfs-overlay/usr/local/bin/mogen-phosh
+rootfs-overlay/usr/local/bin/mogen-reboot
+rootfs-overlay/usr/local/bin/mogen-touch
+rootfs-overlay/usr/local/bin/rb2
+rootfs-overlay/usr/local/bin/term_final
+rootfs-overlay/usr/local/bin/term_v2
+
+# --- init: скомпилированные бинари MOG-1 ------------------------------------
+# Важно: mog1.c НЕ игнорируется (это исходник). Игнорируем только бинари.
+init/mog1
+init/mog1-live-fa3a742f
+init/mog1-*
+
+# --- Секреты и ключи --------------------------------------------------------
+.env
+.env.*
+*key*
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+*.pub
+wpa_supplicant.conf
+
+# --- Крупные бинарные артефакты исследований --------------------------------
+# DTB — бинарный артефакт устройства (собранный, не исходник)
+research/gpu/stage0/gpu-recon/live.dtb
+research/gpu/stage0/gpu-recon.tar.gz
+
+# --- Тяжёлые каталоги, которые не должны попадать в репозиторий -------------
+lib/firmware/
+vendor_*/
+backup/
+out/
+staging/
+artifacts/
+
+# --- Локальное окружение -----------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+
+# --- Резервные копии редакторов ---------------------------------------------
+*~
+*.swp
+*.swo
+
+# PII-дампы устройства (IMEI/MAC/DSN/серийник) — НЕ в git
+research/gpu/stage0/gpu-recon/live.dts
+research/gpu/stage0/*/*.dts
+*.dtsi.pii
+
+# ssh-ключи / authorized_keys бэкапы
+*.authorized_keys
+# Git-креденшелы/token
+.git-credentials
+.token

@@ -1,0 +1,30 @@
+=== 5. kbase ===
+coresize
+drivers
+holders
+initsize
+initstate
+notes
+parameters
+refcnt
+scmversion
+sections
+srcversion
+taint
+uevent
+version
+mali_kbase 1220608 0 - Live 0xffffffd6b5248000 (O)
+exynos_pd 28672 5 debug_snapshot_sfrdump,mali_kbase,exynos_devfreq,bcm_dbg,power_stats, Live 0xffffffd6b4bb4000 (O)
+itmon 69632 8 g2d,pcie_exynos_gs,exynos_dit,mali_kbase,exynos_drm,aoc_core,exynos_mfc,bcm_dbg, Live 0xffffffd6b4c06000 (O)
+google_bcl 163840 1 mali_kbase, Live 0xffffffd6b5019000 (O)
+bts 69632 6 cpif,g2d,mali_kbase,exynos_drm,exynos_mfc,smfc, Live 0xffffffd6b4a44000 (O)
+gpu_cooling 36864 1 mali_kbase, Live 0xffffffd6b4bde000 (O)
+exynos_pm_qos 36864 14 cpif,g2d,pcie_exynos_gs,mali_kbase,exynos_drm,exynos_devfreq,exynos_mfc,gs_thermal,smfc,dwc3_exynos_usb,ufs_exynos_gs,google_bcl,bts,gs_governor_memlat,[permanent], Live 0xffffffd6b4a07000 (O)
+cmupmucal 1564672 16 cpif,acpm_mbox_test,mali_kbase,exynos_drm,exynos_devfreq,bcm_dbg,exynos_pd,exynos_acme,gs_thermal,exynos_cpupm,vh_sched,clk_exynos_gs,bts,gpu_cooling,exynos_pm_qos,exynos_pm,[permanent], Live 0xffffffd6b4cda000 (O)
+exynos_pmu_if 16384 16 st21nfc,mali_kbase,aoc_core,ufs_exynos_gs,exynos_cpupm,exynos_coresight,google_bcl,exynos_pm,cmupmucal,exynos_adv_tracer_s2d,exynos_adv_tracer,exynos_debug_test,pinctrl_exynos_gs,phy_exynos_mipi,phy_exynos_mipi_dsim,s3c2410_wdt, Live 0xffffffd6b4759000 (O)
+mali_pixel 28672 1 mali_kbase, Live 0xffffffd6b4821000 (O)
+pixel_stat_mm 36864 3 samsung_dma_heap,mali_pixel,zram_gs,[permanent], Live 0xffffffd6b45ac000 (O)
+pixel_stat_sysfs 16384 2 mali_pixel,pixel_stat_mm,[permanent], Live 0xffffffd6b4588000 (O)
+slc_pt 49152 5 acpm_mbox_test,exynos_mfc,slc_acpm,mali_pixel,slc_dummy, Live 0xffffffd6b45ef000 (O)
+systrace 16384 9 goog_touch_interface,mali_kbase,exynos_devfreq,exynos_mfc,exynos_acme,pixel_metrics,exynos_dm,gs_acpm,sbb_mux, Live 0xffffffd6b44f5000 (O)
+module

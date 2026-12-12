@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# raven-display: что показывает экран телефона — часы или терминал
+#   raven-display            показать текущий режим
+#   raven-display clock      включить часы (RGB-перелив)
+#   raven-display term       включить терминал
+set -o pipefail
+KEY="${RAVEN_KEY:-<local>/.ssh/id_ed25519}"
+HOST="${RAVEN_HOST:-192.168.7.2}"
+SSHBASE=(ssh -n -i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+         -o LogLevel=ERROR -o ConnectTimeout=5 -o BatchMode=yes root@"$HOST")
+ok(){ "${SSHBASE[@]}" "echo ok" >/dev/null 2>&1; }
+if ! ok; then
+  nmcli connection up mogged-usb >/dev/null 2>&1; sleep 2
+  ok || { echo "FAIL: нет связи с $HOST"; exit 1; }
+fi
+case "${1:-}" in
+  clock|term)
+    "${SSHBASE[@]}" "/usr/local/bin/mogen-display $1"
+    ;;
+  ""|status)
+    "${SSHBASE[@]}" '
+      mode=$(cat /etc/mogen/display 2>/dev/null || echo "?")
+      echo "  режим:   $mode"
+      echo "  часы:    $(pgrep -x clock | head -1)"
+      echo "  терминал: $(pgrep -x term_final | head -1)"
+      echo "  DRM:     $(cat /sys/class/drm/card0-DSI-1/enabled 2>/dev/null)"'
+    ;;
+  *) echo "использование: raven-display [clock|term|status]"; exit 1 ;;
+esac
