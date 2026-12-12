@@ -65,10 +65,7 @@ Details: `MOGEN-TRUE/EN/01-MANIFEST.md` and `MOGEN-TRUE/EN/07-BREAKTHROUGH.md`.
 | `host-tools/` | laptop-side utilities (`raven-*`, `mogen-status.sh`) |
 | `selinux/` | recovery-branch reference policy (the current image does not use it) |
 | `research/gpu/` | Mali-G78 exploration, read-only `stage0/` snapshots |
-| `reports/` | worker reports, format in `reports/TEMPLATE.md` |
-| `MOGEN-TRUE/` | current documents; **`13-DEVICES.md` — device inventory** |
-| `MOGEN-TRUE/history/` | outdated/retrospective, not a guide |
-| `MOGEN-TRUE/` | canonical docs (the reference from which `MOGEN-TRUE/` is synced) |
+| `MOGEN-TRUE/` | canonical docs (RU + EN); **`13-DEVICES.md` — device inventory** |
 | `artifacts/` | *local binaries directory without source — **outside git*** |
 
 ## Build

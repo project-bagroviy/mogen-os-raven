@@ -65,10 +65,7 @@ PBL → загрузчик → AVB (orange) → ядро GKI 6.1.134
 | `host-tools/` | утилиты со стороны ноутбука (`raven-*`, `mogen-status.sh`) |
 | `selinux/` | reference-политика ветки recovery (текущий образ её не использует) |
 | `research/gpu/` | разведка Mali-G78, read-only снимки `stage0/` |
-| `reports/` | отчёты воркеров, формат в `reports/TEMPLATE.md` |
-| `MOGEN-TRUE/` | актуальные документы; **`13-DEVICES.md` — инвентарь устройств** |
-| `MOGEN-TRUE/history/` | устаревшее/ретроспектива, не руководство |
-| `MOGEN-TRUE/` | каноничные доки (эталон, от которого синхронизируются `MOGEN-TRUE/`) |
+| `MOGEN-TRUE/` | каноничные доки (RU + EN); **`13-DEVICES.md` — инвентарь устройств** |
 | `artifacts/` | *локальный каталог бинарей без исходника — **вне git*** |
 
 ## Сборка
