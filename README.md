@@ -1,6 +1,6 @@
 # MOGEN-OS — custom Debian-root Linux for Pixel 6 Pro (Raven)
 
-> Русская версия: [`README_RU`](README_RU).
+> Русская версия: [`README_RU.md`](README_RU.md).
 
 **A Bagroviy project. Google Pixel 6 Pro (`raven` / Tensor GS101).**
 
