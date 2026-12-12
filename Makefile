@@ -13,7 +13,7 @@ CC_TERM  = $(CROSS)gcc
 # Сборка текущего init/mog1.c = 7eaa38f2c514e4c51c317f149a0d7074, тогда как
 # на устройстве работает ДРУГОЙ бинарь fa3a742fc22bae87a4652cc87c307872
 # (снапшот /proc/1/exe, см. init/MOG1-LIVE-README.md). Точная битовая
-# воспроизводимость НЕ верифицирована — см. MOGEN-TRUE/01-MANIFEST.md §"MOG-1".
+# воспроизводимость НЕ верифицирована — см. MOGEN-TRUE/RU/01-MANIFEST.md §"MOG-1".
 CFLAGS_INIT  ?= -Os -static -s -Wall
 LDFLAGS_INIT ?= -static
 
@@ -53,7 +53,7 @@ wdt:
 # --- терминал ----------------------------------------------------------------
 # Исходник term_v8.c был утрачен (жил в /tmp), восстановлен из бинаря term_final
 # реверсом (~80% логики) — см. rootfs-overlay/usr/local/bin/term_v8_recovered.c
-# и MOGEN-TRUE/08-CONSOLE.md.
+# и MOGEN-TRUE/RU/08-CONSOLE.md.
 TERM_SRC := rootfs-overlay/usr/local/bin/term_v8_recovered.c
 
 term: display/term
