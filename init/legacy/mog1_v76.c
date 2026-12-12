@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-// mog1_v76.c — MOG-1 PID1 ФИНАЛ: SMC маскирует APC Watchdog → живём вечно.
+// mog1_v42.c — MOG-1 PID1 ФИНАЛ: SMC маскирует APC Watchdog → живём вечно.
 // wdt_disable.ko: arm_smccc_smc(0x82000504) → mask_reset + cnt_en off.
 // UFS модули пропущены (FMP panic), Debian попытаемся если UFS появится.
 #define _GNU_SOURCE

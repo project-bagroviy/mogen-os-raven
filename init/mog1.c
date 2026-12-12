@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-// mog1_v76.c — MOG-1 PID1 ФИНАЛ: SMC маскирует APC Watchdog → живём вечно.
+// mog1_v42.c — MOG-1 PID1 ФИНАЛ: SMC маскирует APC Watchdog → живём вечно.
 // wdt_disable.ko: arm_smccc_smc(0x82000504) → mask_reset + cnt_en off.
 // UFS модули пропущены (FMP panic), Debian попытаемся если UFS появится.
 #define _GNU_SOURCE
@@ -65,7 +65,7 @@ static void load_modules(void){
             struct dirent *he; mkdir("/dev/dma_heap",0755);
             while((he=readdir(hd))){
                 if(he->d_name[0]=='.') continue;
-                char dp[256], p2[320], buf[32]={0};
+                char dp[256], p2[128], buf[32]={0};
                 snprintf(dp,sizeof dp,"/sys/class/dma_heap/%s/dev",he->d_name);
                 int fd=open(dp,O_RDONLY);
                 if(fd<0) continue;
@@ -215,7 +215,7 @@ int main(void){
     kfd=open("/dev/kmsg",O_WRONLY|O_CLOEXEC);
     M("/proc",0755); if(!is_mounted("/proc"))mount("proc","/proc","proc",0,NULL);
     M("/sys",0755);  if(!is_mounted("/sys"))mount("sysfs","/sys","sysfs",0,NULL);
-    K("=== v76 START (SMC watchdog mask) pid=%d ===",(int)getpid());
+    K("=== v42 START (SMC watchdog mask) pid=%d ===",(int)getpid());
 
     /* ГЛАВНОЕ: SMC маскирует APC Watchdog */
     for(fi=0;fi<4;fi++){
