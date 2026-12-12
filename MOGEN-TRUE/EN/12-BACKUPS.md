@@ -319,3 +319,18 @@ Analysis 2026-12-13:
 - **Result: `init/mog1.c` (label `v42`) reproduces bit-for-bit** —
   md5 `fa3a742fc22bae87a4652cc87c307872`, matching the live build
   (`/proc/1/exe`). Code structure, strings, and toolchain version are PINNED.
+
+## [HOLE 2 — progress 2026-12-13 01:55] Boot mechanism narrowed down
+
+Verified in Debian (root):
+- `cat /proc/cmdline` → **`root=/dev/ram0`** + `bootconfig`.
+- `/proc/1/exe` → `/init` (inode 26808), `/proc/1/root` → `/dev/block/sda27` (Debian ext4).
+- Search for the MOG-1 signature ("SMC watchdog" / "v42 START") in a full dump of
+  `sda21` (boot_a) and `sda19` (vendor_boot_a) → **0 matches** (confirmed via `dd`+`strings`).
+
+**Conclusion (refined):** boot goes `root=/dev/ram0` → initramfs in RAM → `/init`=MOG-1
+(PID 1) → mounts sda27 (Debian). BUT the initramfs with MOG-1 **is absent from boot_a
+and vendor_boot_a** (both are stock Android 16 + KernelSU). Therefore the initramfs is
+either embedded in the kernel image (CONFIG_INITRAMFS_SOURCE), or resides in an
+unchecked slot/logical volume (super). Exact location — open question (full
+chain-of-boot reverse-engineering is a separate task).
