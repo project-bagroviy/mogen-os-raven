@@ -60,5 +60,5 @@ md5 `7eaa38f2c514e4c51c317f149a0d7074`.
 
 ## Документация
 
-- `docs/current/06-PID1-PATH.md` — путь к PID 1
-- `docs/current/07-BREAKTHROUGH.md` — девять барьеров
+- `MOGEN-TRUE/06-PID1-PATH.md` — путь к PID 1
+- `MOGEN-TRUE/07-BREAKTHROUGH.md` — девять барьеров

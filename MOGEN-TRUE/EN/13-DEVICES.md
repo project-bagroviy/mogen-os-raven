@@ -477,7 +477,7 @@ with this regulator won't turn the flashlight on.
 
 ---
 
-*Composed 07.12.2026 from `docs/current/*`, the local project history, live
+*Composed 07.12.2026 from `MOGEN-TRUE/*`, the local project history, live
 device measurements and the module composition of `super`. Clarified 08.12.2026
 during a full documentation review. [UPDATED 2026-12-10] Clarified Phosh (30–90
 fps via `mogen-blit`), touch in Phosh (`mogen-ctouch`) and GPU (the Mesa/panfrost

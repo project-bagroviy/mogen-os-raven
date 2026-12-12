@@ -92,7 +92,7 @@ make boot-img \
 
 > ⚠️ **НЕ подтверждено железом**: полный список `modules.load` (204 модуля) в
 > git отсутствует; он берётся из стокового ramdisk. Точную процедуру
-> восстановления этого файла уточнить (см. `docs/current/RU/01-MANIFEST.md` §модули).
+> восстановления этого файла уточнить (см. `MOGEN-TRUE/RU/01-MANIFEST.md` §модули).
 
 ---
 
@@ -120,6 +120,6 @@ fastboot flash boot_a <образ>            # слот A
 
 ## 7. Соответствие документов
 
-Полная техническая история — `MOGEN-TRUE/RU/` и `docs/current/RU/` (рус.) /
-`MOGEN-TRUE/EN/` и `docs/current/EN/` (англ.). Ключевые: `01-MANIFEST` (обзор),
+Полная техническая история — `MOGEN-TRUE/RU/` и `MOGEN-TRUE/RU/` (рус.) /
+`MOGEN-TRUE/EN/` и `MOGEN-TRUE/EN/` (англ.). Ключевые: `01-MANIFEST` (обзор),
 `09-GPU` (GPU-стек), `12-BACKUPS` (разделы и md5), `08-CONSOLE` (терминал).

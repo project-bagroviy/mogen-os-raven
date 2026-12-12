@@ -51,7 +51,7 @@ PBL → bootloader → AVB (orange) → GKI 6.1.134 kernel
                           Debian 12 (PID 1 = MOG-1)
 ```
 
-Details: `docs/current/EN/01-MANIFEST.md` and `docs/current/EN/07-BREAKTHROUGH.md`.
+Details: `MOGEN-TRUE/EN/01-MANIFEST.md` and `MOGEN-TRUE/EN/07-BREAKTHROUGH.md`.
 
 ## Directory structure
 
@@ -66,9 +66,9 @@ Details: `docs/current/EN/01-MANIFEST.md` and `docs/current/EN/07-BREAKTHROUGH.m
 | `selinux/` | recovery-branch reference policy (the current image does not use it) |
 | `research/gpu/` | Mali-G78 exploration, read-only `stage0/` snapshots |
 | `reports/` | worker reports, format in `reports/TEMPLATE.md` |
-| `docs/current/` | current documents; **`13-DEVICES.md` — device inventory** |
-| `docs/history/` | outdated/retrospective, not a guide |
-| `MOGEN-TRUE/` | canonical docs (the reference from which `docs/` is synced) |
+| `MOGEN-TRUE/` | current documents; **`13-DEVICES.md` — device inventory** |
+| `MOGEN-TRUE/history/` | outdated/retrospective, not a guide |
+| `MOGEN-TRUE/` | canonical docs (the reference from which `MOGEN-TRUE/` is synced) |
 | `artifacts/` | *local binaries directory without source — **outside git*** |
 
 ## Build

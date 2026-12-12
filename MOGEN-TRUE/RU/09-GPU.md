@@ -971,7 +971,7 @@ word[6..7]    указатель на следующее задание (next)
 с идентичными md5:
 
 ```
-docs/current/logs/                    — здесь лежат сами логи (в репозитории)
+MOGEN-TRUE/logs/                    — здесь лежат сами логи (в репозитории)
 MOGEN-OS/dist/gpu/gl/logs/       — рабочая копия
 MOGEN-OS/research/gpu/native/logs/ — вторая рабочая копия
 ```

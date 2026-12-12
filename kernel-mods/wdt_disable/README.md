@@ -99,5 +99,5 @@ cat /proc/1/comm
 
 ## Документация
 
-- `docs/current/07-BREAKTHROUGH.md` §3 — полный разбор реверса
+- `MOGEN-TRUE/07-BREAKTHROUGH.md` §3 — полный разбор реверса
 - локальная история (ветка recovery, тот же SMC)

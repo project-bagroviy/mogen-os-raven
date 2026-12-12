@@ -63,7 +63,7 @@ about `init/legacy/init.c`).
 
 ## The main warning for the documentation reader
 
-`docs/current/` describes the state **at the moment of the document's last edit**,
+`MOGEN-TRUE/` describes the state **at the moment of the document's last edit**,
 not at the current second. The device changes. Before acting:
 
 1. Read `14-TASKS.md` — the current backlog is there.

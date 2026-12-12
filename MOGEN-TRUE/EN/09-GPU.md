@@ -960,7 +960,7 @@ The glibc on the phone is 2.36; the requirements do not exceed it.
 identical md5s:
 
 ```
-docs/current/logs/                    — the logs themselves are here (in the repository)
+MOGEN-TRUE/logs/                    — the logs themselves are here (in the repository)
 MOGEN-OS/dist/gpu/gl/logs/       — the working copy
 MOGEN-OS/research/gpu/native/logs/ — the second working copy
 ```

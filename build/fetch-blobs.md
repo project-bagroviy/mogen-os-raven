@@ -16,7 +16,7 @@ vendor_dlkm_a   53.1 МБ @сектор 11669504 → 328 модулей, в т.�
 vendor_a       580.7 МБ @сектор 10479616 → 44 прошивки, в т.ч. fw_bcmdhd.bin
 ```
 
-Точные смещения — из `docs/current/08-CONSOLE.md` §7.4.
+Точные смещения — из `MOGEN-TRUE/08-CONSOLE.md` §7.4.
 
 ## Модули (`vendor_dlkm`)
 
@@ -61,7 +61,7 @@ cp /mnt/vendor/firmware/bcmdhd.cal   /lib/firmware/
 cp /mnt/vendor/firmware/bcmdhd_clm.blob /lib/firmware/
 ```
 
-Полный список нужных прошивок (17 штук) — в `docs/current/01-MANIFEST.md`.
+Полный список нужных прошивок (17 штук) — в `MOGEN-TRUE/01-MANIFEST.md`.
 
 ## Восстановление после переноса
 

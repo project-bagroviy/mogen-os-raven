@@ -51,7 +51,7 @@ PBL → загрузчик → AVB (orange) → ядро GKI 6.1.134
                           Debian 12 (PID 1 = MOG-1)
 ```
 
-Подробности: `docs/current/RU/01-MANIFEST.md` и `docs/current/RU/07-BREAKTHROUGH.md`.
+Подробности: `MOGEN-TRUE/RU/01-MANIFEST.md` и `MOGEN-TRUE/RU/07-BREAKTHROUGH.md`.
 
 ## Структура каталогов
 
@@ -66,9 +66,9 @@ PBL → загрузчик → AVB (orange) → ядро GKI 6.1.134
 | `selinux/` | reference-политика ветки recovery (текущий образ её не использует) |
 | `research/gpu/` | разведка Mali-G78, read-only снимки `stage0/` |
 | `reports/` | отчёты воркеров, формат в `reports/TEMPLATE.md` |
-| `docs/current/` | актуальные документы; **`13-DEVICES.md` — инвентарь устройств** |
-| `docs/history/` | устаревшее/ретроспектива, не руководство |
-| `MOGEN-TRUE/` | каноничные доки (эталон, от которого синхронизируются `docs/`) |
+| `MOGEN-TRUE/` | актуальные документы; **`13-DEVICES.md` — инвентарь устройств** |
+| `MOGEN-TRUE/history/` | устаревшее/ретроспектива, не руководство |
+| `MOGEN-TRUE/` | каноничные доки (эталон, от которого синхронизируются `MOGEN-TRUE/`) |
 | `artifacts/` | *локальный каталог бинарей без исходника — **вне git*** |
 
 ## Сборка

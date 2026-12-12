@@ -94,4 +94,4 @@ research/gpu/stage0/*/*.dts
 
 # Внутренние логи/отчёты/история — НЕ для публики (локальная оперативка)
 reports/
-docs/history/
+MOGEN-TRUE/history/
