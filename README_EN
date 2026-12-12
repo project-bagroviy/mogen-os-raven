@@ -113,8 +113,8 @@ was verified".
 4. Build and sign `boot.img` (`make boot-img`), flash it, run
    `build/verify-flash.sh`.
 
-Rules for agents and humans — `AGENTS.md`. Current orders — `ORDERS-00*.md`,
-decisions — `DECISIONS.md`, tasks — `ORDERS-00*.md`.
+Rules for agents and humans — (устав, не публикуется). Current orders — (приказы, не публикуются),
+decisions — (журнал решений, не публикуется), tasks — (приказы, не публикуются).
 
 ## License
 

@@ -10,9 +10,9 @@ user's supervision. First agreement, then action.
 ## T-01. Kernel rebuild with CONFIG_REGULATOR_SLG51000=y
 
 **Status:** POSTPONED. The `kernel-reviewer` critic's verdict — IMPROVEMENTS ARE
-NEEDED (4 blocking conditions). Details: `reports/kernel-review.md`.
-[UPDATED 2026-12-10] The file `reports/kernel-review.md` is not in the current
-copy of `FOR_GIT/reports/` — the critic's verdict is reproducible only from the
+NEEDED (4 blocking conditions). Details — internal report (not published).
+[UPDATED 2026-12-10] The internal report is not in the published copy — the
+critic's verdict is reproducible only from the
 text of this section.
 The user allowed the launch, but on the condition of:
 (a) full agreement with the reviewer-critic on all nuances,
@@ -124,7 +124,7 @@ fragment were not reaching the binary because of the thin `libpanfrost-v9.a`
 archive. Next step: rebuild the archive with `ar rcs` from `libpanfrost-v9.a.p/*.o`
 and run `gl_smoke`. The text below ("the event does not arrive within 5000 ms")
 belongs to 9 December. Details: `09-GPU.md` §8.6 and
-`reports/2026-12-10-lead-T03-build-trap.md`.
+(internal report, not published).
 
 ### Current status on 2026-12-10 15:30 (explicit items)
 

@@ -6,7 +6,7 @@
 
 > [UPDATED 2026-12-10] Verifications added: 2026-12-09 21:45 — direct reads of
 > the device partitions; 2026-12-10 — `/root/gl` backups. The section that
-> `AGENTS.md` §2 calls "WARNING" is now called "CHECK 2026-12-09 21:45" (same
+> (устав, не публикуется) §2 calls "WARNING" is now called "CHECK 2026-12-09 21:45" (same
 > information, renamed during verification).
 
 ## Partitions
@@ -62,7 +62,7 @@ the current `boot_a` is stock, not our MOG-1.
 
 On the host: `<local>/mogen-backup-host/`.
 
-> [CONTRADICTION, noted 2026-12-10; clarified by the lead's facts] `AGENTS.md` §2
+> [CONTRADICTION, noted 2026-12-10; clarified by the lead's facts] (устав, не публикуется) §2
 > (GO-criteria) requires the reference `8b8890d6…` for `boot_a`, while the
 > `sda21` captured on 2026-12-09 gave `785e52a6…` (stock Google). The active
 > `boot_a` is not MOG-1; L3 for `boot_a` stays forbidden. But per the AVB
@@ -115,8 +115,8 @@ own code is `vendor_boot_a`, not `boot_a`.
 
 ## Backups on the device: `/root/gl` (Mesa libraries, 10 December 2026)
 
-Source: reports `FOR_GIT/reports/2026-12-10-lead-T03-*.md` (`-device-build`,
-`-position-ok`, `-fragdraw`, `-fragment-draw`, `-build-trap`).
+Source: internal T-03 session reports (`-device-build`,
+`-position-ok`, `-fragdraw`, `-fragment-draw`, `-build-trap`), not published.
 
 ### The working library
 
@@ -131,7 +131,7 @@ file with the right md5 is considered working. `/root/gl` also holds
 [UPDATED 2026-12-10 15:55] As of 15:55 `/root/gl` holds the build with the
 ShaderEnv fix — md5 `ab56350fb44037f339966782a203a446` (26 206 720 B); four
 `.bak`s = `9226f424…` (26 172 048 B) — the rollback reference. Source:
-`reports/2026-12-10-lead-T03-shaderenv-offsets.md`.
+(internal report, not published).
 
 ### Backup copies next to the working one (in `/root/gl`)
 

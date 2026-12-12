@@ -70,8 +70,8 @@ must be recorded when the lead agent sends the result.
 
 The patched reference is in `research/gpu/mali-reverse/ref/` (`p001/p002/p021/p022`
 — sources, `jm004/jm005/jm007/jm008` — fixes). The size of our own JM backend per
-the report is 2 224 lines (`reports/mali-native-path.md:16`); an independent recount
-has not been done yet (see `reports/audit-2026-12-08.md`, item 10).
+the report is 2 224 lines (internal report:16); an independent recount
+has not been done yet (see the internal report audit, item 10).
 
 ---
 
@@ -166,11 +166,11 @@ The kernel reports in dmesg: `GPU identified as 0x2 arch 9.2.0 r0p1 status 0`. I
 kbase encoding `gpu_id = (MAJOR<<24)|(MINOR<<16)|(STATUS<<8)|PRODUCT`, i.e.
 `0x9020002`. Not to be confused with `0x9000002` — the number under which the DDK
 itself is built (arch 9.0, MINOR=0), mentioned in the blob message
-`reports/mali-native-path.md:314`.
+an internal report:314.
 
 The value `0x9202` that appeared in the documents does not fit this encoding and
 is not used as a GPU identifier. Analysis — `10-REVERSE.md`, the GPU parameters
-section and `reports/audit-2026-12-08.md`, item 12.6.
+section and the internal report audit, item 12.6.
 
 ### 6.6 What is known about GPU work and what isn't
 
@@ -555,8 +555,8 @@ strings. `gl_smoke.log` confirms the opposite — drawing does not pass:
 
 **Section revision: 10 December 2026, 15:30.** The build was brought to working
 state **on the phone** for the first time (native `gcc 12`, aarch64), without
-cross-compilation and without flashing. Sources: `reports/2026-12-10-lead-T03-device-build.md`,
-`-position-ok.md`, `-build-trap.md`, `-fragdraw.md`; the current task state —
+cross-compilation and without flashing. Sources: internal T-03 session reports (`-device-build`,
+`-position-ok`, `-build-trap`, `-fragdraw`), not published; the current task state —
 `09-GPU.md` §8.6.
 
 The tree on the device: sources `/tmp/mesa-src` (395 MB), configuration
@@ -719,7 +719,7 @@ device individual objects are compiled by hand, not `ninja -C`.
 5. **The documentation copies diverged.** `01-MANIFEST.md`, `05-APPROACHES.md`,
    `06-PID1-PATH.md`, `07-BREAKTHROUGH.md` and `08-CONSOLE.md` in `FOR_GIT` and
    `MOGEN-TRUE` differed. Decision: `MOGEN-TRUE` is primary. See
-   `reports/audit-2026-12-08.md`, item 8.1.
+   the internal report audit, item 8.1.
 
 ---
 
@@ -729,12 +729,12 @@ device individual objects are compiled by hand, not `ninja -C`.
 |---|---|
 | `09-GPU.md` | GPU state: what's up, how `gpu-init` works, driver choice |
 | `10-REVERSE.md` | `libGLES_mali.so` reverse: protocol, Android boundaries, native path |
-| `reports/mali-native-path.md` | what to write over the reference, the JM backend size |
-| `reports/2026-12-10-lead-T03-device-build.md` | 10 December: building Mesa on the phone — packages, clang flags, linking |
-| `reports/2026-12-10-lead-T03-build-trap.md` | 10 December: the thin `libpanfrost-v9.a` archive and the working workaround |
-| `reports/mali-gles-deep-reverse.md` | the ioctl protocol, classification of external calls |
-| `reports/mali-gles-reverse.md` | the 488-symbol map, wrapper variants |
-| `reports/audit-2026-12-08.md` | review of GPU claims, recount of numbers |
+| (internal report, not published) | what to write over the reference, the JM backend size |
+| (internal report, not published) | 10 December: building Mesa on the phone — packages, clang flags, linking |
+| (internal report, not published) | 10 December: the thin `libpanfrost-v9.a` archive and the working workaround |
+| (internal report, not published) | the ioctl protocol, classification of external calls |
+| (internal report, not published) | the 488-symbol map, wrapper variants |
+| (internal report, not published) | review of GPU claims, recount of numbers |
 | `research/gpu/native/kbase_native_probe.c` | our own glibc client |
 | `research/gpu/native/kbase_gpuprops_dump.c` | GPU parameter dumper |
 | `research/gpu/mali-reverse/ref/` | reference: patches and `kbase_kmod` sources |
@@ -771,7 +771,7 @@ builds x86_64 for the host, not aarch64 for the phone (section 7).*
 > `resources` @+32, `shader` @+40, `tls` @+48, `fau` @+56 at 64 B); after the fix
 > `0x58` on the vertex/tiler disappeared, `0x04 TERMINATED` remains on the fragment
 > job (`09-GPU.md` §8.6). Details, measurements and the next step —
-> `reports/2026-12-10-lead-T03-shaderenv-offsets.md`: the current working md5
+> Internal report (not published): the current working md5
 > `ab56350fb44037f339966782a203a446` (26 206 720 B), P9 = 190/65536; the fs/vs
 > descriptors valid, `LOCAL_STORAGE` with `tls_size=0`, the `Draw` in the tail of
 > the fragment job the GPU does not take, `MOGEN_NO_FRAGJOB=1` removes the fault and

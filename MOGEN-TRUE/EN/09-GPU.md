@@ -331,7 +331,7 @@ cat /sys/class/devfreq/*mali*/available_frequencies
 | Autostart at boot | `/usr/local/bin/gpu-init` |
 | Autostart verified on a clean reboot | `mgm bound OK`, `mali0 ready (10 89)` |
 | DDK library found in the factory image | `r51p0-00eac0`, matches the kernel |
-| Symbol shim | **statically** 488/488 closed (report `reports/mali-gles-reverse.md`); no working load — see `reports/mali-gles-evidence.md`, the blob rejected |
+| Symbol shim | **statically** 488/488 closed (internal report, not published); no working load — the blob rejected |
 
 ---
 
@@ -368,8 +368,7 @@ full APEX environment. The bionic generator crashes with SIGABRT.
 **Consequence.** To use the library, a full Android runtime must be deployed: the
 bionic linker, bionic libc, programs built against bionic, and the generated
 config. This is not a minimal shim, but a container. Estimate: no less than a full
-working day without a guaranteed result. Details: `reports/mali-gles-reverse.md`,
-`reports/mali-gles-evidence.md`.
+working day without a guaranteed result. Details are in internal reports (not published).
 
 ### 5.2 Mesa Panfrost doesn't fit
 
@@ -472,7 +471,7 @@ in `/sys/class/misc/mali1`, the driver bound, kbase writes no dmesg logs on open
   kernel in principle);
 - a direct LKM replacement of the built-in `kbase` on 6.1 doesn't work: `__ksymtab`
   after relinking contains relocations, and some `kbase_*` symbols in `__versions`
-  and `kbase.mod.o` are not generated (details: `reports/2026-12-10-lead-T03-kbase-open.md`).
+  and `kbase.mod.o` are not generated (details: internal report, not published).
 
 **What to do next session:**
 1. Before any module intervention — check the charge and current (with the shell
@@ -1017,7 +1016,7 @@ Run environment: `LD_LIBRARY_PATH=/root/gl`, `MOGEN_KBASE_NODE=0`,
 ## 8.6. T-03 state on 2026-12-10
 
 **Section revision: 10 December 2026.** The section was completed after the T-03
-session (15 reports `FOR_GIT/reports/2026-12-10-lead-T03-*.md`). §8.0 (the 10
+session (15 internal T-03 reports, not published). §8.0 (the 10
 December morning state) described the previous state and is left as history: the
 "kbase does not create a context" conclusion was **lifted by a reboot** by evening.
 
@@ -1032,7 +1031,7 @@ archive), due to which the fragment fixes did not reach the library.
 > Classification clarification: `0x58` in the `-after-reboot` / `-fragment-null`
 > reports belonged to the **slot 1** job (the vertex/tiler pass), while the fragment
 > job ends with `0x04 TERMINATED`. See "Clarification 2026-12-10 15:55" below and
-> `reports/2026-12-10-lead-T03-shaderenv-offsets.md`.
+> (internal report, not published).
 
 ### Clarification 2026-12-10 15:45: the `0x58` cause is found and fixed
 
@@ -1178,7 +1177,7 @@ but a "full rebuild via ninja" is unavailable on the device. Detailed analysis �
    and the defect is in the fragment-path logic. [UPDATED 2026-12-10 15:55] After
    the ShaderEnv fix `0x58` no longer occurs, P9 = 190/65536; the working build —
    md5 `ab56350fb44037f339966782a203a446` (26 206 720 B). Details —
-   `reports/2026-12-10-lead-T03-shaderenv-offsets.md`.
+   (internal report, not published).
 
 ### Power consumption (important for long builds)
 
@@ -1209,8 +1208,8 @@ Source: `-session-summary.md`, the 12:30–12:40 entry.
 
 | Number | Source | How to read |
 |---|---|---|
-| **3918.53 fps** | `reports/2026-12-09-T03-gpu-18-defects.md`, P10 (100 frames 256×256) | **not a GPU indicator**: the measurement runs without `glFinish`, and submit that day returned an error — the number is invalid |
-| **686 fps** | `reports/mali-gles-deep-reverse.md:615` — the open `panvk-kbase-android` on a **Poco X6 Pro** (D3D11 cube) | an **external reference** from another device, not our measurement |
+| **3918.53 fps** | internal 09.12 report (P10, 100 frames 256×256) | **not a GPU indicator**: the measurement runs without `glFinish`, and submit that day returned an error — the number is invalid |
+| **686 fps** | internal report (external reference) — the open `panvk-kbase-android` on a **Poco X6 Pro** (D3D11 cube) | an **external reference** from another device, not our measurement |
 | 2 fps / 30–90 fps | Phosh (pixman) / `mogen-blit` | software rendering, not GPU |
 
 [FACT] **The "88k fps" number is not in the reports.** Checked with `grep` over the
@@ -1235,7 +1234,7 @@ measurement; `-shortest-path.md` says this directly.
 
 - [CONTRADICTION] Both source files from the fps table
   (`2026-12-09-T03-gpu-18-defects.md`, `mali-gles-deep-reverse.md`) are quoted from
-  the `-shortest-path.md` report, but in the current `FOR_GIT/reports/` copy they
+  the `-shortest-path.md` report, but in the published copy they
   are **absent**. The numbers themselves are not re-verified here from the primary
   source; the check is to find these files in the full reports repository or
   re-measure fps on the device with `glFinish`.
@@ -1279,7 +1278,7 @@ measurement; `-shortest-path.md` says this directly.
 > the rollback reference — `libgallium-good-1328.bak` (md5 `9226f424…`, 26 172 048
 > B). `0x58` on slot 1 is gone, the fragment job is still `0x04 TERMINATED`. The
 > current steps — "Next step on the fragment" above and
-> `reports/2026-12-10-lead-T03-shaderenv-offsets.md` §5.
+> (internal report, not published) §5.
 
 ---
 
@@ -1303,23 +1302,23 @@ Further paths, in decreasing realism.
 
 | File | Contents |
 |---|---|
-| `reports/mali-gles-reverse.md` | full library reverse: the 488-symbol map, the pbuffer-path analysis, wrapper variants, 697 lines |
-| `reports/mali-gles-evidence.md` | practical device verification: SIGTRAP backtrace, bionic linker check, `linkerconfig` refusal |
+| (internal report, not published) | full library reverse: the 488-symbol map, the pbuffer-path analysis, wrapper variants, 697 lines |
+| (internal report, not published) | practical device verification: SIGTRAP backtrace, bionic linker check, `linkerconfig` refusal |
 | `research/gpu/mali-shim/` | shim artifacts: `android_shim.c` (64 stubs), version scripts, `verify.sh`, `mali_probe.c`, built `.so` |
 | `research/gpu/09-GPU-REVIEW.md` | analysis of the false claims of the 27.11.2026 version |
 | `research/gpu/GPU-CHAIN.md` | the GPU dependency scheme, verification commands |
 | `research/gpu/mali-chain-ru.png` | the chain scheme in Russian |
 | `research/gpu/Module.symvers.device` | the reference symbol list from the device |
 | `research/gpu/mods/gpu_opp.c` | the OPP module source |
-| `reports/2026-12-10-lead-T03-build-trap.md` | **10 December: why the fragment fixes didn't arrive** (the thin `libpanfrost-v9.a`, 2286 bytes, the `ar rcs` workaround from 8 objects) |
-| `reports/2026-12-10-lead-T03-shaderenv-offsets.md` | **10 December 15:30–15:55: the `0x58` cause — ShaderEnv offsets** (+64/+80/+96/+112 instead of +32/+40/+48/+56), the v9 structure per `genxml/v9.xml`, the before/after measurement, what remains on the fragment |
-| `reports/2026-12-10-lead-T03-device-build.md` | 10 December: building Mesa on the phone — packages, clang flags, linking (`dri_target.c.o`, `g++`, `libzstd-dev`, `libexpat1-dev`) |
-| `reports/2026-12-10-lead-T03-position-ok.md` | 10 December: `POSMAP equal=1`, POSITION in place |
-| `reports/2026-12-10-lead-T03-fragment-draw.md` | 10 December: three fragment Draw variants, still `0x58` |
-| `reports/2026-12-10-lead-T03-fragment-null.md` | 10 December: the failure site (fragment job → `fsdc` VA 0) |
-| `reports/2026-12-10-lead-T03-session-summary.md` | 10 December: a summary with raw facts and the `VAR` diagnostics fix |
-| `reports/2026-12-10-lead-T03-shortest-path.md` | 10 December: what is and isn't true about fps (`3918.53`, `686`) |
-| `reports/README.md` | the index of all reports, including the full list of 15 T-03 reports for 10 December |
+| (internal report, not published) | **10 December: why the fragment fixes didn't arrive** (the thin `libpanfrost-v9.a`, 2286 bytes, the `ar rcs` workaround from 8 objects) |
+| (internal report, not published) | **10 December 15:30–15:55: the `0x58` cause — ShaderEnv offsets** (+64/+80/+96/+112 instead of +32/+40/+48/+56), the v9 structure per `genxml/v9.xml`, the before/after measurement, what remains on the fragment |
+| (internal report, not published) | 10 December: building Mesa on the phone — packages, clang flags, linking (`dri_target.c.o`, `g++`, `libzstd-dev`, `libexpat1-dev`) |
+| (internal report, not published) | 10 December: `POSMAP equal=1`, POSITION in place |
+| (internal report, not published) | 10 December: three fragment Draw variants, still `0x58` |
+| (internal report, not published) | 10 December: the failure site (fragment job → `fsdc` VA 0) |
+| (internal report, not published) | 10 December: a summary with raw facts and the `VAR` diagnostics fix |
+| (internal report, not published) | 10 December: what is and isn't true about fps (`3918.53`, `686`) |
+| (internal material) | the index of all reports, including the full list of 15 T-03 reports for 10 December |
 | `08-CONSOLE.md` | device control, SSH |
 | `13-DEVICES.md` | full hardware inventory |
 

@@ -25,17 +25,17 @@ against the device.
 | `21-AUDIT-2026-12-10.md` | **independent audit 2026-12-10**: review of the `03`–`06` series (AVB, bootloader, PID 1), findings F-01…F-23, appendix A with quick checks |
 | `22-DOCS-README.md` | a copy of this index inside `current/` (created 2026-12-10) |
 
-## Reports: `reports/` (in `FOR_GIT`)
+## Reports (internal, not published)
 
-Working session and worker reports live in `FOR_GIT/reports/`, format
-`YYYY-MM-DD-<worker>-<topic>.md`. Index and rules — `reports/README.md`.
+Working session and worker reports are internal material and are not published.
+The results relevant to the public documentation are carried into `current/`.
 
 | What | Where |
 |---|---|
-| The index of all reports, including **15 T-03 reports for 2026-12-10** (reading order) | `FOR_GIT/reports/README.md` |
+| The index of all reports, including **15 T-03 reports for 2026-12-10** (reading order) | (internal material) |
 | GPU/T-03, current state | `09-GPU.md` §8.6 "T-03 state on 2026-12-10" |
-| Why the fragment fixes didn't arrive (thin archive) | `FOR_GIT/reports/2026-12-10-lead-T03-build-trap.md` |
-| The `0x58` cause and its fix (ShaderEnv offsets) | `FOR_GIT/reports/2026-12-10-lead-T03-shaderenv-offsets.md` |
+| Why the fragment fixes didn't arrive (thin archive) | (internal report, not published) |
+| The `0x58` cause and its fix (ShaderEnv offsets) | (internal report, not published) |
 
 ## `history/` — how it was
 
@@ -59,9 +59,9 @@ about `init/legacy/init.c`).
 | Where | What the discrepancy is | Status |
 |---|---|---|
 | `04-BOOTLOADER-BUG.md` (history) | a `rela.text`-patch described; `07-BREAKTHROUGH.md` §5 says "`.rela.text` to `R_AARCH64_NONE`" | open, being resolved by an md5 check of the result |
-| `AGENTS.md` §2 and `12-BACKUPS.md` | the GO-criteria held the md5 of `raven/backup/boot_a.img`, which is actually slot B | **fixed 9 December**: `boot_a` marked as a missing backup, L3 for `boot_a` blocked |
-| `AGENTS.md` §2 and `12-BACKUPS.md` | [UPDATED 2026-12-10] The active `boot_a` on the device = stock Google (`785e52a6…`), while the GO-criteria require `8b8890d6…`; `12-BACKUPS.md` claims "`boot_a` must not be changed (per `03-BYPASS`)", the audit F-01 considered this debatable | **F-01 closed 2026-12-10**: `algorithm = 0 (NONE)`, `flags = 2`, no `boot` chain descriptor → signature verification disabled, the explanatory part of `03` is not confirmed. Open is another thing: where exactly MOG-1 is placed (these checks don't establish it), and L3 for `boot_a` stays forbidden (`12-BACKUPS.md`) |
-| `10-REVERSE.md`, `11-BUILD.md`, `14-TASKS.md` | references to `reports/audit-2026-12-08.md`, `mali-gles-*.md`, `mali-native-path.md`, `kernel-review.md`, `2026-12-09-T03-gpu-18-defects.md` | **open on 2026-12-10**: in `FOR_GIT/reports/` these files don't exist; the references are marked `[CONTRADICTION]` in the documents themselves |
+| (устав, не публикуется) §2 and `12-BACKUPS.md` | the GO-criteria held the md5 of `raven/backup/boot_a.img`, which is actually slot B | **fixed 9 December**: `boot_a` marked as a missing backup, L3 for `boot_a` blocked |
+| (устав, не публикуется) §2 and `12-BACKUPS.md` | [UPDATED 2026-12-10] The active `boot_a` on the device = stock Google (`785e52a6…`), while the GO-criteria require `8b8890d6…`; `12-BACKUPS.md` claims "`boot_a` must not be changed (per `03-BYPASS`)", the audit F-01 considered this debatable | **F-01 closed 2026-12-10**: `algorithm = 0 (NONE)`, `flags = 2`, no `boot` chain descriptor → signature verification disabled, the explanatory part of `03` is not confirmed. Open is another thing: where exactly MOG-1 is placed (these checks don't establish it), and L3 for `boot_a` stays forbidden (`12-BACKUPS.md`) |
+| `10-REVERSE.md`, `11-BUILD.md`, `14-TASKS.md` | references to internal reports (`audit-2026-12-08.md`, `mali-gles-*.md`, `mali-native-path.md`, `kernel-review.md`, `2026-12-09-T03-gpu-18-defects.md`) | **open on 2026-12-10**: these reports are internal and not published; references are marked `[CONTRADICTION]` in the documents themselves |
 
 ## The main warning for the documentation reader
 
@@ -69,7 +69,7 @@ about `init/legacy/init.c`).
 not at the current second. The device changes. Before acting:
 
 1. Read `14-TASKS.md` — the current backlog is there.
-2. Read `AGENTS.md` §3 "Standard of evidence".
+2. Read (устав, не публикуется) §3 "Standard of evidence".
 3. Re-measure the disputed thing on the device. A document is not proof.
 
 Backups and md5s: `current/12-BACKUPS.md`.
@@ -102,8 +102,7 @@ the fragment job — analysis ongoing. The 15:30 build (26 206 720 B) contains t
 fix. The earlier-found thin-archive `libpanfrost-v9.a` trap is also resolved
 (`ar rcs` from `*.o`).
 
-**Where to look:** `09-GPU.md` §8.6, reports `reports/2026-12-10-lead-T03-*.md`
-(index — `reports/README.md`); the `0x58` cause — `reports/2026-12-10-lead-T03-shaderenv-offsets.md`.
+**Where to look:** `09-GPU.md` §8.6; details are in the T-03 session reports (internal, not published).
 
 ## Independent audit 2026-12-10
 
@@ -137,7 +136,6 @@ design. Replacement: `/proc/1/cmdline` = `/init`, `/proc/1/comm` = `init`; the A
 facts were captured by image analysis (`flags = 2`, no `boot` chain descriptor) —
 see `12-BACKUPS.md`.
 
-> **Where the live journal is.** `history/PROJECT_STATUS.md` — a historical snapshot
-> up to 2026-12-07. The working session journal is kept in
-> `<local>/MOGEN-OS/PROJECT_STATUS.md` (appended daily); a milestone block for 2026-12-10
-> with links was added at the end of the historical file.
+> **Where the live journal is.** A historical snapshot up to 2026-12-07 is
+> available locally; the working session journal is kept in
+> `<local>/MOGEN-OS/PROJECT_STATUS.md` (appended daily).

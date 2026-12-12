@@ -53,7 +53,7 @@
 | **`12-BACKUPS.md`** | md5 of backups and rollback order |
 
 The documents `02-CHRONOLOGY.md`, `03-BYPASS.md`, `04-BOOTLOADER-BUG.md`, and
-`PROJECT_STATUS.md` are historical and live in `docs/history/`. They describe the
+`PROJECT_STATUS.md` are historical and available locally (not published). They describe the
 course of the search and contain outdated claims; they are not used as a guide.
 
 ---
@@ -192,7 +192,7 @@ and internet.
   the **slot 1** job (vertex/tiler pass); the fragment job ends with
   `0x04 TERMINATED`. After the ShaderEnv fix, `0x58` no longer occurs,
   P9 = 190/65536, still no frame; the fixed build — md5 `ab56350f…` (report
-  `reports/2026-12-10-lead-T03-shaderenv-offsets.md`).
+  (internal report, not published)).
 - HAS: **Real touches in Phosh** (built 2026-12-09): `mogen-ctouch` reads
   `/dev/input/event2` via `libinput_path_add_device()` (this path does NOT
   require libseat and a session) and translates the touch into
@@ -829,4 +829,4 @@ figure out exactly where that room is.
 
 *The document describes the state as of 8 December 2026.*
 *Technical claims are confirmed by session logs and command excerpts; GPU status
-was clarified on 8 December per `09-GPU.md` and `reports/audit-2026-12-08.md`.*
+was clarified on 8 December per `09-GPU.md` and the internal report audit.*

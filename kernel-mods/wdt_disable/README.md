@@ -100,4 +100,4 @@ cat /proc/1/comm
 ## Документация
 
 - `docs/current/07-BREAKTHROUGH.md` §3 — полный разбор реверса
-- `docs/history/03-BYPASS.md` — ветка recovery, тот же SMC
+- локальная история (ветка recovery, тот же SMC)

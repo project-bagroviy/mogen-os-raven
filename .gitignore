@@ -91,3 +91,7 @@ research/gpu/stage0/*/*.dts
 .git-credentials
 .token
 
+
+# Внутренние логи/отчёты/история — НЕ для публики (локальная оперативка)
+reports/
+docs/history/
