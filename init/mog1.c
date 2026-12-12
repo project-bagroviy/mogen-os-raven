@@ -149,8 +149,8 @@ static void setup_usb(void){
     wfile("/sys/kernel/config/usb_gadget/g1/strings/0x409/manufacturer","MOGEN");
     wfile("/sys/kernel/config/usb_gadget/g1/strings/0x409/product","MOG-1 Debian");
     mkdir_p("/sys/kernel/config/usb_gadget/g1/functions/ecm.usb0");
-    wfile("/sys/kernel/config/usb_gadget/g1/functions/ecm.usb0/dev_addr","<MAC-dev>");
-    wfile("/sys/kernel/config/usb_gadget/g1/functions/ecm.usb0/host_addr","<MAC-host>");
+    wfile("/sys/kernel/config/usb_gadget/g1/functions/ecm.usb0/dev_addr","a2:87:9b:1d:0e:01");
+    wfile("/sys/kernel/config/usb_gadget/g1/functions/ecm.usb0/host_addr","a2:87:9b:1d:0e:02");
     mkdir_p("/sys/kernel/config/usb_gadget/g1/configs/b.1");
     mkdir_p("/sys/kernel/config/usb_gadget/g1/configs/b.1/strings/0x409");
     wfile("/sys/kernel/config/usb_gadget/g1/configs/b.1/strings/0x409/configuration","ECM");
