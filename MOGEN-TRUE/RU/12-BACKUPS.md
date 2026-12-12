@@ -345,3 +345,18 @@ recovery») **НЕ соответствуют текущему содержим�
 Для воспроизведения загрузки нужен отдельный реверс: вывести реальное размещение
 vendor ramdisk (LZ4) и точек входа кастомного загрузчика. Это открытый физический
 долг, задекларированный в BUILD-GUIDE §1.
+
+## [ДЫРА 2 — прогресс 2026-12-13 01:55] Механизм загрузки установлен точнее
+
+Сверка в Debian (root):
+- `cat /proc/cmdline` → **`root=/dev/ram0`** + `bootconfig`.
+- `/proc/1/exe` → `/init` (inode 26808), `/proc/1/root` → `/dev/block/sda27` (Debian ext4).
+- Поиск сигнатуры MOG-1 («SMC watchdog»/«v42 START») в полном дампе `sda21` (boot_a)
+  и `sda19` (vendor_boot_a) → **0 совпадений** (подтверждено `dd`+`strings`).
+
+**Вывод (уточнён):** загрузка идёт `root=/dev/ram0` → initramfs в RAM → `/init`=MOG-1
+(PID 1) → монтирует sda27 (Debian). НО сам initramfs с MOG-1 **отсутствует в boot_a
+и vendor_boot_a** (оба — сток Android 16 + KernelSU). Следовательно initramfs либо
+встроен в образ ядра (CONFIG_INITRAMFS_SOURCE), либо лежит в ещё не проверенном
+слоте/логическом томе (super). Точное место — открытый вопрос (сам реверс
+chain-of-boot — отдельная задача).
