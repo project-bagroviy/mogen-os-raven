@@ -65,7 +65,7 @@ libdisplay-info 0.2.0, libwayland-* (client/server/cursor/egl).
 - `/etc/ld.so.conf.d/wlrdeps.conf` → `/usr/local/wlr-deps/lib/aarch64-linux-gnu` + `/lib`
 - seatd: `/usr/sbin/seatd`, запуск `seatd -u root -g video`.
 
-## 7. РАБОЧИЙ ЗАПУСК (текущая формула, даёт phosh живым на 120 Гц)
+## 7. РАБОЧИЙ ЗАПУСК (формула: phoc на 120 Гц + phosh как живой процесс; полный UI — см. §8)
 
 ```bash
 # 1. phoc (композитор):

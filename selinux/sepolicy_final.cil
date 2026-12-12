@@ -2,8 +2,11 @@
 ;
 ; sepolicy_final.cil — ИТОГОВЫЙ набор правил для Mogged OS (домен recovery)
 ;
-; База: стоковая Android sepolicy (platform-фрагмент vendor_boot),
-; декомпилированная checkpolicy -b -M -C, затем дополненная этими правилами.
+; База: стоковая Android/AOSP sepolicy (platform-фрагмент vendor_boot),
+; декомпилированная checkpolicy -b -M -C, затем дополненная нашими правилами.
+; Исходная AOSP sepolicy распространяется под Apache License 2.0 (NOTICE AOSP
+; сохраняется: see https://source.android.com/). Наши добавленные правила (# ниже)
+; — GPL-3.0-or-later. Apache-2.0 и GPL-3.0 совместимы.
 ; Сборка: secilc -m -M true -c 30 -o sepolicy_final sepolicy_final.cil
 ; Проверка: checkpolicy -b -M -C -o chk.cil sepolicy_final && grep -c dontaudit chk.cil
 ;           (dontaudit должны сохраниться, typepermissive — отсутствовать)

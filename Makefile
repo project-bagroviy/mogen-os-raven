@@ -59,8 +59,19 @@ TERM_SRC := rootfs-overlay/usr/local/bin/term_v8_recovered.c
 term: display/term
 
 display/term: $(TERM_SRC)
-	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $<
+	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $< -ldrm
 	@echo "  term собран из восстановленного term_v8_recovered.c (НЕ дословно)."
+
+# --- host-tools (утилиты управления) ----------------------------------------
+# Исходники в host-tools/*.c. Собравший любую утилиту получает бинарь легально.
+host-tools/%: host-tools/%.c
+	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $< -ldrm
+
+keys: host-tools/mogen-keys
+hw:   host-tools/mogen-hw
+touch: host-tools/mogen-touch
+reboot-tool: host-tools/mogen-reboot
+rb2:   host-tools/rb2
 
 # --- стек Phosh --------------------------------------------------------------
 phosh-tools: display/phosh/mogen-phosh display/phosh/mogen-inject

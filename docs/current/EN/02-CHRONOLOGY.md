@@ -894,7 +894,7 @@ Practical conclusion: `backup/vbmeta_a.img` is not the reference of what was on 
 device by 19 November. On rollback it restores the initial state (which is what's
 needed), but comparing the current contents with it as "the same file" is wrong.
 
-## 18:44 — Claude hits the limit
+## 18:44 — оператор hits the limit
 
 Word for word: "flash it, bagroviy is on line. claude drove off for a 5-hour limit,
 I'll curate you personally". The owner becomes the curator.
@@ -1068,7 +1068,7 @@ triggers don't fire for `disabled` services.
 
 The document was right. The service did not start.
 
-## 23:15 — Claude's hypothesis about ro.bootmode
+## 23:15 — оператор's hypothesis about ro.bootmode
 
 The check gave an exact answer:
 

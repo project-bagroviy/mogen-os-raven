@@ -65,7 +65,8 @@ vendor_*/
 backup/
 out/
 staging/
-artifacts/
+artifacts/*
+!artifacts/README.md
 
 # --- Локальное окружение -----------------------------------------------------
 .venv/
@@ -89,3 +90,4 @@ research/gpu/stage0/*/*.dts
 # Git-креденшелы/token
 .git-credentials
 .token
+
