@@ -547,9 +547,10 @@ if (num && kd->atoms[i].atom_number == num)
 The client of the 1st strict edition failed on the very first event, instead of
 continuing to read.
 
-**Run 3 — not done yet.** The fixed edition reads up to 20 events in a row, skipping
-service ones (`atom_number == 0`), and waits for its own. Source 447 lines. The
-phone is in fastboot, no run.
+**Run 3.** The fixed edition reads up to 20 events in a row, skipping service ones
+(`atom_number == 0`), and waits for its own. Source 447 lines. The mention "the phone
+is in fastboot" is outdated: the device is in Debian. A strict run of this edition is
+not recorded in the project tree.
 
 **Important about artifact versions.** `evidence/` now holds different revisions:
 
@@ -561,9 +562,11 @@ evidence/run-2026-12-08.log       md5 6432c5cb6d4f6a0de71c2316ffd90454
 kbase_native_probe.c              447 lines, md5 f797cf63fbcd1e058dd14c5ada8c9a14
 ```
 
-The fixed source (447 lines) is **not built**: there is no binary from it in the
-system. The `event %d` journal lines present in the source are absent from the
-binary, confirming the version divergence. Run 3 will need a new build.
+The source `kbase_native_probe.c` (447 lines, md5
+`f797cf63fbcd1e058dd14c5ada8c9a14`) is a research artifact. No binary was built
+from it: the build requires the GKI kernel tree and the `kbase` structure
+definition. The `event %d` journal lines present in the source are absent from the
+`evidence/` binary — it was built from an earlier revision (415 lines).
 
 ### What is not confirmed
 
@@ -571,10 +574,10 @@ An honest list. These items are unproven and must not be read as fact.
 
 | Item | Why not confirmed |
 |---|---|
-| **`PRODUCT_ID` not decoded reliably** | the raw value `0x9202` doesn't fit the `MAJOR/MINOR/STATUS/PRODUCT` encoding (gives status=146). The interpretation "product 0x92, Mali-G78" is wrong. Only dmesg is reliable: `PRODUCT 0x2, arch 9.2.0 r0p1 status 0` |
+| **`PRODUCT_ID` not decoded reliably** | the raw value `0x9202` doesn't fit the `MAJOR/MINOR/STATUS/PRODUCT` encoding (gives status=146). The interpretation "product 0x92, Mali-G78" is wrong. Only PRODUCT 0x2 from dmesg is reliable (`PRODUCT 0x2, arch 9.2.0 r0p1 status 0`). The number `0x9202` from gpu_id and its interpretation as "product 0x92 / Mali-G78" — raw data, unconfirmed |
 | **P6 not closed: the event not linked to the atom** | the strict check (`run-strict-2026-12-08.log`) gave FAIL: `atom=0 udata=0x0` instead of `atom=7 udata=0xdeadbeefcafebabe`. The log verdict — "protocol not passed". The cause (service events with `atom_number == 0`) is found and fixed in code, but the fixed version is **not built and not run** |
 | **Job execution on the GPU** | the atom leaves with `jc = 0` and `core_req = 0`, no work; the execution question doesn't even arise until P6 is closed |
-| **The fixed client (447 lines) is not verified** | the claimed md5 `c38104...` doesn't match the file on disk (`f797cf63...`); no binary from this version, no run |
+| **The fixed client (447 lines) is not verified** | the source `kbase_native_probe.c` (md5 `f797cf63fbcd1e058dd14c5ada8c9a14`) is a research artifact; no binary was built from it (requires the GKI kernel tree and the `kbase` structure), no run |
 | **Run dates** | `run-2026-12-08.log` has `date -u` = `Jan 1 2020` (RTC not set); the strict log has `2026-12-07 22:34:52`, i.e. run 2 was done on **7 December**, not 8 |
 | **`MEM_FREE` via ioctl not checked** | `step_mem_free` only calls `munmap`; the declared `KBASE_IOCTL_MEM_FREE` is unused in the client. The line `P7 MEM_FREE` is the step label, not a check |
 | **dmesg at the run moment is uninformative** | the snapshots have no kernel message about mali; in this boot window the kernel is silent about mali |

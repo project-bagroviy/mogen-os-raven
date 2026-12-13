@@ -361,17 +361,28 @@ vendor ramdisk (LZ4) и точек входа кастомного загруз�
 слоте/логическом томе (super). Точное место — открытый вопрос (сам реверс
 chain-of-boot — отдельная задача).
 
-## [ДЫРА 2 — ещё точнее 2026-12-13 02:05] initramfs найден в boot_a (сжатый)
+## [ДЫРА 2 — реверс 2026-12-13 02:30] boot_a ramdisk = KernelSU, НЕ MOG-1
 
-Сверка (дополнительно):
-- `/proc/config.gz` → **`CONFIG_INITRAMFS_SOURCE=""`** (встроенного initramfs в ядре НЕТ),
-  но `CONFIG_BLK_DEV_INITRD=y` (внешний initrd поддерживается).
-- В `boot_a` (sda21) найдена **CPIO-магия `070701` на смещении 11 864 296** (0xB51068):
-  это **LZ4-сжатый initramfs** (вокруг — бинарные фрагменты, читается после распаковки).
-- Ранее поиск строки MOG-1 в сыром дампе давал 0 — потому что ramdisk **сжат** (LZ4),
-  а не потому что MOG-1 отсутствует.
+Точный разбор boot_a (magiskboot-style unpack + lz4 + cpio):
+- `boot_a` (sda21) header v4, kernel_size=16 539 882, страница 4096.
+- Ramdisk = **LZ4 legacy** (magic `0x184C2102`) на `0xFC8000` (сразу после ядра),
+  декомпрессится в cpio 1 016 804 байт.
+- Внутри ramdisk — **только 3 файла** (KernelSU ksuinit):
+  - `init` = 603 008 Б, md5 `d66d6c41…` (Rust-бинарь, строки «Hello, KernelSU!», «/init.real»)
+  - `kernelsu.ko` (413 296 Б)
+  - `ksu_config` («bundled=1»)
+- Прежний «CPIO 070701 на 0xB51068» — **ложный след** (магия внутри сжатого образа ядра),
+  реальный ramdisk лежит на 0xFC8000.
 
-**Вывод (уточнён 2):** initramfs с MOG-1 — в **boot_a** (LZ4-сжатый cpio на ~11.8 МБ),
-не в vendor_boot_a и не встроен в ядро. Загрузка: `root=/dev/ram0` → initrd из boot_a
-→ `/init`=MOG-1 → sda27. Осталось: распаковать LZ4+cpio (magiskboot/unpack_bootimg) и
-подтвердить `/init`=fa3a742f внутри — финальный шаг реверса.
+**Опровергнуто:** initramfs с MOG-1 **НЕ в boot_a** (там ksuinit). Проверены также:
+system_a (в super), vendor_boot_a (VNDRBOOT v4, vendor-ramdisk LZ4 на 0x1000, внутри
+стóковый first_stage_ramdisk + system/bin/init=3 009 512), system_b — **MOG-1 нет
+ни в одном**.
+
+**Живой PID1 = MOG-1** (`/proc/1/exe`=`/init`, 663 712 Б, md5 `fa3a742f…`) — подтверждён,
+но источник его initramfs пока **не найден** на носителе. bootconfig живьём:
+`mode=recovery`, `slot_suffix=_a`, `bootreason=reboot`, `root=/dev/ram0`.
+
+**Рабочая гипотеза (на проверку):** Debian грузится recovery-путём; MOG-1-ramdisk
+инжектится при reboot утилитой `mogen-reboot`/`mogen-boot.sh` (на Debian-стороне), либо
+лежит в ещё не распакованном recovery-слоте vendor_boot. Полный реверс — открыт.
