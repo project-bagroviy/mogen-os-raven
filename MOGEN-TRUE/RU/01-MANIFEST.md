@@ -142,7 +142,7 @@ root-доступом, 109 ГБ диска, 11.2 ГБ RAM, экраном и и�
   раз в 5 минут (заряд, напряжение, ток, температура, циклы, uptime, процессы,
   яркость, dBm, режим), ротация 512 КБ.
 - **Wi-Fi работает.** Драйвер `bcmdhd4389` и прошивка из `vendor_dlkm`
-  и `vendor` раздела `super` (loop). WPA2 `TP-LINK_4DE45E`,
+  и `vendor` раздела `super` (loop). WPA2 `<SSID>`,
   `wpa_state=COMPLETED`, DHCP 192.168.0.103. **Wi-Fi — основной маршрут**
   (`ip route get 1.1.1.1` → `dev wlan0`), USB-NAT — резерв (metric 600).
 - **Тачскрин, кнопки, сканер.** `/dev/input/event0` (gpio_keys),

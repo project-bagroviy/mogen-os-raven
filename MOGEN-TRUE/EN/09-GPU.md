@@ -435,7 +435,7 @@ The modules are built and work. If a rebuild is needed, mandatory conditions:
 |---|---|
 | `-DMODULE` | `.modinfo` gets the `<mod>.vermagic` prefix instead of `vermagic` |
 | `-DCONFIG_MODVERSIONS=1` | no `modversions` in the vermagic |
-| CRC from the device's `Module.symvers.device` | `disagrees about version of symbol module_layout` |
+| CRC from the device's the device symbol table | `disagrees about version of symbol module_layout` |
 
 The device reference `module_layout`: `0xea759d7f`. The host tree has a different
 value and must not be used.
@@ -1298,9 +1298,9 @@ Further paths, in decreasing realism.
 |---|---|
 | Full library reverse | full library reverse: the 488-symbol map, the pbuffer-path analysis, wrapper variants, 697 lines |
 | Practical device verification | practical device verification: SIGTRAP backtrace, bionic linker check, `linkerconfig` refusal |
-| `research/gpu/mali-shim/` | shim artifacts: `android_shim.c` (64 stubs), version scripts, `verify.sh`, `mali_probe.c`, built `.so` |
+| артефакты прослойки (локально) | shim artifacts: `android_shim.c` (64 stubs), version scripts, `verify.sh`, `mali_probe.c`, built `.so` |
 | `research/gpu/GPU-CHAIN.md` | the GPU dependency scheme, verification commands |
-| `research/gpu/Module.symvers.device` | the reference symbol list from the device |
+| эталон символов с устройства (локальный файл) | the reference symbol list from the device |
 | `research/gpu/mods/gpu_opp.c` | the OPP module source |
 | Thin-archive trap | **10 December: why the fragment fixes didn't arrive** (the thin `libpanfrost-v9.a`, 2286 bytes, the `ar rcs` workaround from 8 objects) |
 | The `0x58` cause — ShaderEnv offsets | **10 December 15:30–15:55: the `0x58` cause — ShaderEnv offsets** (+64/+80/+96/+112 instead of +32/+40/+48/+56), the v9 structure per `genxml/v9.xml`, the before/after measurement, what remains on the fragment |

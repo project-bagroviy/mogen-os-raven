@@ -59,7 +59,7 @@ sda27  231 248 040 сект userdata (110.3 ГиБ) — здесь живёт De
 
 | Файл | md5 | Размер |
 |---|---|---|
-| `/root/backup/sda21_bootA.img` (и копия на хосте) | `785e52a6535416ba93e3ca2aaf472a58` | 64 МиБ |
+| `/root/backup/sda21_bootB.img` (и копия на хосте) | `785e52a6535416ba93e3ca2aaf472a58` | 64 МиБ |
 | `/root/backup/sda17_bootB.img` (и копия на хосте) | `25fab419d0be198d1bccad625b236d95` | 1 МиБ |
 
 На хосте: `<local>/mogen-backup-host/`.

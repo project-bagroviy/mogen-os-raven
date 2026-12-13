@@ -143,7 +143,7 @@ and internet.
   (charge, voltage, current, temperature, cycles, uptime, processes, brightness,
   dBm, mode), 512 KB rotation.
 - **Wi-Fi works.** Driver `bcmdhd4389` and firmware from `vendor_dlkm` and the
-  `vendor` logical partition of `super` (loop). WPA2 `TP-LINK_4DE45E`,
+  `vendor` logical partition of `super` (loop). WPA2 `<SSID>`,
   `wpa_state=COMPLETED`, DHCP 192.168.0.103. **Wi-Fi is the primary route**
   (`ip route get 1.1.1.1` → `dev wlan0`), USB-NAT is the fallback (metric 600).
 - **Touchscreen, buttons, scanner.** `/dev/input/event0` (gpio_keys),

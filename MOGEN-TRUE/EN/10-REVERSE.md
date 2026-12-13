@@ -74,7 +74,7 @@ Two mutexes in `eglInitialize` are 80 bytes apart. glibc would write 48 bytes wh
 
 ### 2.3 Symbol shim
 
-A 488-symbol shim was built (`research/gpu/mali-shim/`). Closure check: **488/488,
+A 488-symbol shim was built (артефакты прослойки (локально)). Closure check: **488/488,
 0 unresolved**. All symbols resolve. The failure happens **before** user code is
 called — in libc initialization.
 
@@ -731,7 +731,7 @@ partition`). Partition dumps cannot be taken, only reading variables and writing
 | 28-ioctl protocol | the 28-ioctl protocol, the bionic boundary, the compiler (709 lines) |
 | Reference volume and JM | reference volume, live capture, minimal JM (441 lines) |
 | Device verification | practical device verification (80 lines) |
-| `research/gpu/mali-shim/` | `android_shim.c` (64 stubs), `.so`, `verify.sh`, `mali_probe.c` |
+| артефакты прослойки (локально) | `android_shim.c` (64 stubs), `.so`, `verify.sh`, `mali_probe.c` |
 | `research/gpu/mali-reverse/` | `FINDINGS.txt`, `ioctl_match_table.md`, `calls.json`, `kbase_ioctl_disasm.txt` |
 | `research/gpu/mali-reverse/ref/` | reference patches, `kb_kbase_kmod.c` (2 033 lines), uapi |
 | `research/gpu/mali-reverse/live/` | `capture_probe.c`, `capture_probe_fakekernel.c`, `egl_init_ioctl_trace.log` |

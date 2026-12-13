@@ -59,7 +59,7 @@ slot `_a`, major 8, LUN0), holding MOG-1.
 
 | File | md5 | Size |
 |---|---|---|
-| `/root/backup/sda21_bootA.img` (and a copy on the host) | `785e52a6535416ba93e3ca2aaf472a58` | 64 MiB |
+| `/root/backup/sda21_bootB.img` (and a copy on the host) | `785e52a6535416ba93e3ca2aaf472a58` | 64 MiB |
 | `/root/backup/sda17_bootB.img` (and a copy on the host) | `25fab419d0be198d1bccad625b236d95` | 1 MiB |
 
 On the host: `<local>/mogen-backup-host/`.

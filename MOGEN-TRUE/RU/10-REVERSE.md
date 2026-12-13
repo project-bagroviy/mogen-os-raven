@@ -74,7 +74,7 @@ Android и нативный путь. Подробности — в исходн
 
 ### 2.3 Прослойка символов
 
-Собрана прослойка на 488 символов (`research/gpu/mali-shim/`). Проверка
+Собрана прослойка на 488 символов (артефакты прослойки (локально)). Проверка
 замыкания: **488/488, неразрешённых 0**. Все символы разрешаются.
 Отказ происходит **до** вызова пользовательского кода — в инициализации libc.
 
@@ -738,7 +738,7 @@ stale tiles при транзакционном исключении.
 | Протокол 28 ioctl | протокол 28 ioctl, граница bionic, компилятор (709 строк) |
 | Объём эталона и JM | объём эталона, живой захват, минимальный JM (441 строка) |
 | Проверка на устройстве | практическая проверка на устройстве (80 строк) |
-| `research/gpu/mali-shim/` | `android_shim.c` (64 заглушки), `.so`, `verify.sh`, `mali_probe.c` |
+| артефакты прослойки (локально) | `android_shim.c` (64 заглушки), `.so`, `verify.sh`, `mali_probe.c` |
 | `research/gpu/mali-reverse/` | `FINDINGS.txt`, `ioctl_match_table.md`, `calls.json`, `kbase_ioctl_disasm.txt` |
 | `research/gpu/mali-reverse/ref/` | патчи эталона, `kb_kbase_kmod.c` (2 033 строки), uapi |
 | `research/gpu/mali-reverse/live/` | `capture_probe.c`, `capture_probe_fakekernel.c`, `egl_init_ioctl_trace.log` |

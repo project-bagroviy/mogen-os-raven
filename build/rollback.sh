@@ -4,10 +4,11 @@
 # rollback.sh — откат устройства к СТОКОВЫМ образам Google (Android 16 + KernelSU).
 #
 # Возвращает boot-разделы к заводскому Google (убирает MOG-1 с boot_a).
-# md5 — стоковые эталоны (см. MOGEN-TRUE/RU/12-BACKUPS.md):
-#   boot_a (сток)       785e52a6535416ba93e3ca2aaf472a58
-#   vendor_boot_a (сток) a17cbe84aca2b419ca977497fd40b305
-#   vbmeta_a (сток)      7d39f9714cbba3207cd83148eb8b5972
+# Актуальное состояние (см. MOGEN-TRUE/RU/12-BACKUPS.md):
+#   boot_a        = /dev/sda13, содержит МОГ-1 (md5 8b8890d6) — откатывается к стоку
+#   стоковый boot = md5 785e52a6 (сейчас присутствует в boot_b = /dev/sda21)
+#   vendor_boot_a (сток) = md5 a17cbe84
+#   vbmeta_a     = СТОКОВЫЙ md5 требуется сверить на устройстве (раздел не в sda-нумерации)
 #
 # Скрипт БЛОКИРУЕТ прошивку при несовпадении md5 файла-образа с эталоном.
 # Без --confirm ничего не прошивается.
@@ -41,7 +42,8 @@ BACKUPS_DIR="$REPO/raven/backup"
 SPECS=(
   "boot_a|$BACKUPS_DIR/boot_a.img|785e52a6535416ba93e3ca2aaf472a58"
   "vendor_boot_a|$REPO/raven/backup/vendor_boot_a.img|a17cbe84aca2b419ca977497fd40b305"
-  "vbmeta_a|$REPO/raven/backup/vbmeta_a.img|7d39f9714cbba3207cd83148eb8b5972"
+  # vbmeta_a исключён: стоковый md5 не установлен (раздел не в sda-нумерации,
+  # см. 12-BACKUPS.md §«Не определено»). Откат vbmeta — только после сверки md5.
 )
 [[ "$BOOT_ONLY" -eq 1 ]] && SPECS=("${SPECS[@]:0:1}")
 

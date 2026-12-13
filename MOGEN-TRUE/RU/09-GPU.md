@@ -441,7 +441,7 @@ screencopy → PAGE_FLIP) даёт **30-90 fps**. Рендеринг по-пре
 |---|---|
 | `-DMODULE` | `.modinfo` получит префикс `<мод>.vermagic` вместо `vermagic` |
 | `-DCONFIG_MODVERSIONS=1` | в vermagic не будет `modversions` |
-| CRC из `Module.symvers.device` устройства | `disagrees about version of symbol module_layout` |
+| CRC из the device symbol table устройства | `disagrees about version of symbol module_layout` |
 
 Эталонный `module_layout` на устройстве: `0xea759d7f`. В хостовом дереве другое
 значение, использовать нельзя.
@@ -1313,9 +1313,9 @@ Environment` v9 — **64 байта**, `resources` @+32 (w8..9), `shader` @+40
 |---|---|
 | Полный реверс библиотеки | полный реверс библиотеки: карта 488 символов, разбор pbuffer-пути, варианты прослойки, 697 строк |
 | Практическая проверка на устройстве | практическая проверка на устройстве: backtrace SIGTRAP, проверка bionic-линкера, отказ `linkerconfig` |
-| `research/gpu/mali-shim/` | артефакты прослойки: `android_shim.c` (64 заглушки), version scripts, `verify.sh`, `mali_probe.c`, собранные `.so` |
+| артефакты прослойки (локально) | артефакты прослойки: `android_shim.c` (64 заглушки), version scripts, `verify.sh`, `mali_probe.c`, собранные `.so` |
 | `research/gpu/GPU-CHAIN.md` | схема зависимостей GPU, команды проверки |
-| `research/gpu/Module.symvers.device` | эталонный список символов с устройства |
+| эталон символов с устройства (локальный файл) | эталонный список символов с устройства |
 | `research/gpu/mods/gpu_opp.c` | исходник модуля OPP |
 | Ловушка thin-архива | **10 декабря: почему правки фрагмента не доходили** (тонкий архив `libpanfrost-v9.a`, 2286 байт, обход `ar rcs` из 8 объектов) |
 | Причина `0x58` — смещения ShaderEnv | **10 декабря 15:30–15:55: причина `0x58` — смещения ShaderEnv** (+64/+80/+96/+112 вместо +32/+40/+48/+56), структура v9 по `genxml/v9.xml`, замер до/после, что осталось по фрагменту |

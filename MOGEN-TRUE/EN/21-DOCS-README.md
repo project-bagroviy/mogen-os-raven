@@ -44,8 +44,7 @@ The results relevant to the public documentation are carried into
 not at the current second. The device changes. Before acting:
 
 1. Read `14-TASKS.md` — the current backlog is there.
-2. Read the charter §3 "Standard of evidence".
-3. Re-measure the disputed thing on the device. A document is not proof.
+2. Re-measure the disputed thing on the device. A document is not proof.
 
 Backups and md5s: `12-BACKUPS.md`.
 

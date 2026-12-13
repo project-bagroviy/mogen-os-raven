@@ -426,7 +426,7 @@ in the project's `hw/`, but were **never built**. The build is solved (see
 
 Key detail for a rebuild: the symbol CRCs must be taken **from the stock `.ko` on
 the device**, not from the kernel tree — the tree has `module_layout` `0xa26bedb1`,
-the device has `0xea759d7f`. The table is saved: `research/gpu/Module.symvers.device`.
+the device has `0xea759d7f`. The table is saved: эталон символов с устройства (локальный файл).
 
 What is **not** a blocker (verified):
 
@@ -749,7 +749,7 @@ Order: fill the framebuffer → `SETCRTC`. Otherwise what was there stays on scr
 
 Two independent paths, **Wi-Fi primary**. The measurement below is for the "."
 network (the era before 07.12.2026); on 07.12.2026 the phone gets 192.168.0.103 in
-the `TP-LINK_4DE45E` network, check — the "Wi-Fi at boot" table above:
+the `<SSID>` network, check — the "Wi-Fi at boot" table above:
 
 ```
 phone ──Wi-Fi── router (network ".", gateway 192.168.43.7) ──► internet  ← primary
@@ -829,7 +829,7 @@ rfkill.ko → cfg80211.ko → bcmdhd4389.ko
 Firmwares: `fw_bcmdhd.bin`, `bcmdhd.cal`, `bcmdhd_clm.blob` → `/lib/firmware/`.
 
 Result: `wlan0`/`wlan1`, `dhd_open: EXIT`, PCIe L1ss in the log, WPA2
-`TP-LINK_4DE45E`, DHCP 192.168.0.102 at the time of the measurement, 130 Mbit/s,
+`<SSID>`, DHCP 192.168.0.102 at the time of the measurement, 130 Mbit/s,
 ping 8/8 without loss (the address has changed since: see 07.12.2026 -> .103).
 Autostart — `/usr/local/bin/mogen-wifi` from `mogen-boot.sh`.
 
