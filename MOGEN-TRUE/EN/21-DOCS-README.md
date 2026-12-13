@@ -29,7 +29,7 @@ Two language directories, with identical content (one fact, two languages):
 | `18-PHOSH-LAST-MILE-RISKS.md` | Phosh last-mile risks |
 | `19-INVENTORY.md` | component inventory |
 | `20-GPU-CAMERA-SESSION.md` | the GPU/camera session |
-| `22-DOCS-README.md` | this index |
+| `21-DOCS-README.md` | this index |
 
 ## Session reports
 

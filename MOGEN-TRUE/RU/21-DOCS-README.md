@@ -29,7 +29,7 @@
 | `18-PHOSH-LAST-MILE-RISKS.md` | риски последнего шага Phosh |
 | `19-INVENTORY.md` | инвентарь компонентов |
 | `20-GPU-CAMERA-SESSION.md` | сессия GPU/камера |
-| `22-DOCS-README.md` | этот индекс |
+| `21-DOCS-README.md` | этот индекс |
 
 ## Отчёты сессий
 
