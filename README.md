@@ -90,7 +90,7 @@ External dependencies for individual build targets:
 
 | Target | Dependencies |
 |---|---|
-| `make term` | **aarch64** `libdrm-dev` (`xf86drm.h`, `xf86drmMode.h`, `libdrm.so`) and kernel-uapi `drm/drm.h`. Install as `libdrm-dev:arm64` (multiarch); the target fails with a clear error otherwise. |
+| `make term` | **aarch64** kernel-uapi `drm/drm.h` + `drm/drm_mode.h` (package `linux-libc-dev`); no libdrm. Install as `linux-libc-dev:arm64` (multiarch); the target fails with a clear error otherwise. |
 | `make phosh-tools` | **aarch64** `libpng-dev` (`png.h`, `-lpng`) and `libwayland-dev` (`wayland-client.h`); plus wlr-protocol headers generated with `wayland-scanner` from wlroots (`wlr-virtual-pointer-unstable-v1`, `zwp-virtual-keyboard-unstable-v1`). |
 | `make wdt` | `KDIR` — path to the built GKI kernel tree (commit `3c6d0251e1fb`, `SUBLEVEL=134`) |
 | `make boot-img` | `mkbootimg`, `avbtool`, `cpio`, `lz4`; optional `KERNEL=`/`MODULES=` forwarded to `build/build-boot.sh` (`--os-version` defaults to `16.0.0`). |
@@ -102,7 +102,7 @@ One-command install of all apt dependencies (Debian,
 ```bash
 apt-get install -y gcc-aarch64-linux-gnu cpio lz4 fastboot wayland-scanner
 dpkg --add-architecture arm64 && apt-get update
-apt-get install -y libdrm-dev:arm64 libpng-dev:arm64 libwayland-dev:arm64
+apt-get install -y libdrm-dev:arm64 libpng-dev:arm64 libwayland-dev:arm64 linux-libc-dev:arm64
 ```
 
 `mkbootimg` and `avbtool` are AOSP tools (not in apt): build from

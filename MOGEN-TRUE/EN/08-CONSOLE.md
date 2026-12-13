@@ -882,8 +882,8 @@ channel does not work (see §1 and §2.7).
 > recovered (~20%): the byte-for-byte 8×16 font table (@0x45d9c2, 4096 B), the
 > 256-color ARGB palette (@0x45d870/…), the exact connector/crtc/mode selection, the
 > LED-node path, the full termios flags. These are data/trivia, not affecting the
-> skeleton. The build requires `libdrm-dev` (kernel-uapi `drm/drm.h` +
-> `linux/fb.h`).
+> skeleton. The build requires the kernel-uapi `drm/drm.h` + `drm/drm_mode.h`
+> (raw ioctl, no libdrm).
 
 ---
 

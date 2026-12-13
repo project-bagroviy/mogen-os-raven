@@ -879,7 +879,7 @@ host-tools/mogen-status.sh     дашборд состояния по SSH
 > (~20%): побайтовая таблица шрифта 8×16 (@0x45d9c2, 4096 Б), ARGB-палитра
 > 256 цветов (@0x45d870/…), точный connector/crtc/mode выбор, путь LED-узла,
 > полные termios-флаги. Это данные/мелочи, не влияющие на каркас. Сборка требует
-> `libdrm-dev` (kernel-uapi `drm/drm.h` + `linux/fb.h`).
+> kernel-UAPI `drm/drm.h` + `drm/drm_mode.h` (голый ioctl, без libdrm).
 
 ---
 

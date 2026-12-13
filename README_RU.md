@@ -90,7 +90,7 @@ make clean
 
 | Цель | Зависимости |
 |---|---|
-| `make term` | **aarch64** `libdrm-dev` (`xf86drm.h`, `xf86drmMode.h`, `libdrm.so`) и kernel-uapi `drm/drm.h`. Ставится как `libdrm-dev:arm64` (multiarch); иначе цель падает с понятной ошибкой. |
+| `make term` | **aarch64** kernel-uapi `drm/drm.h` + `drm/drm_mode.h` (пакет `linux-libc-dev`); libdrm не нужен. Ставится как `linux-libc-dev:arm64` (multiarch); иначе цель падает с понятной ошибкой. |
 | `make phosh-tools` | **aarch64** `libpng-dev` (`png.h`, `-lpng`) и `libwayland-dev` (`wayland-client.h`); плюс wlr-protocol заголовки, генерируемые `wayland-scanner` из wlroots (`wlr-virtual-pointer-unstable-v1`, `zwp-virtual-keyboard-unstable-v1`). |
 | `make wdt` | `KDIR` — путь к собранному дереву ядра GKI (коммит `3c6d0251e1fb`, `SUBLEVEL=134`) |
 | `make boot-img` | `mkbootimg`, `avbtool`, `cpio`, `lz4`; опционально `KERNEL=`/`MODULES=` пробрасываются в `build/build-boot.sh` (`--os-version` по умолчанию `16.0.0`). |
@@ -100,7 +100,7 @@ make clean
 ```bash
 apt-get install -y gcc-aarch64-linux-gnu cpio lz4 fastboot wayland-scanner
 dpkg --add-architecture arm64 && apt-get update
-apt-get install -y libdrm-dev:arm64 libpng-dev:arm64 libwayland-dev:arm64
+apt-get install -y libdrm-dev:arm64 libpng-dev:arm64 libwayland-dev:arm64 linux-libc-dev:arm64
 ```
 
 `mkbootimg` и `avbtool` — инструменты AOSP (в apt их нет): собираются из

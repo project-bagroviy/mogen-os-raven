@@ -54,24 +54,25 @@ wdt:
 # из бинаря term_final, BuildID 27ecf869…: DRM-ioctl, spawn_bash, CSI/SGR, шрифт VGA).
 # term_v8_recovered.c — предшествующая ~80% реконструкция, оставлена как история.
 #
-# term собирается КРОСС-компилятором (aarch64) и линкуется с libdrm
-# (drmModeGetResources/drmModeAddFB/drmModeSetCrtc). В кросс-сисруте нужны
-# dev-заголовки для aarch64: xf86drm.h, xf86drmMode.h и libdrm.so — иначе
-# компиляция/линковка упадут с нечитаемой ошибкой. Проверяем ДО сборки.
+# term собирается КРОСС-компилятором (aarch64) и линкуется БЕЗ libdrm —
+# term_v8.c обращается к DRM сырым ioctl() через ядерные UAPI-заголовки
+# <drm/drm.h> + <drm/drm_mode.h>. В кросс-сисруте нужны только kernel-UAPI
+# заголовки для aarch64 (пакет linux-libc-dev:arm64) — иначе компиляция
+# упадёт с нечитаемой ошибкой. Проверяем ДО сборки.
 TERM_SRC := rootfs-overlay/usr/local/bin/term_v8.c
 
-DRM_H_OK := $(shell echo '#include <xf86drm.h>' | $(CC_TERM) -E - >/dev/null 2>&1 && echo 1)
+DRM_H_OK := $(shell printf '#include <drm/drm.h>\n#include <drm/drm_mode.h>\n' | $(CC_TERM) -E - >/dev/null 2>&1 && echo 1)
 
 term: display/term
 
 display/term: $(TERM_SRC)
 	@if [ "$(DRM_H_OK)" != "1" ]; then \
-		echo "ОШИБКА: нет aarch64 libdrm-dev в кросс-сисруте (xf86drm.h не найден)." >&2; \
-		echo "Установите: apt-get install -y libdrm-dev:arm64  (Debian, multiarch)" >&2; \
-		echo "или соберите с sysroot, где есть xf86drm.h/xf86drmMode.h + libdrm.so." >&2; \
+		echo "ОШИБКА: нет kernel-UAPI заголовков drm/drm.h (linux-libc-dev)." >&2; \
+		echo "Установите: apt-get install -y linux-libc-dev:arm64  (Debian, multiarch)" >&2; \
+		echo "или соберите с sysroot, где есть drm/drm.h + drm/drm_mode.h." >&2; \
 		exit 1; \
 	fi
-	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $< -ldrm
+	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $<
 	@echo "  term собран из term_v8.c (полностью восстановлен из term_final)."
 
 # --- host-tools (утилиты управления) ----------------------------------------
