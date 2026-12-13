@@ -90,11 +90,15 @@ bootloader (ABL, slot_a, recovery-режим)
 
 ## 5. Полный путь восстановления с нуля (черновик)
 
-### Шаг A — заводской образ
+### Шаг A — полный сброс через заводской `flash-all.sh`
 ```bash
-# Google factory-image raven (Android 16), стандартно:
-./flash-all.sh          # полная заводская прошивка (bootloader/radio/system/boot/vendor)
+# Google factory-image raven (Android 16 BP3A.250905.014), распаковать и:
+./flash-all.sh          # ПОЛНАЯ заводская прошивка: bootloader/radio + все разделы.
+                        # Переводит устройство к стоковому Android. Стирает ВСЁ,
+                        # включая Debian root (sda27) — он будет создан заново (шаг B).
 ```
+> Это и есть контрольная «нулевая точка»: после `flash-all.sh` устройство = 100 %
+> заводской Google. Вся карта ниже — путь от этого нуля к текущему рабочему MOGEN.
 
 ### Шаг B — подготовить Debian root (sda27)
 - Создать/записать ext4-раздел sda27 (~118 ГБ), залить Debian rootfs + overlay + модены.
