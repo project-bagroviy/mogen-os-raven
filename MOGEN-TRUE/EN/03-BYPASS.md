@@ -821,3 +821,39 @@ header version:                  4
 *The document describes the state as of 26 November 2026.*
 *The method was verified on the device: Google Pixel 6 Pro (`raven`), Android 16
 `BP3A.250905.014`, bootloader `slider-16.3-13642543`.*
+
+---
+
+## [HOLE 2 — honest 2026-12-13] Actual MOG-1 boot mechanism is NOT established
+
+Everything above in this document describes how the `vendor_boot` image is built and
+signed, and the intent to `flash vendor_boot_a` with our own. But a full reverse-engineering
+of the live device (2026-12-13, dd + md5 + unpacking of every boot image) showed that **none
+of that matches what actually boots**:
+
+- `boot_a` (sda21) ramdisk = KernelSU **ksuinit** (init `d66d6c41`, 603 008 B) — NOT MOG-1.
+- `vendor_boot_a` (sda19) = **stock** VNDRBOOT (md5 `a17cbe84`), inside stock
+  `first_stage_ramdisk` + recovery-ramdisk — **MOG-1 is NOT there** (the claim "vendor_boot_a
+  = ours" above is refuted by actual unpacking).
+- `system_a` = stock AOSP init.
+
+**Live PID1 = MOG-1** (`/proc/1/exe` = `/init`, 663 712 B, md5 `fa3a742f…`) — confirmed
+three times. But the physical location of its initramfs on the partitions was **not found**:
+all boot images (boot_a/b, vendor_boot_a/b, recovery-ramdisk) were unpacked and contain no
+MOG-1; searching for "MOGEN0001"/"MOG-1 Debian" across sda1..sda21 gave 0 matches (only in
+the live /proc/1/exe).
+
+**What is established about boot:** `mode=recovery`, `slot_suffix=_a`, `root=/dev/ram0`,
+`CONFIG_INITRAMFS_SOURCE=""`, `CONFIG_BLK_DEV_INITRD=y`. Chain: bootloader → kernel
+6.1.134-android14-11-g66e758f7d0c0 → initramfs `/init`=MOG-1 → switch_root into Debian
+(sda27) → systemd → mogen-boot.sh. /proc/modules has no kernelsu — ksuinit did NOT run
+in this boot.
+
+**Candidate sources of the initramfs (NOT confirmed):**
+1. ABL loads initrd from the bootloader stages bl1/pbl/abl (sdb/sdc/sdd, 32 MB, no /dev nodes in Linux);
+2. MOGEN injects a boot image at reboot (`/usr/local/bin/mogen-reboot` + `/root/backup/mog1-live-fa3a742f`);
+3. a separate init_boot/medium invisible from the current Linux.
+
+**Status:** the mechanism of "how MOG-1 becomes PID 1" is an open question. Next step — at
+the next live boot, find where ABL reads the initrd from (`getvar`/sys/firmware) or unpack
+the bootloader stages sdb/sdc/sdd.

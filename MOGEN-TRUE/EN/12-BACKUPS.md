@@ -334,3 +334,28 @@ and vendor_boot_a** (both are stock Android 16 + KernelSU). Therefore the initra
 either embedded in the kernel image (CONFIG_INITRAMFS_SOURCE), or resides in an
 unchecked slot/logical volume (super). Exact location — open question (full
 chain-of-boot reverse-engineering is a separate task).
+
+## [HOLE 2 — exhaustive reverse 2026-12-13 02:50] MOG-1 not found in any boot partition
+
+Full unpack of ALL boot images (dd + md5 + lz4 + cpio):
+- `boot_a` (sda21) = KernelSU **ksuinit** (init d66d6c41, 603 008 B) — NOT MOG-1.
+- `boot_b` (sda1, 64 MB) = **erased** (all zeroes, md5 154143ab).
+- `boot_b` small (sda17, 1 MB, v3, kernel+AVB without ramdisk).
+- `vendor_boot_a` (sda19) and `vendor_boot_b` (sda11) = VNDRBOOT v4: default-ramdisk (stock)
+  + recovery-ramdisk (LZ4@0x18bcc92, 21.5 MB, stock recovery libs). MOG-1 NOT there.
+- `system_a` (super, src_lba=2048) = stock AOSP init 598 008 (e96f4b43) + init.real 3 448 944.
+  `system_b` (src_lba=11780096, COW/snapshot) = no init.
+- Search for "MOGEN0001"/"MOG-1 Debian" across sda1..sda21 → **only in live /proc/1/exe**,
+  0 plaintext matches on disk.
+
+**Chain (confirmed):** bootloader(slot_a, recovery, root=/dev/ram0) → kernel
+6.1.134-android14-11-g66e758f7d0c0 → initramfs `/init`=MOG-1(fa3a742f) → switch_root into
+Debian(/dev/sda27) → systemd → mogen-boot.sh. /proc/modules has no kernelsu — ksuinit from
+boot_a did NOT run in this boot (MOGEN modules loaded instead).
+
+**Remaining (honest):** the physical location of the MOG-1 initramfs was NOT found on any
+partition. All boot images were unpacked and contain no MOG-1. Candidates (unchecked without
+a reboot): (1) ABL loads initrd from bootloader stages bl1/pbl/abl (sdb/sdc/sdd, 32 MB, no
+/dev nodes); (2) MOGEN injects a boot image at reboot (mogen-reboot + /root/backup/mog1-live-fa3a742f);
+(3) a separate init_boot/medium invisible from Linux. Next step — at live boot find where
+ABL reads the initrd from (getvar / sys/firmware), or unpack sdb/sdc/sdd.

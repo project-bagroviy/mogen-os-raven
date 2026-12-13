@@ -819,3 +819,39 @@ header version:                  4
 *Документ описывает состояние на 26 ноября 2026 года.*
 *Метод проверен на устройстве: Google Pixel 6 Pro (`raven`), Android 16
 `BP3A.250905.014`, загрузчик `slider-16.3-13642543`.*
+
+---
+
+## [ДЫРА 2 — честно 2026-12-13] Фактический механизм запуска MOG-1 НЕ установлен
+
+Всё выше в этом документе описывает, **как собран и подписан образ `vendor_boot`**,
+и намерение «прошить `vendor_boot_a` своим». Но полный реверс живого устройства
+(2026-12-13, dd + md5 + распаковка всех boot-образов) показал, что **ничто из этого
+не соответствует тому, что реально грузится**:
+
+- `boot_a` (sda21) ramdisk = KernelSU **ksuinit** (init `d66d6c41`, 603 008 Б) — НЕ MOG-1.
+- `vendor_boot_a` (sda19) = **стоковый** VNDRBOOT (md5 `a17cbe84`), внутри стоковый
+  `first_stage_ramdisk` + recovery-ramdisk — **MOG-1 там НЕТ** (утверждение «vendor_boot_a =
+  наш» на строке выше — опровергнуто фактическим вскрытием).
+- `system_a` = стоковый AOSP init.
+
+**Живой PID1 = MOG-1** (`/proc/1/exe`=`/init`, 663 712 Б, md5 `fa3a742f…`) — подтверждён
+трижды. Но физическое место хранения его initramfs на разделах **не найдено**: все
+boot-образы (boot_a/b, vendor_boot_a/b, recovery-ramdisk) распакованы и MOG-1 не содержат;
+поиск строк «MOGEN0001»/«MOG-1 Debian» по sda1..sda21 дал 0 совпадений (есть только в
+живом /proc/1/exe).
+
+**Что установлено про загрузку:** `mode=recovery`, `slot_suffix=_a`, `root=/dev/ram0`,
+`CONFIG_INITRAMFS_SOURCE=""`, `CONFIG_BLK_DEV_INITRD=y`. Цепочка: bootloader → ядро
+6.1.134-android14-11-g66e758f7d0c0 → initramfs `/init`=MOG-1 → switch_root в Debian
+(sda27) → systemd → mogen-boot.sh. В /proc/modules нет kernelsu — ksuinit в эту
+загрузку не выполнялся.
+
+**Кандидаты источника initramfs (НЕ подтверждены):**
+1. ABL грузит initrd из бут-стадий bl1/pbl/abl (sdb/sdc/sdd, 32 МБ, узлов /dev в Linux нет);
+2. MOGEN инжектит boot-образ при reboot (`/usr/local/bin/mogen-reboot` + `/root/backup/mog1-live-fa3a742f`);
+3. отдельный init_boot/носитель, невидимый из текущего Linux.
+
+**Статус:** механизм «как MOG-1 становится PID 1» — открытый вопрос. Следующий шаг —
+при живой загрузке выяснить, откуда ABL читает initrd (`getvar`/sys/firmware) либо вскрыть
+бут-стадии sdb/sdc/sdd.

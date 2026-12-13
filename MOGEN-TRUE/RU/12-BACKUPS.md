@@ -386,3 +386,28 @@ system_a (в super), vendor_boot_a (VNDRBOOT v4, vendor-ramdisk LZ4 на 0x1000,
 **Рабочая гипотеза (на проверку):** Debian грузится recovery-путём; MOG-1-ramdisk
 инжектится при reboot утилитой `mogen-reboot`/`mogen-boot.sh` (на Debian-стороне), либо
 лежит в ещё не распакованном recovery-слоте vendor_boot. Полный реверс — открыт.
+
+## [ДЫРА 2 — исчерпывающий реверс 2026-12-13 02:50] MOG-1 не найден ни в одном boot-разделе
+
+Полное вскрытие ВСЕХ boot-образов (dd + md5 + lz4 + cpio):
+- `boot_a` (sda21) = KernelSU **ksuinit** (init d66d6c41, 603 008 Б) — НЕ MOG-1.
+- `boot_b` (sda1, 64 МБ) = **стёрт** (все нули, md5 154143ab).
+- `boot_b` малый (sda17, 1 МБ, v3, ядро+AVB без ramdisk).
+- `vendor_boot_a` (sda19) и `vendor_boot_b` (sda11) = VNDRBOOT v4: default-ramdisk (сток)
+  + recovery-ramdisk (LZ4@0x18bcc92, 21.5 МБ, сток recovery libs). MOG-1 НЕТ.
+- `system_a` (super, src_lba=2048) = сток AOSP init 598 008 (e96f4b43) + init.real 3 448 944.
+  `system_b` (src_lba=11780096, COW/snapshot) = init нет.
+- Поиск строк «MOGEN0001»/«MOG-1 Debian» по всем sda1..sda21 → **только в живом /proc/1/exe**,
+  на носителе plaintext-совпадений 0.
+
+**Цепочка (подтверждённая):** bootloader(slot_a, recovery, root=/dev/ram0) → ядро
+6.1.134-android14-11-g66e758f7d0c0 → initramfs `/init`=MOG-1(fa3a742f) → switch_root в
+Debian(/dev/sda27) → systemd → mogen-boot.sh. В /proc/modules нет kernelsu — ksuinit из
+boot_a в эту загрузку не выполнялся (грузились MOGEN-модули).
+
+**Осталось (честно):** физическое место initramfs с MOG-1 на разделах НЕ найдено. Все
+boot-образы вскрыты и MOG-1 не содержат. Кандидаты (не проверены без перезагрузки):
+(1) ABL грузит initrd из бут-стадий bl1/pbl/abl (sdb/sdc/sdd, 32 МБ, узлов /dev нет);
+(2) MOGEN инжектит boot-образ при reboot (mogen-reboot + /root/backup/mog1-live-fa3a742f);
+(3) отдельный init_boot/носитель, не видимый из Linux. Следующий шаг — выяснить при
+живой загрузке, откуда ABL читает initrd (getvar / sys/firmware), либо вскрыть sdb/sdc/sdd.
