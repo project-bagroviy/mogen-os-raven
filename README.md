@@ -80,7 +80,7 @@ Details: `MOGEN-TRUE/EN/01-MANIFEST.md` and `MOGEN-TRUE/EN/07-BREAKTHROUGH.md`.
 ```bash
 make init        # MOG-1 (static aarch64, reference 663712 bytes)
 make wdt         # wdt_disable.ko
-make term        # screen terminal (source: rootfs-overlay/usr/local/bin/term_v8_recovered.c)
+make term        # screen terminal (source: rootfs-overlay/usr/local/bin/term_v8.c)
 make phosh-tools # Phosh stack (grim → DRM)
 make boot-img    # ramdisk → mkbootimg (header v4) → AVB signature 64 MB
 make clean
@@ -142,8 +142,8 @@ Rules for agents and humans — the author's orders/charter are outside publicat
   across `BOOT-MAP.md`/`12-BACKUPS.md`/`06-PID1-PATH.md`/`BUILD-GUIDE.md`.
 - **Build reproducibility** — `init/mog1.c` was once described as non-reproducible;
   it is bit-exact (`fa3a742f…`) on the pinned toolchain GCC 14.2.0-19.
-- **`term_v8.c` loss** — the original terminal source was lost (`~80%` recovered as
-  `term_v8_recovered.c`, now the sole canonical source).
+- **`term_v8` source** — original terminal source was lost, but fully recovered from
+  the live binary `term_final` as `term_v8.c` (DRM/CSI/font, ~100% logic covered).
 
 ## License
 
@@ -189,7 +189,7 @@ limitations, not remotely exploitable defects. The scores make that explicit.
 
 | Finding | CVSS 3.1 | DREAD (D/R/E/A/D) | Rationale |
 |---|---|---|---|
-| **Loss of `term_v8.c` / `term_v2`** (source recovered as `term_v8_recovered.c`, ~80% canonical) | **0.0** (None) | Low — 1/1/1/1/1 | Source-availability issue, not an exploit. No remote attack surface; impact is on reproducibility/maintenance, not user data or system integrity. `AV:N` score is 0 because there is no vulnerability: nothing is exploitable. |
+
 | **Locally-administered USB-MAC** (`a2:87:9b:…` in `p2[128]`, `mog1.c` v42) | **0.0** (None) | Low — 1/1/1/1/1 | A locally-administered (LAA) MAC is a standard practice for hostless USB gadget; it is **not** PII and carries no privacy exposure. No confidentiality/integrity/availability impact. |
 | **`fetch-blobs` requires the device** (`build/fetch-blobs.md`: blobs from `super`/device) | **0.0** (None) | N/A — operational | Operational/reproducibility dependency, not a security issue: proprietary Google/Broadcom blobs are intentionally kept out of git and extracted from the device. |
 

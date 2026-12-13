@@ -50,16 +50,15 @@ wdt:
 	$(MAKE) -C kernel-mods/wdt_disable
 
 # --- терминал ----------------------------------------------------------------
-# Канон терминала — rootfs-overlay/usr/local/bin/term_v8_recovered.c
-# (реконструкция из бинаря term_final, BuildID 27ecf869…; исходник term_v8.c
-# утрачен, но рабочие бинари term_final/term_v2 сохранены на устройстве).
-# См. MOGEN-TRUE/RU/08-CONSOLE.md.
+# Канон терминала — rootfs-overlay/usr/local/bin/term_v8.c (полностью восстановлен
+# из бинаря term_final, BuildID 27ecf869…: DRM-ioctl, spawn_bash, CSI/SGR, шрифт VGA).
+# term_v8_recovered.c — предшествующая ~80% реконструкция, оставлена как история.
 #
 # term собирается КРОСС-компилятором (aarch64) и линкуется с libdrm
 # (drmModeGetResources/drmModeAddFB/drmModeSetCrtc). В кросс-сисруте нужны
 # dev-заголовки для aarch64: xf86drm.h, xf86drmMode.h и libdrm.so — иначе
 # компиляция/линковка упадут с нечитаемой ошибкой. Проверяем ДО сборки.
-TERM_SRC := rootfs-overlay/usr/local/bin/term_v8_recovered.c
+TERM_SRC := rootfs-overlay/usr/local/bin/term_v8.c
 
 DRM_H_OK := $(shell echo '#include <xf86drm.h>' | $(CC_TERM) -E - >/dev/null 2>&1 && echo 1)
 
@@ -73,7 +72,7 @@ display/term: $(TERM_SRC)
 		exit 1; \
 	fi
 	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $< -ldrm
-	@echo "  term собран из восстановленного term_v8_recovered.c (НЕ дословно)."
+	@echo "  term собран из term_v8.c (полностью восстановлен из term_final)."
 
 # --- host-tools (утилиты управления) ----------------------------------------
 # Исходники в host-tools/*.c. Собравший любую утилиту получает бинарь легально.

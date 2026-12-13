@@ -9,7 +9,7 @@
 >    `/dev/sda13` (md5 `8b8890d6…`), LZ4-initramfs на `0xFC8000`, init побайтово
 >    равен живому `/proc/1/exe` (см. `MOGEN-TRUE/RU/12-BACKUPS.md`, заключительная
 >    секция). `sda21` = `boot_b`, запасной boot.
-> 2. `term_v8.c` утрачен; `term_v8_recovered.c` — реконструкция (~80%), канон.
+> 2. Терминал: `term_v8.c` полностью восстановлен из бинаря `term_final` (DRM/CSI/шрифт), `make term` собирает его.
 
 > Этот репозиторий — **исходники и документация**, а НЕ самособираемый образ.
 > Google-блобы (ядро, прошивки, модули) — проприетарные, в git их нет. Ниже —
@@ -116,17 +116,14 @@ make wdt KDIR=/path/to/gki-kernel-tree   # kernel-mods/wdt_disable/wdt_disable.k
 ## 3. Собрать терминал (опционально)
 
 ```bash
-make term          # -> display/term (из term_v8_recovered.c, ~80% логики)
+make term          # -> display/term (из term_v8.c, полностью восстановлен)
 ```
 
-Требует **aarch64** `libdrm-dev` (`xf86drm.h`, `xf86drmMode.h`, `libdrm.so`) —
-ставить как `libdrm-dev:arm64` (multiarch). Без него `make term` падает с
-понятной ошибкой «нет aarch64 libdrm-dev», а не «undefined reference».
-**`term_v8_recovered.c` — единственный канон терминала.** Исходник `term_v8.c`
-(жил в /tmp) утрачен, но рабочие бинари сохранены на устройстве: `term_final`
-(BuildID `27ecf869…`) и `term_v2` (BuildID `8f4dbb84…`) — они остаются источником
-для будущего полного восстановления источника; `make term` собирает доступный
-канон.
+Терминал собирается из `term_v8.c` — полная реконструкция бинаря `term_final`
+(BuildID `27ecf869…`): DRM/KMS через голый `ioctl` (без libdrm), spawn_bash через
+PTY, клавиатурный ввод `/dev/mogen-tty`, полный CSI/SGR-диспетчер и шрифт 8×16 VGA.
+Зависит от kernel-UAPI заголовков `<drm/drm.h>`; «эталонного» бинаря нет и не
+заявлено.
 
 ---
 

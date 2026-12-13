@@ -21,7 +21,7 @@
 | `mogen-phosh` | [ok] `display/phosh/mogen-phosh.c` | собирать |
 | `mogen-reboot` | [ok] `host-tools/mogen-reboot.c` | собирать |
 | `rb2` | [ok] `host-tools/rb2.c` | собирать |
-| `term_final` (=term_v8) | [ok] `rootfs-overlay/usr/local/bin/term_v8_recovered.c` (~80%) | собирать |
+| `term_final` (=term_v8) | [ok] `rootfs-overlay/usr/local/bin/term_v8.c` (полная реконструкция) | собирать |
 | `term_v2` | [no] устаревшая итерация, заменена `term_final` | НЕ публиковать |
 | `init/mog1` | [ok] `init/mog1.c` (=v42) | собирать `make init` |
 | `init/mog1-live-fa3a742f` | [ok] `init/mog1.c` (воспроизводится из `mog1.c` бит-в-бит) | НЕ публиковать (воспроизводится из исходника) |
