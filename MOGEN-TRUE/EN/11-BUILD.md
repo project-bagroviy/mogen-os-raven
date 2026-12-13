@@ -29,12 +29,9 @@ Related documents: `09-GPU.md` (GPU state and `gpu-init`), `10-REVERSE.md`
 | Verified on the device | **yes**: `gl_smoke` — EGL context, shaders, FBO, draw; `0x58` on slot 1 (vertex/tiler) gone after the fix, the fragment job `0x04 TERMINATED`, no frame (P9 = 190/65536) |
 | What blocks | the fragment job crash (`0x04 TERMINATED`); hypotheses — zero TLS and the `PAYLOAD.Framebuffer` format; the thin-archive `libpanfrost-v9.a` trap (§7f.4) |
 
-> [UPDATED 2026-12-10] The previous text of this section ("answer as of 08.12.2026",
-> "no built library yet", "document status: preparatory") is outdated: on 9
-> December the driver was built (§7d), on 10 December Gallium was built and
-> verified on the device (§7f). The journal (§8) and section 7c "What we are
-> waiting for" are preserved as history of 8 December; their status does not apply
-> to 10 December.
+> State as of 2026-12-10: on 9 December the driver was built (§7d), on 10 December
+> Gallium was built and verified on the device (§7f). The journal (§8) and section
+> 7c "What we are waiting for" describe the state of 8 December.
 
 ---
 
@@ -666,7 +663,7 @@ device individual objects are compiled by hand, not `ninja -C`.
   code.
 - A "full rebuild via `ninja`" is unavailable on the device (see above); individual
   objects are compiled.
-- [CONTRADICTION] Size after `strip`: 20.9 MB (`-device-build.md`) vs 26.2 MB
+- Size after `strip`: 20.9 MB (`-device-build.md`) vs 26.2 MB
   (`-position-ok.md`). Requires an `ls -l`/md5 check on the device.
 - For a long build, stop the stack: with `phoc`+`mogen-blit` the drain is
   −0.32…−0.38 A, without them −0.05…−0.07 A (`09-GPU.md` §8.6).
@@ -742,11 +739,6 @@ device individual objects are compiled by hand, not `ninja -C`.
 ---
 
 *The document was created 8 December 2026.*
-
-*10 December 2026, 15:30: section 7f "Building Mesa on the device itself" added
-(packages, the command from `build.ninja`, clang flags to drop, linking
-requirements, the thin-archive trap and workaround, timings). The previous text was
-not removed.*
 
 *State as of 8 December 2026: the Mesa configuration passed, the **build stopped
 at step 448 of 1100**. The cause — the `drm-uapi/mali_kbase_ioctl.h` header is

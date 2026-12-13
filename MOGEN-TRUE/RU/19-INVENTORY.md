@@ -47,9 +47,9 @@ libdisplay-info 0.2.0, libwayland-* (client/server/cursor/egl).
 | patch_dispatch.py | безусловный libinput_dispatch | [ok] |
 | patch_osk.py | OSK g_return_if_fail→return в phosh osk-manager.c | [ok] |
 | patch_gdk.py/.init/.fixdisplay | GDK_BACKEND wayland в phosh main.c | [ok] (итог: fixdisplay) |
-| patch_kblog.py | диаг.лог seat_add_keyboard | ℹ️ можно убрать |
-| patch_km/.km2 | диаг.лог keymap | ℹ️ можно убрать |
-| patch_setkb.py | диаг.лог after set_keyboard | ℹ️ можно убрать |
+| patch_kblog.py | диаг.лог seat_add_keyboard | [i] можно убрать |
+| patch_km/.km2 | диаг.лог keymap | [i] можно убрать |
+| patch_setkb.py | диаг.лог after set_keyboard | [i] можно убрать |
 
 ## 5. МОЙ УТИЛИТАРНЫЙ ИНСТРУМЕНТАРИЙ (на устройстве, /root/*)
 
@@ -91,7 +91,7 @@ wlr-randr --output DSI-1 --mode 1080x2340@120Hz
   и экран блокировки падают на `gdk_seat_get_keyboard: GDK_IS_SEAT(seat) failed`.
   Причина — предел GDK3-wayland без logind-сессии (см. 18-plan-*.md §6). Это
   НЕ баг нашего phoc/phosh — wire-протокол корректный (проверено тест-клиентом).
-- ℹ️ Диагностические `g_warning("MOGEN-B:...")` можно вычистить (косметика).
+- [i] Диагностические `g_warning("MOGEN-B:...")` можно вычистить (косметика).
 
 ## 9. ВОССТАНОВЛЕННЫЙ ИСХОДНИК ТЕРМИНАЛА (закрытие дыры «потеря term_v8.c»)
 

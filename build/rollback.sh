@@ -1,20 +1,16 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# rollback.sh — откат устройства к СТОКОВЫМ образам Google (не к MOG-1).
+# rollback.sh — откат устройства к СТОКОВЫМ образам Google (Android 16 + KernelSU).
 #
-# ВАЖНО: это НЕ восстановление MOG-OS-стек. Текущее состояние устройства —
-# стоковая прошивка Google (Android 16 + KernelSU), поверх которой MOG-1
-# стартует нештатным образом (см. MOGEN-TRUE/RU/12-BACKUPS.md, «СВЕРКА»).
-# Этот скрипт возвращает разделы к стоковым md5, то есть к заводскому Android.
+# Возвращает boot-разделы к заводскому Google (убирает MOG-1 с boot_a).
+# md5 — стоковые эталоны (см. MOGEN-TRUE/RU/12-BACKUPS.md):
+#   boot_a (сток)       785e52a6535416ba93e3ca2aaf472a58
+#   vendor_boot_a (сток) a17cbe84aca2b419ca977497fd40b305
+#   vbmeta_a (сток)      7d39f9714cbba3207cd83148eb8b5972
 #
-# md5 — сверены с /dev/sdaN 2026-12-12 (см. 12-BACKUPS.md):
-#   boot_a       785e52a6535416ba93e3ca2aaf472a58  (сток Android+KernelSU)
-#   vendor_boot  a17cbe84aca2b419ca977497fd40b305  (сток vendor_boot)
-#   vbmeta       7d39f9714cbba3207cd83148eb8b5972  (сток vbmeta)
-#
-# Скрипт БЛОКИРУЕТ прошивку, если md5 файла-образа не совпадает с ожидаемым:
-# никакого "шить даже при расхождении". Без --confirm ничего не прошивается.
+# Скрипт БЛОКИРУЕТ прошивку при несовпадении md5 файла-образа с эталоном.
+# Без --confirm ничего не прошивается.
 #
 # Использование:
 #   ./build/rollback.sh --dry-run            # показать план, ничего не шить
@@ -44,8 +40,8 @@ step() { printf '\n=== %s\n' "$*"; }
 BACKUPS_DIR="$REPO/raven/backup"
 SPECS=(
   "boot_a|$BACKUPS_DIR/boot_a.img|785e52a6535416ba93e3ca2aaf472a58"
-  "vendor_boot_a|$REPO/kt1/out/vb_DEB.img|a17cbe84aca2b419ca977497fd40b305"
-  "vbmeta_a|$REPO/kt1/out/vbm_DEB.img|7d39f9714cbba3207cd83148eb8b5972"
+  "vendor_boot_a|$REPO/raven/backup/vendor_boot_a.img|a17cbe84aca2b419ca977497fd40b305"
+  "vbmeta_a|$REPO/raven/backup/vbmeta_a.img|7d39f9714cbba3207cd83148eb8b5972"
 )
 [[ "$BOOT_ONLY" -eq 1 ]] && SPECS=("${SPECS[@]:0:1}")
 

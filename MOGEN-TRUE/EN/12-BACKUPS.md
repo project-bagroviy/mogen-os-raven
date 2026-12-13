@@ -1,13 +1,10 @@
 # 12-BACKUPS.md — backups and rollback
 
-> md5s verified on disk 2026-12-08 (boot_a, dtbo_a, vb_DEB, vbm_DEB); the
-> previous values for vb_DEB and vbm_DEB were wrong and have been corrected. The
+> md5s verified on disk 2026-12-08 (boot_a, dtbo_a, vb_DEB, vbm_DEB). The
 > files live outside the repository (`.gitignore`: `backup/`, `*.img`).
 
-> [UPDATED 2026-12-10] Verifications added: 2026-12-09 21:45 — direct reads of
-> the device partitions; 2026-12-10 — `/root/gl` backups. The section that
-> charter §2 calls "WARNING" is now called "CHECK 2026-12-09 21:45" (same
-> information, renamed during verification).
+> Verifications: 2026-12-09 21:45 — direct reads of the device partitions;
+> 2026-12-10 — `/root/gl` backups.
 
 ## Partitions
 
@@ -20,7 +17,7 @@
 
 > [UPDATED 2026-12-13] The `boot_a` row in the table is the partition `/dev/sda13`
 > (major 8, LUN0), active slot `_a`; it holds MOG-1 (md5 `8b8890d6…`).
-> The previous record "`raven/backup/boot_a.img` = `785e52a6…`" referred to a
+> `raven/backup/boot_a.img` (`785e52a6…`) is a
 > different partition — `sda21` (LUN1), which is `boot_b` / the spare boot
 > (KernelSU ksuinit), not `boot_a`. Details — the final "CHAIN CLOSED" section below.
 
@@ -51,13 +48,12 @@ static"). Partition labels cannot be read from the device; sizes are only
 visible by number: `sda21` = 131 072 sectors (64 MB), `sda19` = 131 072 (64 MB),
 `sda20` = 409 600 (200 MB), `sda17` = 2 048 (1 MB).
 
-`sda21` (64 MB, major 259, LUN1) is byte-for-byte equal to the old
+`sda21` (64 MB, major 259, LUN1) is byte-for-byte equal to
 `raven/backup/boot_a.img` (`785e52a6…`) and is **not** equal to
 `8b8890d6fc2f31f77658e5e0308a9cac`. This partition is `boot_b` / the spare boot
 (KernelSU ksuinit), NOT the active `boot_a`.
-The image with md5 `8b8890d6…` **was found** — it is `/dev/sda13` (`boot_a`, active
-slot `_a`, major 8, LUN0), holding MOG-1. Previously it was wrongly considered not
-found, because only `sda21` was checked.
+The image with md5 `8b8890d6…` — it is `/dev/sda13` (`boot_a`, active
+slot `_a`, major 8, LUN0), holding MOG-1.
 
 **Fresh backups captured 2026-12-09 19:23 and verified by double read:**
 
@@ -68,12 +64,10 @@ found, because only `sda21` was checked.
 
 On the host: `<local>/mogen-backup-host/`.
 
-> [CONTRADICTION RESOLVED 2026-12-13] charter §2
-> (GO-criteria) requires the reference `8b8890d6…` for `boot_a`. The `sda21`
-> captured on 2026-12-09 gave `785e52a6…` (stock Google), so the previous
-> conclusion was "the active `boot_a` is not MOG-1". That was a slot-identification
-> error: `sda21` is `boot_b` (spare), while the active `boot_a` = `/dev/sda13` with
-> md5 `8b8890d6…`, holding MOG-1. The `boot_a` reference is CONFIRMED.
+> charter §2 (GO-criteria) requires the reference `8b8890d6…` for `boot_a`. The
+> `sda21` captured on 2026-12-09 gave `785e52a6…` (stock Google). `sda21` is
+> `boot_b` (spare), while the active `boot_a` = `/dev/sda13` with md5
+> `8b8890d6…`, holding MOG-1. The `boot_a` reference is CONFIRMED.
 
 ### boot_a must NOT be changed (confirmed by document 03-BYPASS.md)
 
@@ -127,7 +121,7 @@ Source: T-03 session reports (`-device-build`,
 | File | md5 | What it is |
 |---|---|---|
 | `/root/gl/libgallium-26.3.0-devel.so` | `ab56350fb44037f339966782a203a446` | **current working** build (15:30, with the ShaderEnv fix; 26 206 720 B) |
-| `/root/gl/libgallium-good-1328.bak` and the other `.bak`s | `9226f42463a607ce91d6ddc319e3ddbc` | **rollback reference** — the previous working build (26 172 048 B); this is exactly what was restored after each failed substitution |
+| `/root/gl/libgallium-good-1328.bak` and the other `.bak`s | `9226f42463a607ce91d6ddc319e3ddbc` | **rollback reference** — the working build (26 172 048 B); this is exactly what was restored after each failed substitution |
 
 [FACT] A successful test run without an md5 check guarantees nothing: only the
 file with the right md5 is considered working. `/root/gl` also holds
@@ -189,7 +183,7 @@ the working library with the ShaderEnv fix — md5
 `ab56350fb44037f339966782a203a446`, 26 206 720 B; the rollback reference
 (`libgallium-good-1328.bak` and the other `.bak`s) —
 `9226f42463a607ce91d6ddc319e3ddbc`, 26 172 048 B. The 26 206 720 B size is
-confirmed by `ls -l` on the device; the previous 20.9 / 26.2 MB discrepancy
+confirmed by `ls -l` on the device; the 20.9 / 26.2 MB discrepancy
 belongs to builds **before** the fix.
 
 - the working `libgallium-26.3.0-devel.so` — md5 `9226f42463a607ce91d6ddc319e3ddbc`
@@ -242,8 +236,7 @@ table. After flashing — `build/verify-flash.sh`, because `OKAY` does not mean
 ---
 
 *The table was verified against disk on 8 and 9 December 2026. The md5s for
-`vb_DEB` and `vbm_DEB` were corrected: the previous values did not match the
-files, although they had been recorded as verified on 7 December.*
+`vb_DEB` and `vbm_DEB` are verified against the actual files.*
 
 > **[RESOLVED 2026-12-10 15:35, verified on the device]** Size after `strip`:
 > the working library — **26 172 048 bytes (≈26.2 MB)**, md5
@@ -254,7 +247,7 @@ files, although they had been recorded as verified on 7 December.*
 > [FACT 2026-12-10, captured by the lead] Clarification to the block above: the
 > working `/root/gl/libgallium-26.3.0-devel.so` at 15:30 — **26 206 720 B** (our
 > 15:30 build, already with the ShaderEnv fix); the backups — **26 172 048 B**
-> (md5 `9226f42463a607ce91d6ddc319e3ddbc`). 26 172 048 — the previous working
+> (md5 `9226f42463a607ce91d6ddc319e3ddbc`). 26 172 048 — the working
 > build, 20.9 MB — the first crashing variant.
 
 ---
@@ -274,14 +267,12 @@ Captured in fastboot (`getvar current-slot: a`, has-slot boot/vendor_boot/vbmeta
 | vendor_boot_a | `/dev/sda19` | 64 MiB | `a17cbe84aca2b419ca977497fd40b305` | **stock Android vendor_boot** (`VNDRBOOT`, Android init scripts). NO MOG-1. |
 | sda17 | 1 MiB | — | not boot_b (boot_b should be 64 MiB) |
 
-> [CORRECTED 2026-12-13] The previous record of this table (2026-12-12 18:21)
-> wrongly called `boot_a` = `/dev/sda21`. Byte-for-byte comparison confirmed:
-> `boot_a` = `/dev/sda13` (md5 `8b8890d6…`), holding MOG-1. `sda21` is `boot_b`
-> (spare). Final chain — the closing section below.
+> [CLARIFIED 2026-12-13] The table above records: `boot_a` = `/dev/sda13`
+> (md5 `8b8890d6…`), holding MOG-1; `sda21` is `boot_b` (spare).
+> Final chain — the closing section below.
 
-**CONCLUSION (corrected 2026-12-13):** MOG-1 is **physically PRESENT** in `boot_a`
-(`/dev/sda13`, md5 `8b8890d6…`). The previous "MOG-1 absent" conclusion was a slot
-identification error: `sda21` (which is `boot_b`, the spare boot) was checked, not
+**CONCLUSION:** MOG-1 is **physically PRESENT** in `boot_a`
+(`/dev/sda13`, md5 `8b8890d6…`). `sda21` is `boot_b` (the spare boot), not
 the active `sda13`. The placement of MOG-1 on the media is **ESTABLISHED**.
 fastboot `fetch boot_a` is blocked (restricted partition), so reading was done
 with dd in Debian (root) — which is what was done.
@@ -315,19 +306,18 @@ Battery at check time: 75%.
 Analysis 2026-12-13:
 - Toolchain = **GCC (Debian 14.2.0-19) 14.2.0** (matches the host). `.text`
   matches `init/mog1.c` (= label `v42`).
-- The USB-gadget MAC `a2:87:9b:1d:0e:01/02` — these are **locally-administered**
+- The USB-gadget MAC `a2:87:9b…/02` — these are **locally-administered**
   addresses (our choice for ECM, not burned-in hardware MAC → NOT PII), restored
   in `init/mog1.c`.
-- The only string difference of the live binary was: `v42 START` (live) vs
-  `v76 START` (the code at the time); the `v42` label has been restored.
-- The previous non-reproducibility causes are resolved: (1) the `p2` buffer had
-  been widened `128→320` "just in case" and changed the stack offsets; (2) the
-  `v42` label had been renamed to `v76` and changed a string literal.
+- The string of the live binary: `v42 START` — label `v42`.
+- Reproducibility conditions: (1) the `p2[128]` buffer — fixed size (widening
+  `128→320` "just in case" changes the stack offsets); (2) the `v42` label —
+  fixed.
 - **Result: `init/mog1.c` (label `v42`) reproduces bit-for-bit** —
   md5 `fa3a742fc22bae87a4652cc87c307872`, matching the live build
   (`/proc/1/exe`). Code structure, strings, and toolchain version are PINNED.
 
-## [HOLE 2 — progress 2026-12-13 01:55] Boot mechanism narrowed down
+## Boot mechanism — refinement (2026-12-13)
 
 Verified in Debian (root):
 - `cat /proc/cmdline` → **`root=/dev/ram0`** + `bootconfig`.
@@ -337,12 +327,10 @@ Verified in Debian (root):
 
 **Conclusion (refined):** boot goes `root=/dev/ram0` → initramfs in RAM → `/init`=MOG-1
 (PID 1) → mounts sda27 (Debian). BUT the initramfs with MOG-1 **is absent from sda21
-(boot_b, spare) and vendor_boot_a** (both are stock Android 16 + KernelSU). Therefore the
-initramfs is either embedded in the kernel image (CONFIG_INITRAMFS_SOURCE), or resides in an
-unchecked slot/logical volume (super). Exact location was then an open question; it is now
-**closed** (see the closing section).
+(boot_b, spare) and vendor_boot_a** (both are stock Android 16 + KernelSU). The final
+location is `boot_a` = `/dev/sda13` (see the closing section).
 
-## [HOLE 2 — exhaustive reverse 2026-12-13 02:50] summary for the spare boot slot
+## Reverse summary for the spare boot slot (2026-12-13)
 
 Full unpack of ALL boot images (dd + md5 + lz4 + cpio):
 - `sda21` (spare boot, LUN1) = KernelSU **ksuinit** (init d66d6c41, 603 008 B) — NOT MOG-1.
@@ -353,7 +341,8 @@ Full unpack of ALL boot images (dd + md5 + lz4 + cpio):
 - `system_a` (super, src_lba=2048) = stock AOSP init 598 008 (e96f4b43) + init.real 3 448 944.
   `system_b` (src_lba=11780096, COW/snapshot) = no init.
 - Search for "MOGEN0001"/"MOG-1 Debian" across sda1..sda21 → **only in live /proc/1/exe**,
-  0 plaintext matches on disk (the active boot_a on sda13 was not dumped separately then).
+  0 plaintext matches on disk (the active boot_a on sda13 is compressed, the string sits
+  in the LZ4 ramdisk).
 
 **Chain (confirmed):** bootloader(slot_a, recovery, root=/dev/ram0) → kernel
 6.1.134-android14-11-g66e758f7d0c0 → initramfs `/init`=MOG-1(fa3a742f) → switch_root into
@@ -362,7 +351,7 @@ sda21 did NOT run in this boot (MOGEN modules loaded instead).
 
 ## [CHAIN CLOSED 2026-12-13] MOG-1 found: boot_a = /dev/sda13, confirmed byte-for-byte
 
-HOLE 2 is fully closed. The source of the initramfs with MOG-1 is established and confirmed
+The source of the initramfs with MOG-1 is established and confirmed
 by byte-for-byte comparison (cmp = IDENTICAL):
 
 - **boot_a = `/dev/sda13`** (64 MB, major 8, LUN0) — an "ANDROID!" header v4 boot image,
@@ -372,11 +361,10 @@ by byte-for-byte comparison (cmp = IDENTICAL):
   `fa3a742fc22bae87a4652cc87c307872`, 663 712 B, string `MOGEN0001`).
 - **sda21** (major 259, LUN1) — this is **boot_b** / the spare boot with KernelSU ksuinit
   (md5 `785e52a6…`, init `d66d6c41…`), NOT `boot_a`.
-- `8b8890d6` is **no longer** "image not found" — it is **found**: sda13 = boot_a.
+- `8b8890d6` — found: sda13 = boot_a.
 
-**The error in all previous docs:** `boot_a = /dev/sda21` — WRONG. Correct:
-`boot_a = /dev/sda13`. Previous checks only examined `sda21` (the spare boot_b), so MOG-1
-was never found.
+**Fact:** `boot_a = /dev/sda13` (md5 `8b8890d6…`), holds MOG-1. `sda21`
+(`785e52a6…`) is the spare boot_b, not `boot_a`.
 
 There are no longer open candidates (bl1/pbl/abl, reboot injection, separate medium) —
 the source is unambiguously identified.

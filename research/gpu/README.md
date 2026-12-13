@@ -81,8 +81,6 @@ STAGE_REPORT.md  gpu-recon/
 | Файл | Что |
 |---|---|
 | `GPU-CHAIN.md` | точная цепочка отказа и команды сборки (07.12.2026) |
-| `mali-chain.drawio` / `mali-chain-ru.drawio` | схема для draw.io (EN / RU) |
-| `mali-chain.png` / `mali-chain-ru.png` | те же схемы картинкой (RU — 3840×2160) |
 | `Module.symvers.device` | таблица CRC со стоковых `.ko` с устройства (3239 символов) |
 | `09-GPU.md` | **устаревший** документ от 27.11.2026, содержит ошибки |
 | `09-GPU-REVIEW.md` | разбор: что в 09 правда, что ложь |

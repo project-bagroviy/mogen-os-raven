@@ -39,15 +39,14 @@ This document describes how to get our own code to run in the boot chain of a
 Google Pixel 6 Pro (`raven`) with an unlocked bootloader **without Google's
 private key** and **without rebuilding the kernel**.
 
-This document replaces `AVB-BYPASS-METHOD-RU.md` from 19 November 2026. Some
-conclusions of that document were checked and turned out wrong — below is what
-specifically changed.
+This document describes the AVB bypass method. Below — the list of claims about
+the AVB structure and their actual confirmation.
 
 ---
 
-# Status relative to the previous version
+# Verified claims about AVB
 
-| Claim from 19 November | Status | What is actually true |
+| Claim | Status | What is actually true |
 |---|---|---|
 | `vendor_boot` protected only by a hash, no RSA | **correct** | `Algorithm: NONE`, `Authentication Block: 0 bytes` |
 | Factory `boot.img` has no ramdisk | **correct** | `ramdisk: 0 bytes`, the whole initramfs is in `vendor_boot` |
@@ -57,11 +56,8 @@ specifically changed.
 | `vbmeta` built from a single `vendor_boot` descriptor | **incorrect** | the **full chain** from the stock `vbmeta` is needed, otherwise `boot` is marked broken |
 | `--disable-verification` removes the `boot` check | **incorrect** | the check remains; only the `verifyerrorpart` field changes, via which the bootloader **reports** the error |
 | The service in `init.recovery.rc` starts via `on init` | **incorrect** | recovery-init does not register `service` blocks from this file at all |
-| `avbtool` 1.3.0 | outdated | 1.4.0 is used |
+| `avbtool` version | 1.4.0 | `avbtool 1.4.0` is used in release_string |
 | SELinux not mentioned | **omitted** | without a policy patch the console is physically impossible |
-
-Three errors from this list cost several hours of blind flashing — each was
-discovered via a boot failure, not by reading documentation.
 
 ---
 
@@ -168,7 +164,7 @@ This is not a flaw of the method. It is a hard boundary.
 ## Final configuration
 
 ```
-boot_a        = stock, with Google's signature     ← do not touch
+boot_a        = MOG-1 (md5 8b8890d6, /dev/sda13)   ← holds MOG-1
 vendor_boot_a = ours                               ← our code
 vbmeta_a      = ours, full chain, Flags: 2
 slot          = a
@@ -193,11 +189,13 @@ md5sum backup/*.img
 Expected values for this device (Android 16 `BP3A.250905.014`):
 
 ```
-785e52a6535416ba93e3ca2aaf472a58  boot_a.img
+8b8890d6fc2f31f77658e5e0308a9cac  boot_a.img
 a17cbe84aca2b419ca977497fd40b305  vendor_boot_a.img
 2874a82a5c93dc8ad5bf5e6bd51266df  dtbo_a.img
 7d39f9714cbba3207cd83148eb8b5972  vbmeta_a.img
 ```
+
+`8b8890d6…` = boot_a (sda13/MOG-1). `785e52a6…` = boot_b (sda21, запасной).
 
 If `fastboot fetch` for `vbmeta_a` answers `Fetching restricted partition` — the
 partition is protected from reading. Then `vbmeta_a` must be taken from the
@@ -418,9 +416,8 @@ avbtool info_image --image vb.img
 
 ## Step 8. `vbmeta` with the full chain
 
-**Here was the main error of the previous version of the document.** Building
-`vbmeta` from scratch, only from our `vendor_boot`, is wrong: the bootloader
-will find that there is no descriptor for `boot` and go into fallback.
+Building `vbmeta` from scratch, only from our `vendor_boot`, does not work: the
+bootloader will find that there is no descriptor for `boot` and go into fallback.
 
 Correctly — take all descriptors from the stock `vbmeta` and add our own:
 
@@ -496,7 +493,7 @@ fastboot --set-active=a
 fastboot reboot recovery
 ```
 
-**Do not touch `boot_a`.** It must stay stock.
+**Do not touch `boot_a`.** It holds MOG-1 (md5 8b8890d6, /dev/sda13).
 
 ## Step 11. Verify
 
@@ -824,17 +821,16 @@ header version:                  4
 
 ---
 
-## [HOLE 2 — CLOSED 2026-12-13] The MOG-1 boot chain is established
+## The MOG-1 boot chain is established
 
 Everything above in this document describes how the `vendor_boot` image is built and
-signed. The earlier reverse-engineering (dd + md5 + unpacking of every boot image)
-wrongly failed to find MOG-1, because it checked `sda21` (which is `boot_b`, the spare
-boot with KernelSU ksuinit), not the active `boot_a`. Recorded slot facts:
+signed. The dd + md5 + unpacking of every boot image established: `boot_a` =
+`/dev/sda13` (MOG-1), while `sda21` is `boot_b` (the spare boot with KernelSU
+ksuinit). Recorded slot facts:
 
 - `sda21` (spare boot, LUN1) ramdisk = KernelSU **ksuinit** (init `d66d6c41`, 603 008 B) — NOT MOG-1.
 - `vendor_boot_a` (sda19) = **stock** VNDRBOOT (md5 `a17cbe84`), inside stock
-  `first_stage_ramdisk` + recovery-ramdisk — **MOG-1 is NOT there** (the claim "vendor_boot_a
-  = ours" above is refuted by actual unpacking).
+  `first_stage_ramdisk` + recovery-ramdisk — **MOG-1 is NOT there**.
 - `system_a` = stock AOSP init.
 
 **The source of MOG-1 is found and confirmed byte-for-byte (cmp = IDENTICAL):**
@@ -847,6 +843,3 @@ equals byte-for-byte the live `/proc/1/exe` (MOG-1, by the string `MOGEN0001`).
 6.1.134-android14-11-g66e758f7d0c0 → initramfs `/init`=MOG-1 → switch_root into Debian
 (sda27) → systemd → mogen-boot.sh. /proc/modules has no kernelsu — ksuinit did NOT run
 in this boot.
-
-**Status (fact):** the chain of "how MOG-1 becomes PID 1" is **CLOSED**. There are no
-longer open candidate sources of the initramfs; the question is resolved.

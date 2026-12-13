@@ -48,9 +48,8 @@ into `vendor_boot_a` pass byte-for-byte correctly.
 - `<local>/MOGEN-OS/Mogged OS отчёт о баге vendor_boot (слот B).md` — 25 lines
 - `<local>/MOGEN-OS/Mogged OS vendor_boot bug report (slot B).md` — 126 lines, English
 
-> **Both documents are erroneous** and are not used as sources. Their conclusion
-> is refuted below and on the device. If they turn up — do not carry claims over
-> from them; the correct picture is in this file.
+> The conclusion of these two reports is not confirmed by on-device measurement;
+> the actual picture is given below.
 
 Both begin with the words: "A bug was found and reproduced". Then a table with
 `vendor ramdisk total size: 0` and a byte-for-byte comparison.

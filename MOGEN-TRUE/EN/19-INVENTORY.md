@@ -47,9 +47,9 @@ libdisplay-info 0.2.0, libwayland-* (client/server/cursor/egl).
 | patch_dispatch.py | unconditional libinput_dispatch | [ok] |
 | patch_osk.py | OSK g_return_if_fail→return in phosh osk-manager.c | [ok] |
 | patch_gdk.py/.init/.fixdisplay | GDK_BACKEND wayland in phosh main.c | [ok] (final: fixdisplay) |
-| patch_kblog.py | diagnostic log seat_add_keyboard | ℹ️ can be removed |
-| patch_km/.km2 | diagnostic log keymap | ℹ️ can be removed |
-| patch_setkb.py | diagnostic log after set_keyboard | ℹ️ can be removed |
+| patch_kblog.py | diagnostic log seat_add_keyboard | [i] can be removed |
+| patch_km/.km2 | diagnostic log keymap | [i] can be removed |
+| patch_setkb.py | diagnostic log after set_keyboard | [i] can be removed |
 
 ## 5. MY UTILITY TOOLING (on the device, /root/*)
 
@@ -92,7 +92,7 @@ wlr-randr --output DSI-1 --mode 1080x2340@120Hz
   `gdk_seat_get_keyboard: GDK_IS_SEAT(seat) failed`. The cause — the GDK3-wayland
   limit without a logind session (see 18-plan-*.md §6). This is NOT a bug in our
   phoc/phosh — the wire protocol is correct (verified with a test client).
-- ℹ️ Diagnostic `g_warning("MOGEN-B:...")` can be cleaned up (cosmetic).
+- [i] Diagnostic `g_warning("MOGEN-B:...")` can be cleaned up (cosmetic).
 
 ## 9. RECOVERED TERMINAL SOURCE (closing the "lost term_v8.c" gap)
 

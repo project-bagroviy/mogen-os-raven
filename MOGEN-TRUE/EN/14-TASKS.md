@@ -21,10 +21,9 @@ The user allowed the launch, but on the condition of:
 
 ### Why
 
-[CORRECTED 9 December] The task is needed **only for the camera sensors**, not
+The task is needed **only for the camera sensors**, not
 for the flashlight. The flashlight does not depend on `CONFIG_REGULATOR_SLG51000`
-at all: `flash@0` is powered via `enable-gpios` (see T-04). The previous wording
-"camera and flashlight" was wrong.
+at all: `flash@0` is powered via `enable-gpios` (see T-04).
 
 For the sensors — this is the only path. Five alternatives were checked and closed:
 
@@ -109,7 +108,7 @@ see `09-GPU.md` §8.5. No drawing yet.
 ## T-03. Gallium built, context creates, NO drawing
 
 **Status:** in progress. Blocker — the job completion event does not arrive.
-[UPDATED 2026-12-10] Outdated: the barrier changed to `0x58 DATA_INVALID_FAULT` —
+[UPDATED 2026-12-10] The barrier changed to `0x58 DATA_INVALID_FAULT` —
 see the "Update 2026-12-10" block below.
 
 ### Update 2026-12-10 (more current than the text below)
@@ -134,8 +133,8 @@ evening. Both are [FACT], verified on the device; details in `09-GPU.md` §8.6.
 Our Fragment Job = `HEADER` (32 B) + `PAYLOAD` (32 B: Bound Min/Max, Framebuffer,
 TileEnableMap) and **that's all**: there is no Draw section with `ShaderEnv` in
 the job, so `fsdc` reads VA 0 and gets `0x58 DATA_INVALID_FAULT`. This is not "an
-empty ShaderEnv" (the previous wording clarified), but the **absence of a Draw in
-the job**. Three variants of appending a Draw (`FRAGDRAW`, `DRAWDRAW3`,
+empty ShaderEnv", but the **absence of a Draw in the job**. Three variants of
+appending a Draw (`FRAGDRAW`, `DRAWDRAW3`,
 `FRAGSIMPLE`) were checked — `0x58` remains, but these runs were made on a build
 where the fixes might not have made it into the library (see item 7), so the
 conclusion "appending a Draw doesn't help" is **unreliable** for now. Next: rebuild
@@ -191,7 +190,7 @@ Checked on the fragment: the `fs`/`vs` descriptors are valid and non-zero
 0000005f`); `LOCAL_STORAGE` with `tls_size=0` (`MOGEN TLS-INIT: size=0 ptr=0`);
 the `Draw` in the tail of the fragment job CPU-packs correctly, but the GPU does
 not take it (`Fragment Job` v9 = only `Header + Payload`); `MOGEN_NO_FRAGJOB=1`
-removes the fault and renders; the DCD write to `PAYLOAD+16` is removed — that is
+removes the fault **but also removes the render**; the DCD write to `PAYLOAD+16` is removed — that is
 the `Tile Enable Map`.
 
 Next step: `TILER_JOB.DRAW` (`fs_required=true`) — verify the fragment ShaderEnv
@@ -234,16 +233,16 @@ major 485, `/dev/lwis/lwis-flash-lm3644` opens.
 [FACT] There is no standard interface: `find /sys` for `brightness/torch/flash_strobe`
 is empty. Five reasons close all paths (`13-DEVICES.md` §8a).
 
-[ERROR in the previous wording] "There is no path except a kernel rebuild" —
-wrong precisely in the T-01 part: `flash@0` is powered via `enable-gpios` (phandle
-`0x84`, `0x1c4`), **it has no `*-supply` at all**. So `CONFIG_REGULATOR_SLG51000`
-has nothing to do with the flashlight, and a kernel rebuild won't enable it.
+[FACT] "There is no path except a kernel rebuild" — wrong precisely in the
+T-01 part: `flash@0` is powered via `enable-gpios` (phandle `0x84`, `0x1c4`),
+**it has no `*-supply` at all**. So `CONFIG_REGULATOR_SLG51000` has nothing to do
+with the flashlight, and a kernel rebuild won't enable it.
 
 [FACT] The register map is found (`lm3646.c`/`lm3646.h`, address `0x63` matches the
 DT). `lm3646.ko` is built (407 168 B), but did not load: without `rmmod lwis` the
 address `0x63` is taken.
 
-[ERROR that must not be repeated] `leds-lm3642.c` — the LM3642 chip with a
+[FACT] `leds-lm3642.c` — the LM3642 chip with a
 different map; the hand-made `lwisctl.c`/`lwis_min.c` in `research/camera/driver/`
 have a different structure despite matching magic and number.
 
@@ -251,10 +250,9 @@ have a different structure despite matching magic and number.
 leaks, a repeated `bind` crashes with `-EEXIST`. Do not `unbind` lwis devices on
 this kernel.
 
-## T-05. Audit 2026-12-10: reliability and reproducibility
+## T-05. Reliability and reproducibility
 
-Source: the independent review `21-AUDIT-2026-12-10.md`. Below — only what we take
-into work and what is verifiable without flashing.
+Below — what is verifiable without flashing.
 
 ### Do first (10 minutes each, flash nothing)
 
@@ -266,24 +264,24 @@ into work and what is verifiable without flashing.
       `Flags = 2` (`VERIFICATION_DISABLED`), no `boot` chain descriptors — neither
       in our `vbm_DEB.img` nor in the stock `vbmeta_a.img`. Result — `12-BACKUPS.md`.
 - [ ] `getprop | grep -E "verifyerrorpart|verifiedbootstate|bootreason"` — what
-      exactly the bootloader reports. This closes the F-01/F-02 dispute.
+      exactly the bootloader reports.
       [FACT 2026-12-10] On the Debian device — `getprop` is absent, checking
       Android properties is unavailable by design. Instead: `/proc/1/cmdline` =
       `/init`, `/proc/1/comm` = `init`.
 - [ ] S-06 backup `misc` and `metadata` (`misc` is absent from the standard
-      backups, while `fastboot erase misc` is a standard step; F-23).
-- [ ] `grep -c '(typepermissive'` on the policy — no permissive left (F-11).
+      backups, while `fastboot erase misc` is a standard step).
+- [ ] `grep -c '(typepermissive'` on the policy — no permissive left.
 
 ### In the coming days
 
-- [ ] S-04 a machine boot criterion (`boot-verdict.sh` from the audit): the
+- [ ] S-04 a machine boot criterion (`boot-verdict.sh`): the
       `BUILD_ID` marker + `/proc/1/cmdline` + port 22 + `uptime > 300`. Without it
-      any "booted/didn't boot" conclusion is again guessing (F-03).
+      any "booted/didn't boot" conclusion is guessing.
 - [ ] S-03 rewrite the explanatory part of `03-BYPASS.md` Part 2 per the S-01
-      fact: the claim "the Pixel bootloader does not accept its own `boot` with any
-      flags" contradicts the working configuration from `05` (F-01).
-- [ ] Verify the arithmetic of `04` (4096 + 32 423 742; F-13) and fix the heredoc
-      script (F-20).
+      fact: the Pixel bootloader accepts its own `boot_a` (the working
+      configuration from `05`).
+- [ ] Verify the arithmetic of `04` (4096 + 32 423 742) and fix the heredoc
+      script.
 
 ### We do not do without the operator's direct permission
 

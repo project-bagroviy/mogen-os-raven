@@ -294,10 +294,9 @@ first-stage init. A static `aarch64` binary with zero external dependencies.
 > (64 MB, major 8, LUN0) — an "ANDROID!" header v4 boot image, md5
 > `8b8890d6fc2f31f77658e5e0308a9cac`. Inside there is an LZ4-compressed initramfs
 > at offset `0xFC8000`; the unpacked init equals byte-for-byte the live
-> `/proc/1/exe` (MOG-1, `fa3a742f…`). The previous record "MOG-1 not from
-> `boot_a`" is wrong: `sda21` (which is `boot_b` / the spare boot with KernelSU
-> ksuinit, md5 `785e52a6…`) was checked, not the active `sda13`. The source is
-> recovered and confirmed (cmp = IDENTICAL). Details — `12-BACKUPS.md`, the
+> `/proc/1/exe` (MOG-1, `fa3a742f…`). `sda21` is `boot_b` / the spare boot with
+> KernelSU ksuinit (md5 `785e52a6…`), not the active `sda13`. The source is
+> confirmed (cmp = IDENTICAL). Details — `12-BACKUPS.md`, the
 > closing "CHAIN CLOSED" section.
 
 > **Important.** Previously there was a different init — `init.c` at 1964 lines
@@ -343,13 +342,11 @@ used in the current configuration.
 
 ## How MOG-1 gets into boot
 
-> [!] **IMPORTANT (historical note):** What follows is the **theoretical scheme**
-> ("`/init` from `boot.img`") and "What exactly is flashed", as originally
-> designed. The actual partition check established the source of MOG-1:
-> **`boot_a` = `/dev/sda13`** (md5 `8b8890d6…`), LZ4 initramfs at `0xFC8000`,
-> init byte-for-byte equal to the live `/proc/1/exe`. The previous record
-> "MOG-1 is NOT in `boot_a`" was an error (`sda21` = `boot_b`, the spare, was
-> checked). Details — `12-BACKUPS.md`.
+> [!] **IMPORTANT:** What follows is the **boot scheme** ("`/init` from
+> `boot.img`") and "What exactly is flashed". The partition check established
+> the source of MOG-1: **`boot_a` = `/dev/sda13`** (md5 `8b8890d6…`), LZ4
+> initramfs at `0xFC8000`, init byte-for-byte equal to the live `/proc/1/exe`.
+> `sda21` = `boot_b`, the spare. Details — `12-BACKUPS.md`.
 
 The kernel runs `/init` from the `boot.img` ramdisk. It is the very first process
 in userspace — PID 1. We replace this file with our binary, rebuild `boot.img`
@@ -364,7 +361,7 @@ for an unlocked device. `verifiedbootstate = orange`, `flash.locked = 0`.
 
 The key requirement is the AVB signature. Without `avbtool add_hash_footer` the
 bootloader rejects the image within a fraction of a second and returns to
-fastboot. This is exactly what was long mistaken for "init crashed" or "the
+fastboot — the same symptom that otherwise looks like "init crashed" or "the
 platform won't let it".
 
 Then MOG-1 does:

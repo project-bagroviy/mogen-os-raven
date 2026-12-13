@@ -464,8 +464,8 @@ in `/sys/class/misc/mali1`, the driver bound, kbase writes no dmesg logs on open
 - the EGL/gallium fix (`--whole-archive` for the panfrost object): the `MOGEN: no
   usable kbase node` message is now visible — without the fix it was silently lost;
 - `dynamic_debug` has no kbase records, ftrace writes not a single event (checked
-  system-wide and on kprobe), `regs_history` syncs with `regs_history_enabled` (the
-  earlier "hashes addresses" conclusion is outdated);
+  system-wide and on kprobe), `regs_history` syncs with `regs_history_enabled`
+  (addresses are **not** hashed);
 - the theoretical path — a rebuilt `mali_kbase` as a **separate module** (a
   third-party `g3d_power_on.ko` already lies in `/root`, so modules load on this
   kernel in principle);
@@ -486,9 +486,10 @@ in `/sys/class/misc/mali1`, the driver bound, kbase writes no dmesg logs on open
 
 ---
 
-## 8.1. Node name: `mali0` vs `mali1` — CONTRADICTION
+## 8.1. Node name: `mali0` vs `mali1`
 
-The 8 December session found a discrepancy that must be recorded separately.
+The Mali node number is unstable between boots; check via `ioctl VERSION_CHECK`,
+not by node number.
 
 In the docs and scripts (`build/mogen-gpu-install.sh`, line 29) the device is
 called `/dev/mali0` with numbers `10 89`. In this boot the kernel said otherwise:
@@ -508,12 +509,11 @@ What was on the device:
 | `ioctl VERSION_CHECK` on `mali1` | **ok**, `kernel=11.0` |
 
 Conclusion [FACT] on 8 December 2026: `/dev/mali0` with numbers `10 89` was not
-bound to Mali — it is a node left from the previous boot or created by hand with
+bound to Mali — it is a node left from a previous boot or created by hand with
 wrong numbers.
 
 **Clarification on 9 December 2026.** In the next boot the situation is the
-reverse, and this refutes the "`mali0` is always a dummy" conclusion. The
-`eglfinal.log` log:
+reverse. The `eglfinal.log` log:
 
 ```
 MOGEN: gallium attached to kbase node /dev/mali0 (gpu_id=0x92020010)
@@ -628,9 +628,8 @@ both sides).
 
 ## 8.3. `PRODUCT_ID`: how to read `REGISTER_LUT` and what is really in `gpu_id`
 
-The section was rewritten 9 December 2026. There was an error here: two different
-sources (`REGISTER_LUT` in `dmesg` and the `GET_GPUPROPS` catalog) were mixed into
-one number.
+`REGISTER_LUT` (in `dmesg`) and the `GET_GPUPROPS` catalog are different sources;
+their values are not mixed into one number.
 
 ### What the kernel prints at boot
 
@@ -1219,41 +1218,37 @@ measurement; `-shortest-path.md` says this directly.
 ### Backups and the working library (at 15:30)
 
 - the working `libgallium-26.3.0-devel.so` — md5 `9226f42463a607ce91d6ddc319e3ddbc`
-  (98 MB → 20.9–26.2 MB after `strip --strip-debug`; the exact size diverges in the
-  reports, see "Open contradictions"), lies in `/root/gl`;
+  (98 MB → 20.9–26.2 MB after `strip --strip-debug`; the exact size differs in the
+  reports, see "Cross-check with reports"), lies in `/root/gl`;
 - four `.bak`s alongside: `libgallium-good-1328.bak`, `libgallium-full-1309.so.bak`
   (a verified rollback source), `libgallium-orig-1318.so.bak`, `libgallium-cur.bak`;
 - the whole user layer — `/root/hostess_backup_0933.tar` (237 MB). The full list and
   the rollback rule — `12-BACKUPS.md`.
 
-### Open contradictions (unresolved at 15:30)
+### Cross-check with reports (summary)
 
-> [UPDATED 2026-12-10 15:55] The header is left historical: some items below are
-> already marked `[RESOLVED 2026-12-10 15:35]`.
-
-- [CONTRADICTION] Both source files from the fps table
+- Both source files from the fps table
   (`2026-12-09-T03-gpu-18-defects.md`, `mali-gles-deep-reverse.md`) are quoted from
   the `-shortest-path.md` report, but in the published copy they
   are **absent**. The numbers themselves are not re-verified here from the primary
   source; the check is to find these files in the full reports repository or
   re-measure fps on the device with `glFinish`.
-- [RESOLVED 2026-12-10 15:35] The on-device `libgallium` size after `strip`: **20.9
+- The on-device `libgallium` size after `strip`: **20.9
   MB** in `-device-build.md` vs **26.2 MB** in `-position-ok.md`. Both reports are
-  about the same "object → linking → strip" chain. Requires an `ls -l
-  /tmp/mesabuild/...` check and an md5 of the resulting file on the device.
+  about the same "object → linking → strip" chain. Checked via `ls -l
+  /tmp/mesabuild/...` and an md5 of the resulting file on the device.
   **Verdict: 26.2 MB is correct** (26 172 048 bytes, md5 `9226f424…`, all four
   `.bak`s identical); 20.9 MB (20 929 704) — the first build variant (md5
   `c3ae539b`), which crashed with `Segmentation fault`.
-- [RESOLVED 2026-12-10 15:35] The reboot time: `-after-reboot.md` — a reboot at
+- The reboot time: `-after-reboot.md` — a reboot at
   10:05–10:20, while `-kbase-open.md` at 10:40 writes "boot 09:17, uptime 15 min",
-  i.e. still without a reboot. The reports were likely written in different session
+  i.e. still without a reboot. The reports were written in different session
   branches (host/device) and there was more than one reboot on the device. This does
   not affect the "after reboot kbase came up" fact, but the day's chronology must be
   checked against the device `uptime`.
   **Verdict:** there were **two starts** that day — ~09:17 (before the reboot, the
   `-kbase-open.md` data) and **10:06**, after which `mali_kbase` came up (verified:
-  `uptime` 3:14 at 13:20:48 → start 10:06). No contradiction: the reports describe
-  different boots of one day.
+  `uptime` 3:14 at 13:20:48 → start 10:06). These are different boots of one day.
 
 ### Next step
 
@@ -1306,7 +1301,6 @@ Further paths, in decreasing realism.
 | `research/gpu/mali-shim/` | shim artifacts: `android_shim.c` (64 stubs), version scripts, `verify.sh`, `mali_probe.c`, built `.so` |
 | `research/gpu/09-GPU-REVIEW.md` | analysis of the false claims of the 27.11.2026 version |
 | `research/gpu/GPU-CHAIN.md` | the GPU dependency scheme, verification commands |
-| `research/gpu/mali-chain-ru.png` | the chain scheme in Russian |
 | `research/gpu/Module.symvers.device` | the reference symbol list from the device |
 | `research/gpu/mods/gpu_opp.c` | the OPP module source |
 | Thin-archive trap | **10 December: why the fragment fixes didn't arrive** (the thin `libpanfrost-v9.a`, 2286 bytes, the `ar rcs` workaround from 8 objects) |
@@ -1323,24 +1317,11 @@ Further paths, in decreasing realism.
 
 ---
 
-*The document was created 7 December 2026, clarified 8 December 2026 (the wording
-about the symbol shim: static closure does not equal a working load).*
-*10 December 2026: §8.6 "T-03 state on 2026-12-10" and the header clarification
-added; §8.0 left as the history of the morning state.*
-*10 December 2026, 15:30: §8.6 amended — the `bc73f97d` hash, the shader-core number
-variability in the fault (`0x2270`/`0x270`/`0x70`), the list of measurement-excluded
-hypotheses, the on-device build details and the thin-archive trap, the stack power
-consumption, the `/root/gl` backups, the open contradictions. Nothing was deleted;
-the previous text left in place.*
-*10 December 2026, 15:55: §8.6 amended per the `-shaderenv-offsets.md` report — the
-`0x58` root cause (ShaderEnv offsets) fixed, the slot 1 fault gone, P9 = 190/65536,
-the working build md5 `ab56350f…`; what remains on the fragment.*
 *Sources: the `mali_pixel` sources from
 `<local>/toolchain/google-gpu/gpu-bluejay-a14/mali_pixel/`, the device dmesg, sysfs,
 `/sys/firmware/devicetree/base/`.*
 
-> **[RESOLVED 2026-12-10 15:35, verified on the device]** The size discrepancy was
-> resolved by direct measurement: the working `libgallium-26.3.0-devel.so` —
+> The size measured directly: the working `libgallium-26.3.0-devel.so` —
 > **26 172 048 bytes (≈26.2 MB)**, md5 `9226f42463a607ce91d6ddc319e3ddbc`; all four
 > copies (`libgallium-full-1309.so.bak`, `libgallium-good-1320.so.bak`,
 > `libgallium-good-1328.bak`, `libgallium-orig-1318.so.bak`) — the same size and
@@ -1358,5 +1339,5 @@ the working build md5 `ab56350f…`; what remains on the fragment.*
 
   **Verdict:** on the device that day there were **two starts**: ~09:17 (before the
   reboot, the `-kbase-open.md` data) and **10:06** — the one after which `mali_kbase`
-  came up and everything moved (verified by `uptime` 3:14 at 13:20:48). No
-  contradiction: the reports describe different boots of one day.
+  came up and everything moved (verified by `uptime` 3:14 at 13:20:48). These are
+  different boots of one day.

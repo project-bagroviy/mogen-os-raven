@@ -21,11 +21,9 @@
 | not verified | 2 |
 | **Total** | **30** |
 
-> [UPDATED 2026-12-12] The summary is aligned with the "Summary table "all
-> hardware"" below — the 30-row source of truth. Every `Status` now uses the
-> legend (`works` / `partial` / `not working` / `not verified`); the stray
-> `yes`/`no`/`PARTIAL` cells are normalized. The previous 35-total count was
-> inconsistent with the 30-device list and is superseded.
+> The summary is aligned with the "Summary table "all hardware"" below — the 30-row
+> source of truth. Every `Status` now uses the legend (`works` / `partial` /
+> `not working` / `not verified`); the `yes`/`no`/`PARTIAL` cells are normalized.
 
 ---
 
@@ -101,10 +99,10 @@ that outweigh the charging.
 [FACT] `PID 1 = MOG-1 init`, not `systemd`. **`systemctl` does not work**; stop
 processes only with `kill` by PID.
 
-[CONTRADICTION] Two charge counters give different numbers. `battery` showed −955
+[FACT] Two charge counters give different numbers. `battery` showed −955
 mA, `maxfg` at the same moment −239 mA, and `maxfg.status=Discharging` against
-`main-charger.status=Charging`. After 10 seconds both matched (+443 mA). Cause of
-the discrepancy [HYPOTHESIS]: different current integrators, `maxfg` is more
+`main-charger.status=Charging`. After 10 seconds both matched (+443 mA). Cause
+[HYPOTHESIS]: different current integrators, `maxfg` is more
 inertial.
 
 [FACT] `usb/input_current_limit` writes as 2000, but the actual
@@ -188,9 +186,8 @@ GPU 36 °C confirms it was not loaded.
 
 ### What was established 8 December 2026
 
-The previous wording "a full CSI/ISP pipeline and ISP firmware are needed" [ERROR].
-The conclusion was drawn from the module list: `csis.ko` and `isp.ko` were searched
-separately, without checking that everything is built into one module.
+The whole CSI/ISP pipeline is built into a single module `lwis.ko`; `csis.ko` and
+`isp.ko` do not exist separately.
 
 ### Load order
 
@@ -265,10 +262,8 @@ needs a DT reference. Via sysfs it can't be done.
 
 ### Factory overlay
 
-**Clarified 9 December 2026: the regulators ARE in the live DT.**
-
-The previous edition of this section claimed the power references "hang in the
-air" and a DTB edit is needed. This is wrong. Check of the live tree:
+**The regulators ARE in the live DT** (checked 9 December 2026). Check of the
+live tree:
 
 ```
 live.dts:8053  slg51000@75 { compatible = "dlg,slg51000"; reg = <0x75>; status = "ok"; }

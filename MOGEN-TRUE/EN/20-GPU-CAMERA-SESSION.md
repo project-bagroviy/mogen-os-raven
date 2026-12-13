@@ -66,11 +66,9 @@ in `P4` it was proven that `CPU VA == GPU VA`.
 
 ### The PRODUCT_ID mismatch
 
-> **[CORRECTED 9 December, later.]** The text below was written before the
-> `GET_GPUPROPS` catalog was fully parsed. `0x090200` is a `REGISTER_LUT` record
-> from `dmesg`, NOT `PRODUCT_ID` in Mesa's sense. The real value: `RAW_GPU_ID =
-> 0x92020010`, from it `PAN_PROD_ID(9,2,2) = 0x090202`. The current analysis —
-> `09-GPU.md` §8.3. The section is preserved as the history of the reasoning.
+> `0x090200` is a `REGISTER_LUT` record from `dmesg`, NOT `PRODUCT_ID` in Mesa's
+> sense. The real value: `RAW_GPU_ID = 0x92020010`, from it
+> `PAN_PROD_ID(9,2,2) = 0x090202`. The current analysis — `09-GPU.md` §8.3.
 
 The kernel reports `0x090200`:
 
@@ -209,8 +207,8 @@ The references resolve to **existing nodes** `slg51000@75` (`live.dts:8053`,
 `compatible = "dlg,slg51000"`, `status = "ok"`, inside 8 regulators `ldo1..ldo7`
 and `ldo_dummy`). The live tree is correct, no DTB edit is needed.
 
-The wording "overlay offset `0x2ef`" is also wrong: the recount `0x3e + 0x2ee =
-0x32c` gives a fact, while `0x2ef` gives `0x32d`.
+The overlay offset: the recount `0x3e + 0x2ee = 0x32c` gives the fact, while
+`0x2ef` gives `0x32d`.
 
 The real reason the sensor gets no power is the absence of the regulator driver in
 the kernel (`# CONFIG_REGULATOR_SLG51000 is not set`), not a broken tree. The driver

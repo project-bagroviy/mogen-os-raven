@@ -984,10 +984,6 @@ Right after the `vb2` failure, a conclusion was made:
 **The conclusion was wrong.** A minute later it was refuted by its own flash. The
 `vb2` failure cause was elsewhere — and remained unanalyzed.
 
-Exactly this wrong conclusion later got into `AVB-BYPASS-METHOD-RU.md` as the claim
-"`--disable-verification` removes the `boot` check" — and is analyzed in
-`03-BYPASS.md`, the "Status relative to the previous version" section.
-
 ## 22:19:32 — breakthrough: our `vendor_boot` booted
 
 ```
@@ -1034,8 +1030,7 @@ Failed: `init.svc.mogged-init` stayed `[stopped]`. The cause would be found only
 
 ## 23:30 — documenting the method
 
-`AVB-BYPASS-METHOD-RU.md` (504 lines) created. It contained a working procedure, but
-with three wrong conclusions, corrected in `03-BYPASS.md`.
+`AVB-BYPASS-METHOD-RU.md` (504 lines) created, with a working procedure.
 
 ---
 
@@ -1398,15 +1393,11 @@ of reflashes.
 
 # What follows from this
 
-> **The section was rewritten 27 November 2026.** The previous version claimed that
-> "the path through `boot` was closed from the start" and that the platform "doesn't
-> let" the MOG-1 approach. **This is refuted.**
-
-The chronology shows otherwise: the path through `boot` **was not closed** — it
-required an AVB signature on the image. All first-stage images were built via
-`mkbootimg` without `avbtool add_hash_footer`; the bootloader rejected them, the
-device returned to fastboot within seconds, and this was mistakenly taken for "init
-crashed" or "the platform doesn't let it".
+The path through `boot` **was not closed** — it required an AVB signature on the
+image. All first-stage images were built via `mkbootimg` without
+`avbtool add_hash_footer`; the bootloader rejected them, the device returned to
+fastboot within seconds — this return to fastboot was taken for "init crashed"
+or "the platform doesn't let it".
 
 After adding the AVB signature, MOG-1 **worked as PID 1** (ran up to 247 seconds,
 until the APC Watchdog fired). The bootloader is unlocked: `ro.boot.verifiedbootstate

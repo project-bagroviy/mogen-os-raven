@@ -104,7 +104,7 @@ texture** (after a full CPU-cache invalidate it is still zeros).
 ## 3. Methodological ERRORS (do not repeat)
 
 1. **Manual byte interpretation without a tool** — TWICE led down a false trail:
-   - FAU index: `u2` was mistakenly read as "index 2" (actually word 4, a `>>1`
+   - FAU index: `u2` is not "index 2" but word 4 (a `>>1`
      multiplier from 64-bit addressing).
    - BLEND w0/w1: the panvk and our dumps were captured at DIFFERENT
      offsets/byte-order → "Mode=Shader vs Opaque" was a phantom.

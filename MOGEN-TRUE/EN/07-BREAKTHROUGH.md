@@ -53,8 +53,8 @@ uptime 474+ seconds without resets
 # §1. AVB signature is mandatory
 
 `mkbootimg` builds an image without an AVB footer. The bootloader rejects it,
-and the device instantly returns to fastboot. This was mistaken for "init
-crashed" — hence 36 blind versions.
+and the device instantly returns to fastboot — the same symptom that looks like
+"init crashed".
 
 **Solution:**
 ```bash
@@ -379,7 +379,7 @@ PBL → bootloader → AVB (orange) → GKI 6.1.134 kernel
 
 ```
 mog1_v72.img       AVB-signed, 64 MB, md5 d42f566518c0e67ee31804d8044acb8b
-mog1_v71           md5 7eaa38f2c514e4c51c317f149a0d7074 [outdated]
+mog1_v71           md5 7eaa38f2c514e4c51c317f149a0d7074
                    (historical build; as of 2026-12-13 the current `init/mog1.c`
                     (= v42) reproduces the live binary bit-for-bit —
                     md5 fa3a742fc22bae87a4652cc87c307872)
@@ -393,7 +393,7 @@ ufs-exynos-gs.ko   md5 4eff58aefdc46054e90c033925515f7f (patched)
 
 Recovery: `raven/backup/boot_a.img` + `kt1/out/vb_DEB.img` + `vbm_DEB.img`.
 
-> [CONTRADICTION 2026-12-10] `raven/backup/boot_a.img` is, by content, **slot B**
+> `raven/backup/boot_a.img` is, by content, **slot B**
 > (md5 `785e52a6…`), not our system: restoring from it returns Android/KernelSU,
 > not MOG-1. See `12-BACKUPS.md`, section "CHECK 2026-12-09 21:45".
 

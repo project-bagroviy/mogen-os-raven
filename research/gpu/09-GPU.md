@@ -26,9 +26,6 @@ MOGEN-TRUE/RU/09-GPU.md
 |---|---|
 | `09-GPU-REVIEW.md` | разбор ложных утверждений версии документа от 27.11.2026 |
 | `GPU-CHAIN.md` | схема зависимостей GPU и команды проверки |
-| `mali-chain-ru.png` | схема цепочки на русском |
-| `mali-chain.png` | схема цепочки |
-| `mali-chain.drawio`, `mali-chain-ru.drawio` | исходники схем |
 | `Module.symvers.device` | эталонный список символов с устройства, 3239 записей |
 | `mods/` | исходники модулей `gpu_opp.c`, `mali_devices.c` |
 | `stage0/` | сырые данные разведки с устройства |

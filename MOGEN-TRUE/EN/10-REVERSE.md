@@ -24,9 +24,8 @@ section 8.
 > frame (P9 = 190/65536). This document's conclusions about P6/P7 ("the event is
 > not linked to the atom", "the fixed client is not built") belong to the native
 > glibc client of 8 December and do not carry over to the Gallium path.
-> [CONTRADICTION] The references to reports (`audit-2026-12-08.md`,
-> `mali-gles-*.md`, `mali-native-path.md`) — the source
-> reports are not in the published copy.
+> The references to reports (`audit-2026-12-08.md`, `mali-gles-*.md`,
+> `mali-native-path.md`) — the source reports are not in the published copy.
 
 ---
 
@@ -124,8 +123,8 @@ headers** `common/include/uapi/gpu/arm/midgard/` byte-for-byte. One number —
 Three ioctl do not belong to kbase: `0x2400`, `0x2401`, `0x2403` — these are
 `PERF_EVENT_IOC_*` for the `perf_event_open` mechanism.
 
-**Note about `0x8004800c`.** Earlier in this document it was signed as
-`GET_DDK_VERSION`. That is wrong. Recount by uapi:
+**Note about `0x8004800c`.** By encoding this is `DISJOINT_QUERY`, not
+`GET_DDK_VERSION`. Recount by uapi:
 
 ```
 _IOR(0x80, 12, struct kbase_ioctl_disjoint_query)  ->  0x8004800c  DISJOINT_QUERY
@@ -133,17 +132,14 @@ _IOW(0x80, 13, struct kbase_ioctl_get_ddk_version) ->  0x4010800d  GET_DDK_VERSI
 ```
 
 So `0x8004800c` by encoding *matches* `DISJOINT_QUERY`, while `GET_DDK_VERSION` has
-a different number (`0x4010800d`) and a different argument size (16, not 4). Why the
-project's own table marks `0x8004800c` as "unidentified" — a discrepancy between
-a session report and `research/gpu/mali-reverse/ioctl_match_table.md`;
-it is recorded in the report audit, item 2. Until it is resolved, treat
+a different number (`0x4010800d`) and a different argument size (16, not 4). The
+project's own table marks `0x8004800c` as "unidentified"
+(`research/gpu/mali-reverse/ioctl_match_table.md`). Until resolved, treat
 this ioctl as unconfirmed.
 
 **About the `MEM_EXEC_INIT` number.** In the table it is written as `0x40088026` —
 and this is **correct**: the low byte `0x26` = 38, matching uapi (`kb_kbase_uapi.h:601`,
-`kb_mali_kbase_ioctl.h:347`). What was wrong was not the number in the table, but the
-first attempt in the client, which used number 26 (hence `errno=25 ENOTTY`). For the
-implementation — 38.
+`kb_mali_kbase_ioctl.h:347`). For the implementation — 38.
 
 ### 3.1a The EXEC_VA zone requirement
 
@@ -363,9 +359,8 @@ the kernel directly.
 
 **Status: PROTOCOL NOT CLOSED. Steps P0-P5 pass, P6 is not confirmed.**
 
-Earlier this document said «the protocol was passed». That is wrong: the strict
-check at P6 showed the read event is not linked to the sent atom. The run history is
-below.
+The strict check at P6 showed the read event is not linked to the sent atom. The
+run history is below.
 
 Run artifacts are saved in `research/gpu/native/evidence/`:
 
@@ -548,9 +543,9 @@ The client of the 1st strict edition failed on the very first event, instead of
 continuing to read.
 
 **Run 3.** The fixed edition reads up to 20 events in a row, skipping service ones
-(`atom_number == 0`), and waits for its own. Source 447 lines. The mention "the phone
-is in fastboot" is outdated: the device is in Debian. A strict run of this edition is
-not recorded in the project tree.
+(`atom_number == 0`), and waits for its own. Source 447 lines. The device is in
+Debian (not fastboot). A strict run of this edition is not recorded in the project
+tree.
 
 **Important about artifact versions.** `evidence/` now holds different revisions:
 

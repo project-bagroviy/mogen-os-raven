@@ -29,7 +29,6 @@ Two language directories, with identical content (one fact, two languages):
 | `18-PHOSH-LAST-MILE-RISKS.md` | Phosh last-mile risks |
 | `19-INVENTORY.md` | component inventory |
 | `20-GPU-CAMERA-SESSION.md` | the GPU/camera session |
-| `21-AUDIT-2026-12-10.md` | **independent audit 2026-12-10**: review of the `03`–`06` series (AVB, bootloader, PID 1), findings F-01…F-23, appendix A with quick checks |
 | `22-DOCS-README.md` | this index |
 
 ## Session reports
@@ -38,15 +37,6 @@ Working session and worker reports are working material and do not enter the pub
 The results relevant to the public documentation are carried into
 `MOGEN-TRUE/`. The index of all reports (including the T-03 reports for
 2026-12-10) is working material.
-
-## Known discrepancies
-
-| Where | What the discrepancy is | Status |
-|---|---|---|
-| `04-BOOTLOADER-BUG.md` | a `rela.text`-patch described; `07-BREAKTHROUGH.md` §5 says "`.rela.text` to `R_AARCH64_NONE`" | open, being resolved by an md5 check of the result |
-| charter §2 and `12-BACKUPS.md` | the GO-criteria held the md5 of `raven/backup/boot_a.img`, which is actually slot B | **fixed 9 December**: `boot_a` marked as a missing backup, L3 for `boot_a` blocked |
-| charter §2 and `12-BACKUPS.md` | [UPDATED 2026-12-10] the active `boot_a` on the device = stock Google (`785e52a6…`), while the GO-criteria require `8b8890d6…`; `12-BACKUPS.md` claims "`boot_a` must not be changed (per `03-BYPASS`)", the audit F-01 considered this debatable | **F-01 closed 2026-12-10**: `algorithm = 0 (NONE)`, `flags = 2`, no `boot` chain descriptor → signature verification disabled. Still open: where exactly MOG-1 is placed, and L3 for `boot_a` stays forbidden (`12-BACKUPS.md`) |
-| `10-REVERSE.md`, `11-BUILD.md`, `14-TASKS.md` | references to reports not present in the public copy | **open on 2026-12-10**: these reports do not enter the public copy; references are marked `[CONTRADICTION]` in the documents themselves |
 
 ## The main warning for the documentation reader
 
@@ -78,29 +68,6 @@ working build — md5 `ab56350f…` (26 206 720 B), the rollback — `9226f424�
 `09-GPU.md` §8.6.
 
 **Where to look:** `09-GPU.md` §8.6; details are in the T-03 session reports.
-
-## Independent audit 2026-12-10
-
-`21-AUDIT-2026-12-10.md` — an external technical review of the `03`–`06` series
-(AVB, bootloader, PID 1). Key conclusions we take into work:
-
-- **F-01 (critical):** `03-BYPASS.md` declares replacing `boot` impossible, while
-  `05-APPROACHES.md` describes a working system with our own `boot_a`.
-  **[CLOSED 2026-12-10, lifted by the lead]** AVB analysis: `algorithm = 0 (NONE)`,
-  `flags = 2` (`VERIFICATION_DISABLED`), no `boot` chain descriptors.
-  The explanatory part of `03` is wrong (`12-BACKUPS.md`).
-- **F-03 (critical):** "fallback" is used as a failure criterion, but is nowhere
-  defined. A machine boot criterion is needed (S-04, the `boot-verdict.sh` template).
-- **F-04 (critical):** the sources of `MOG-1`, `wdt_disable.c`, the `.ko` patcher,
-  and the policy diff are not in the kit — the project is not reproducible.
-  [outdated, now reproduced]
-- **F-23:** `misc` is not part of the Step 0 backups, although `fastboot erase misc`
-  is a standard step.
-- **S-27:** Wayland on top of the ready DRM/KMS — the cheapest of the remaining steps
-  (KMS and touchscreen already work).
-
-One-minute checks — the audit's Appendix A (the chain descriptor in `vbmeta`,
-`verifyerrorpart`, ramdisk sizes, `typepermissive` in the policy).
 
 > **Where the live journal is.** A historical snapshot up to 2026-12-07 is
 > available locally; the working session journal is kept in

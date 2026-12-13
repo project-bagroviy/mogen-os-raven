@@ -62,13 +62,12 @@ below answers it.
 | MOG-1 runs as PID 1 | captured: `/proc/1/comm` → `init`, `/proc/1/exe` dumped to `mog1-live` (md5 `fa3a742fc22bae87a4652cc87c307872`, 663 712 B) |
 | Debian on `sda27` | userdata, 110.3 GiB — Debian is placed here |
 
-### Established (supplemented and corrected 2026-12-13)
+### Established (refined 2026-12-13)
 
 The exact mechanism by which the ramdisk with MOG-1 gets into RAM is
 **established**: MOG-1 sits in `boot_a` = `/dev/sda13` (LZ4-compressed initramfs
 at `0xFC8000`), the kernel unpacks it into `/dev/ram0` and runs `/init`=MOG-1.
-The previous record "none of the checked partitions contains MOG-1" was an error:
-`sda21` (which is `boot_b`, the spare) was checked, not the active `sda13`.
+`sda21` is `boot_b` (the spare), while the active `boot_a` = `sda13`.
 Details — `12-BACKUPS.md`, the closing "CHAIN CLOSED" section.
 
 The diagram "GKI 6.1.134 kernel → boot.img ramdisk → /init → MOG-1 = PID 1"

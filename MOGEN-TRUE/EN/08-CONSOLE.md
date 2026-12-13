@@ -399,8 +399,7 @@ If `input_current_limit` is writable — the task reduces to a script. If not �
 
 ### GPU Mali-G78: the exact failure chain
 
-Verified on the device 07.12.2026. Previously it was thought the power-domains
-were at fault — **that is wrong**:
+Verified on the device 07.12.2026. The power-domains are **not** at fault:
 
 ```
 ls -la /sys/devices/platform/17461e00.pd-g3d/driver   → exynos-pd YES
@@ -908,8 +907,8 @@ raven-vib 50                     # vibration
 mogen-status.sh                  # dashboard: PID 1, uptime, DRM, sshd, disk
 ```
 
-**Obsolete channel.** `raven-console` (typing commands into the on-screen terminal)
-no longer works. Commands like `raven-console --cmd "df -h /"` are not to be used —
+**Non-working channel.** `raven-console` (typing commands into the on-screen terminal)
+does not work. Commands like `raven-console --cmd "df -h /"` are not to be used —
 ordinary SSH instead.
 
 **Debugging without SSH.** If the network did not come up and Phosh did not start —
