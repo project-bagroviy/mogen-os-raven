@@ -38,6 +38,20 @@ The results relevant to the public documentation are carried into
 `MOGEN-TRUE/`. The index of all reports (including the T-03 reports for
 2026-12-10) is working material.
 
+## Edit discipline (single-commit rule)
+
+Any fact change touching documentation is made in **one commit**, so RU and EN
+never diverge:
+
+- `MOGEN-TRUE/RU/` and `MOGEN-TRUE/EN/` are edited in pairs (one fact, two languages);
+- `BUILD-GUIDE.md` and `README.md`/`README_RU.md` (the "Known limitations" section)
+  are updated in the same commit when the change touches build or the audit trail;
+- `build/modules-load-README.md` and `BOOT-MAP.md` go into the same commit when
+  boot/modules are involved.
+
+The goal is to keep RU/EN from drifting apart again, which had to be repaired
+over several iterations.
+
 ## The main warning for the documentation reader
 
 `MOGEN-TRUE/` describes the state **at the moment of the document's last edit**,

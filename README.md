@@ -10,6 +10,11 @@
 
 **A Bagroviy project. Google Pixel 6 Pro (`raven` / Tensor GS101).**
 
+> **Release:** current frozen tag is [`v1.0-experimental`](../../releases/tag/v1.0-experimental)
+> — a reproducible snapshot (MOG-1 `fa3a742f…`, modules.load `e492ad34…`, terminal
+> recovered and building via `make term`). See `21-DOCS-README.md` for the edit
+> discipline that keeps RU/EN in sync.
+
 > **Status: experimental.** The project is under active development; "it works
 > on my device" does not mean "it is ready for others". Flashing is at your own
 > risk; you may end up with a non-working phone and/or data loss.
