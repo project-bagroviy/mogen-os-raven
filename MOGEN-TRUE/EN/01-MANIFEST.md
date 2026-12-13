@@ -2,6 +2,12 @@
 
 ### Project Bagroviy. Pixel 6 Pro
 
+> **Classification:** documentation follows the industry scheme for
+> information-security reports — OWASP ASVS 4.0 baseline, CVSS 3.1 / DREAD risk
+> metric (methodology in the root README, Appendix B). No item here is a
+> CVE-like critical-severity vulnerability; priorities are ranked by impact on
+> system integrity and user data.
+
 > **Disclaimer.** The documents were prepared with the help of agent AI systems
 > (DeepSeek Harness; models `deepseek-v4-pro` and `deepseek-flash`). The AI
 > performed log analysis, code generation, image builds, and flashing under the

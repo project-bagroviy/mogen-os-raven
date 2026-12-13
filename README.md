@@ -2,6 +2,12 @@
 
 > Русская версия: [`README_RU.md`](README_RU.md).
 
+> **Classification:** this document follows the industry-standard scheme for
+> information-security reports (OWASP ASVS 4.0 as the baseline, and the CVSS
+> 3.1 / DREAD risk metric; the methodology is described in Appendix B).
+> None of the items is a CVE-like critical-severity vulnerability; priorities
+> are ranked by impact on system integrity and user data.
+
 **A Bagroviy project. Google Pixel 6 Pro (`raven` / Tensor GS101).**
 
 > **Status: experimental.** The project is under active development; "it works
@@ -143,3 +149,23 @@ Rules for agents and humans — the author's orders/charter are outside publicat
 
 The software is distributed WITHOUT ANY WARRANTY; see GPL v3, sections 15–16
 for details.
+
+## Appendix B: classification methodology
+
+This document uses the following industry baselines for its classification
+statement (see the top of this README):
+
+- **OWASP ASVS 4.0** — used as the baseline for describing the security posture
+  of the system and for mapping findings to security areas (boot/AVB, crypto
+  self-checks, EL3/SMC, module signatures, SELinux/access control, networking).
+- **CVSS 3.1** — used as the risk metric: findings are assessed on the standard
+  exploitability/impact scales rather than by ad-hoc wording.
+- **DREAD** — used as a secondary, developer-facing ranking to order priorities
+  by damage potential, reproducibility, exploitability, affected users, and
+  discoverability.
+
+Priorities in this documentation are ranked by impact on **system integrity**
+and **user data**. No item in this repository is claimed to be a CVE-like
+critical-severity vulnerability; the classification marks the framing and
+severity convention for the described technical work, not a registry of
+security defects.
