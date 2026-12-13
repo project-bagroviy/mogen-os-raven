@@ -50,9 +50,10 @@ wdt:
 	$(MAKE) -C kernel-mods/wdt_disable
 
 # --- терминал ----------------------------------------------------------------
-# Исходник term_v8.c был утрачен (жил в /tmp), восстановлен из бинаря term_final
-# реверсом (~80% логики) — см. rootfs-overlay/usr/local/bin/term_v8_recovered.c
-# и MOGEN-TRUE/RU/08-CONSOLE.md.
+# Канон терминала — rootfs-overlay/usr/local/bin/term_v8_recovered.c
+# (реконструкция из бинаря term_final, BuildID 27ecf869…; исходник term_v8.c
+# утрачен, но рабочие бинари term_final/term_v2 сохранены на устройстве).
+# См. MOGEN-TRUE/RU/08-CONSOLE.md.
 #
 # term собирается КРОСС-компилятором (aarch64) и линкуется с libdrm
 # (drmModeGetResources/drmModeAddFB/drmModeSetCrtc). В кросс-сисруте нужны

@@ -134,6 +134,17 @@ was verified".
 
 Rules for agents and humans — the author's orders/charter are outside publication.
 
+## Known limitations (audit trail — key corrections)
+
+- **`boot_a` slot identity** — earlier documentation mislabeled `boot_a` as
+  `/dev/sda21`; the actual active `boot_a` is `/dev/sda13` (MOG-1, md5 `8b8890d6…`),
+  while `sda21` is the spare `boot_b` (stock Google + KernelSU). Now consistent
+  across `BOOT-MAP.md`/`12-BACKUPS.md`/`06-PID1-PATH.md`/`BUILD-GUIDE.md`.
+- **Build reproducibility** — `init/mog1.c` was once described as non-reproducible;
+  it is bit-exact (`fa3a742f…`) on the pinned toolchain GCC 14.2.0-19.
+- **`term_v8.c` loss** — the original terminal source was lost (`~80%` recovered as
+  `term_v8_recovered.c`, now the sole canonical source).
+
 ## License
 
 - **The code and documentation of this repository are GPL v3 (or later),

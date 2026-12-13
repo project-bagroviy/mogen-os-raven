@@ -122,9 +122,11 @@ make term          # -> display/term (из term_v8_recovered.c, ~80% логик�
 Требует **aarch64** `libdrm-dev` (`xf86drm.h`, `xf86drmMode.h`, `libdrm.so`) —
 ставить как `libdrm-dev:arm64` (multiarch). Без него `make term` падает с
 понятной ошибкой «нет aarch64 libdrm-dev», а не «undefined reference».
-Исходник `term_v8.c` утрачен (жил в /tmp). **`term_v8_recovered.c` — единственный
-канон** (реконструкция ~80% функционала); «эталонного» отдельного бинаря нет и не
-заявлено. Сборка `make term` собирает именно канон.
+**`term_v8_recovered.c` — единственный канон терминала.** Исходник `term_v8.c`
+(жил в /tmp) утрачен, но рабочие бинари сохранены на устройстве: `term_final`
+(BuildID `27ecf869…`) и `term_v2` (BuildID `8f4dbb84…`) — они остаются источником
+для будущего полного восстановления источника; `make term` собирает доступный
+канон.
 
 ---
 
