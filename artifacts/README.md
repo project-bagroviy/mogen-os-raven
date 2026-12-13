@@ -13,18 +13,18 @@
 
 | Бинарь | Исходник в репо? | Что делать |
 |---|---|---|
-| `mogen-hw` | ✅ `host-tools/mogen-hw.c` | собирать `make` (или добавить цель) |
-| `mogen-keys` | ✅ `host-tools/mogen-keys.c` | собирать |
-| `mogen-touch` | ✅ `host-tools/mogen-touch.c` | собирать |
-| `mogen-display` | ✅ `display/mogen-display.c` | собирать |
-| `mogen-inject` | ✅ `display/phosh/mogen-inject.c` | собирать |
-| `mogen-phosh` | ✅ `display/phosh/mogen-phosh.c` | собирать |
-| `mogen-reboot` | ✅ `host-tools/mogen-reboot.c` | собирать |
-| `rb2` | ✅ `host-tools/rb2.c` | собирать |
-| `term_final` (=term_v8) | ✅ `rootfs-overlay/usr/local/bin/term_v8_recovered.c` (~80%) | собирать |
-| `term_v2` | ❌ устаревшая итерация, заменена `term_final` | НЕ публиковать |
-| `init/mog1` | ✅ `init/mog1.c` (=v42) | собирать `make init` |
-| `init/mog1-live-fa3a742f` | ✅ `init/mog1.c` (воспроизводится из `mog1.c` бит-в-бит) | НЕ публиковать (воспроизводится из исходника) |
+| `mogen-hw` | [ok] `host-tools/mogen-hw.c` | собирать `make` (или добавить цель) |
+| `mogen-keys` | [ok] `host-tools/mogen-keys.c` | собирать |
+| `mogen-touch` | [ok] `host-tools/mogen-touch.c` | собирать |
+| `mogen-display` | [ok] `display/mogen-display.c` | собирать |
+| `mogen-inject` | [ok] `display/phosh/mogen-inject.c` | собирать |
+| `mogen-phosh` | [ok] `display/phosh/mogen-phosh.c` | собирать |
+| `mogen-reboot` | [ok] `host-tools/mogen-reboot.c` | собирать |
+| `rb2` | [ok] `host-tools/rb2.c` | собирать |
+| `term_final` (=term_v8) | [ok] `rootfs-overlay/usr/local/bin/term_v8_recovered.c` (~80%) | собирать |
+| `term_v2` | [no] устаревшая итерация, заменена `term_final` | НЕ публиковать |
+| `init/mog1` | [ok] `init/mog1.c` (=v42) | собирать `make init` |
+| `init/mog1-live-fa3a742f` | [ok] `init/mog1.c` (воспроизводится из `mog1.c` бит-в-бит) | НЕ публиковать (воспроизводится из исходника) |
 
 ## Чего здесь быть не должно
 

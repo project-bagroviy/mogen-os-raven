@@ -57,7 +57,7 @@ regulators exist in the tree; there is no one to service them.
 
 ### What MUST be checked before the launch (checklist for the critic)
 
-1. [x] Take a full dump of all accessible partitions. Record the md5s.
+1. [no] Take a full dump of all accessible partitions. Record the md5s.
        **DONE 9 December**: `boot_a` and `boot_b` dumped via `mknod` + `dd`.
        IMPORTANT: `raven/backup/boot_a.img` is, by content, slot B, not A —
        see the warning in `MOGEN-TRUE/EN/12-BACKUPS.md`. Before flashing, re-dump

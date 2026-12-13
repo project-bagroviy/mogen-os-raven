@@ -37,12 +37,12 @@ Mali-G78 (hardware)
 
 | Artifact | Version | Path | Status |
 |---|---|---|---|
-| wlroots | 0.17.1 | `/usr/lib/aarch64-linux-gnu/libwlroots.so.12` | ✅ with vulkan |
-| phoc | 0.36.0 | `/usr/bin/phoc` | ✅ works |
-| panvk (reference) | zenithblue | `/usr/local/lib/libvulkan_panfrost.so` (30 MB) | ✅ F-PASS |
-| wayland | 1.22.0 | `/usr/local/wlr-deps/lib/...` | ✅ built (Debian 12 = 1.21) |
-| wayland-protocols | 1.32 | `/usr/local/wlr-deps/share/...` | ✅ built (Debian 12 = 1.31) |
-| libdisplay-info | 0.2.0 | `/usr/local/wlr-deps/lib/...` | ✅ built (not in Debian 12) |
+| wlroots | 0.17.1 | `/usr/lib/aarch64-linux-gnu/libwlroots.so.12` | [ok] with vulkan |
+| phoc | 0.36.0 | `/usr/bin/phoc` | [ok] works |
+| panvk (reference) | zenithblue | `/usr/local/lib/libvulkan_panfrost.so` (30 MB) | [ok] F-PASS |
+| wayland | 1.22.0 | `/usr/local/wlr-deps/lib/...` | [ok] built (Debian 12 = 1.21) |
+| wayland-protocols | 1.32 | `/usr/local/wlr-deps/share/...` | [ok] built (Debian 12 = 1.31) |
+| libdisplay-info | 0.2.0 | `/usr/local/wlr-deps/lib/...` | [ok] built (not in Debian 12) |
 | phosh | 0.33 + ext_idle | `/root/phosh` (sources) | ⏳ build blocked on libfeedback 0.2 |
 
 ICD-json (`/etc/vulkan/icd.d/panfrost_icd.aarch64.json`):
@@ -120,8 +120,8 @@ phosh (the shell) does not connect — a version fork:
 | phosh | idle-protocol | glib | Debian 12 |
 |---|---|---|---|
 | 0.24 (installed) | org_kde_kwin_idle (removed from wlroots 0.17) | — | old |
-| 0.30–0.33 | org_kde_kwin_idle | ≤2.72 | ✅ glib |
-| 0.34+ | ext_idle_notifier (present in wlroots 0.17) | 2.76 | ❌ no glib 2.76 |
+| 0.30–0.33 | org_kde_kwin_idle | ≤2.72 | [ok] glib |
+| 0.34+ | ext_idle_notifier (present in wlroots 0.17) | 2.76 | [no] no glib 2.76 |
 
 Solution: phosh 0.33 (glib 2.72, Debian OK) + **backporting ext_idle from 0.34**.
 Done: git patch from 0.34 → 0.33, applied. The exact list of changed files:

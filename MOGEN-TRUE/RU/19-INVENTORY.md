@@ -37,16 +37,16 @@ libdisplay-info 0.2.0, libwayland-* (client/server/cursor/egl).
 
 | Файл | Что делает | Статус |
 |---|---|---|
-| patch_vulkan.py | fallback DRM-matching в render/vulkan/vulkan.c | ✅ |
-| patch_seat.py/.2 | seat0 форс в session.c | ✅ (итог: patch_seat2) |
-| patch_input.py | прямой open /dev/input в session.c (wlr_session_open_file) | ✅ |
-| patch_forcekb.py | WLR_FORCE_KEYBOARD в libinput/events.c | ✅ (дублёж с keymap) |
-| patch_keymap.py | форс XKB-keymap в events.c | ✅ |
-| patch_pathfb.py | path-fallback (ОТМЕНЁН — дал mismatching) | ⚠️ заменён |
-| patch_pathclean.py | path-бэкенд вместо udev в backend.c | ✅ |
-| patch_dispatch.py | безусловный libinput_dispatch | ✅ |
-| patch_osk.py | OSK g_return_if_fail→return в phosh osk-manager.c | ✅ |
-| patch_gdk.py/.init/.fixdisplay | GDK_BACKEND wayland в phosh main.c | ✅ (итог: fixdisplay) |
+| patch_vulkan.py | fallback DRM-matching в render/vulkan/vulkan.c | [ok] |
+| patch_seat.py/.2 | seat0 форс в session.c | [ok] (итог: patch_seat2) |
+| patch_input.py | прямой open /dev/input в session.c (wlr_session_open_file) | [ok] |
+| patch_forcekb.py | WLR_FORCE_KEYBOARD в libinput/events.c | [ok] (дублёж с keymap) |
+| patch_keymap.py | форс XKB-keymap в events.c | [ok] |
+| patch_pathfb.py | path-fallback (ОТМЕНЁН — дал mismatching) | [!] заменён |
+| patch_pathclean.py | path-бэкенд вместо udev в backend.c | [ok] |
+| patch_dispatch.py | безусловный libinput_dispatch | [ok] |
+| patch_osk.py | OSK g_return_if_fail→return в phosh osk-manager.c | [ok] |
+| patch_gdk.py/.init/.fixdisplay | GDK_BACKEND wayland в phosh main.c | [ok] (итог: fixdisplay) |
 | patch_kblog.py | диаг.лог seat_add_keyboard | ℹ️ можно убрать |
 | patch_km/.km2 | диаг.лог keymap | ℹ️ можно убрать |
 | patch_setkb.py | диаг.лог after set_keyboard | ℹ️ можно убрать |
@@ -84,9 +84,9 @@ wlr-randr --output DSI-1 --mode 1080x2340@120Hz
 
 ## 8. ИТОГ СТАТУСА (что реально достигнуто)
 
-- ✅ GL-баг обойдён → рендер через Vulkan (panvk), 120 Гц (подтверждено ядром).
-- ✅ phoc (композитор) полностью работает: DRM master, seat/keyboard/keymap валидны.
-- ⚠️ phosh (клиент) СОБРАН, запускается (`-U`) и НЕ сегфолтится, тач-ввод доходит
+- [ok] GL-баг обойдён → рендер через Vulkan (panvk), 120 Гц (подтверждено ядром).
+- [ok] phoc (композитор) полностью работает: DRM master, seat/keyboard/keymap валидны.
+- [!] phosh (клиент) СОБРАН, запускается (`-U`) и НЕ сегфолтится, тач-ввод доходит
   (курсор виден) — НО полноценный UI НЕ рисуется: верхняя панель (keyboard-label)
   и экран блокировки падают на `gdk_seat_get_keyboard: GDK_IS_SEAT(seat) failed`.
   Причина — предел GDK3-wayland без logind-сессии (см. 18-plan-*.md §6). Это

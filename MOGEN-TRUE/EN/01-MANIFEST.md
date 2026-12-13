@@ -345,7 +345,7 @@ used in the current configuration.
 
 ## How MOG-1 gets into boot
 
-> ⚠️ **IMPORTANT (contradiction, stated honestly):** What follows is the
+> [!] **IMPORTANT (contradiction, stated honestly):** What follows is the
 > **theoretical scheme** ("`/init` from `boot.img`"), as originally designed. But
 > the **actual partition check** (see `06-PID1-PATH.md`, "Boot path: established /
 > not established", and `12-BACKUPS.md`) showed that `boot_a` holds a STOCK Google

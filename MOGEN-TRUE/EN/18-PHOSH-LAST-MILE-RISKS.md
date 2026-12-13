@@ -30,8 +30,8 @@ phoc (server)   — exports globals via wlroots
 | phosh | idle-protocol | glib | Debian 12 |
 |---|---|---|---|
 | 0.24 (installed) | org_kde_kwin_idle (REMOVED from wlroots 0.17) | — | — |
-| 0.30–0.33 | org_kde_kwin_idle | ≤2.72 | ✅ glib, ❌ idle |
-| 0.34+ | ext_idle_notifier (present in wlroots 0.17) | 2.76 | ❌ no glib 2.76 |
+| 0.30–0.33 | org_kde_kwin_idle | ≤2.72 | [ok] glib, [no] idle |
+| 0.34+ | ext_idle_notifier (present in wlroots 0.17) | 2.76 | [no] no glib 2.76 |
 
 **Solution (already done):** phosh 0.33 (glib 2.72 OK) + backporting ext_idle from
 0.34. The patch is applied (6 files). Remains: libfeedback ≥0.2 (not in Debian 12).
@@ -55,26 +55,26 @@ Still needed: **libfeedback ≥0.2** (Debian 12 = 0.0.3) → the only blocker.
 ### Step 1 — Build libfeedback ≥0.2
 **What:** clone libfeedback, build for the device, install.
 **Failure map:**
-- ❌ `git clone` auth-error on gitlab.gnome.org → **fallback**: (a) retry with
+- [no] `git clone` auth-error on gitlab.gnome.org → **fallback**: (a) retry with
   `GIT_TERMINAL_PROMPT=0`; (b) try a mirror/alternate URL; (c) if clone is
   impossible entirely — take libfeedback 0.0.3 from apt and lower phosh's
   requirement (patch meson.build `>= 0.2.0` → `>= 0.0.3`); (d) if libfeedback is
   critical and not found — disable the feedback feature in phosh (comment out the
   dependency + calls).
-- ❌ libfeedback deps (gio, json-glib, gmobile?) → install via apt like phosh.
-- ❌ meson version conflict → update/specify.
+- [no] libfeedback deps (gio, json-glib, gmobile?) → install via apt like phosh.
+- [no] meson version conflict → update/specify.
 - **SUCCESS CONDITION:** `pkg-config --modversion libfeedback-0.0` ≥ 0.2, the
   library installed.
 
 ### Step 2 — Build phosh 0.33+ext_idle
 **What:** meson setup + compile phosh (sources /root/phosh, already with the ext_idle patch).
 **Failure map:**
-- ❌ a stray system dep (as happened: ecal→gcr→feedback→...) → install
+- [no] a stray system dep (as happened: ecal→gcr→feedback→...) → install
   sequentially via apt, repeat configure until green.
-- ❌ glib_ver conflict → we are on 0.33 (glib 2.72), NOT 0.36 — do not raise it.
-- ❌ the ext_idle patch is incomplete (code references an API that doesn't exist)
+- [no] glib_ver conflict → we are on 0.33 (glib 2.72), NOT 0.36 — do not raise it.
+- [no] the ext_idle patch is incomplete (code references an API that doesn't exist)
   → diff via git show 0.34, bring the missing files as a list.
-- ❌ subprojects gmobile/gvc/libcall-ui/libfeedback are not cloned (only .wrap) →
+- [no] subprojects gmobile/gvc/libcall-ui/libfeedback are not cloned (only .wrap) →
   transfer their tars (like gmobile earlier) or switch to system packages.
 - **SUCCESS CONDITION:** `meson compile` produces the binary
   `/root/phosh/build/src/phosh` without a fatal.
@@ -82,23 +82,23 @@ Still needed: **libfeedback ≥0.2** (Debian 12 = 0.0.3) → the only blocker.
 ### Step 3 — Install phosh + bring it up on phoc
 **What:** `meson install`, run phosh with `WAYLAND_DISPLAY=wayland-0` on live phoc.
 **Failure map:**
-- ❌ phosh crashes with "lacks needed globals" → compare the globals list from the
+- [no] phosh crashes with "lacks needed globals" → compare the globals list from the
   phosh log with what phoc exports (this was the original cause; the ext_idle patch
   should close it).
-- ❌ phosh requires `idle_manager` (the old one) → the patch did not fully land;
+- [no] phosh requires `idle_manager` (the old one) → the patch did not fully land;
   recheck phosh-wayland.c.
-- ❌ a DBUS session is needed (last time `Cannot autolaunch D-Bus`) → start
+- [no] a DBUS session is needed (last time `Cannot autolaunch D-Bus`) → start
   `dbus-daemon --session` and export `DBUS_SESSION_BUS_ADDRESS`.
-- ❌ XDG_RUNTIME_DIR/display → the standard env.
+- [no] XDG_RUNTIME_DIR/display → the standard env.
 - **SUCCESS CONDITION:** `pgrep phosh` alive >5s, no "ERROR" in the log, phosh
   connected (a UI appeared on the panel instead of the stripes).
 
 ### Step 4 — Confirm 120 Hz Phosh
 **What:** verify the active mode stays 1080x2340@120, and phosh draws.
 **Failure map:**
-- ❌ phosh reset the mode to 60 → set it again with wlr-randr
+- [no] phosh reset the mode to 60 → set it again with wlr-randr
   `--output DSI-1 --mode 1080x2340@120Hz`.
-- ❌ rendering crashes when phosh appears (load) → check the phoc log.
+- [no] rendering crashes when phosh appears (load) → check the phoc log.
 - **SUCCESS CONDITION (final):** the panel shows the Phosh UI,
   `cat /sys/kernel/debug/dri/0/state` = `1080x2340x120`, phosh+phoc alive.
 
@@ -130,21 +130,21 @@ Still needed: **libfeedback ≥0.2** (Debian 12 = 0.0.3) → the only blocker.
 ## 5. PROGRESS (update: phosh BUILT, the last barrier = GTK3-seat init race)
 
 **Done since the previous version of this doc:**
-- ✅ libfeedback 0.2.0 built from `gitlab.freedesktop.org/agx/feedbackd` (v0.2.0,
+- [ok] libfeedback 0.2.0 built from `gitlab.freedesktop.org/agx/feedbackd` (v0.2.0,
   NOT gnome/gitlab — that one is private) + libgsound.
-- ✅ phosh 0.33 FULLY BUILT and installed to `/usr/libexec/phosh` (8.8 MB). Deps
+- [ok] phosh 0.33 FULLY BUILT and installed to `/usr/libexec/phosh` (8.8 MB). Deps
   cascade: libecal/EDS, gcr, libfeedback 0.2, gmobile (gitlab gnome archive
   tarball), gvc (libgnome-volume-control), libcall-ui 0.1.5 (GTK3, NOT
   0.2.x=GTK4), libhandy 1.2, libnm, polkit, upower, pam, evince, libcallaudio,
   libpulse.
-- ✅ wlroots patches (all in `/root/wlroots`, rebuilt, working):
+- [ok] wlroots patches (all in `/root/wlroots`, rebuilt, working):
   1. session.c — force session->active (without VT).
   2. session.c — seat0 unconditionally.
   3. render/vulkan/vulkan.c — fallback DRM-matching + renderD128.
   4. libinput/backend.c — **path-backend instead of udev** (enumerating
      /dev/input/event* + unconditional libinput_dispatch).
-- ✅ phosh OSK-patch (`osk-manager.c`: `g_return_if_fail` → `return`).
-- ✅ **wl_seat announced and has KEYBOARD**: `wl_seat capabilities = 0x7
+- [ok] phosh OSK-patch (`osk-manager.c`: `g_return_if_fail` → `return`).
+- [ok] **wl_seat announced and has KEYBOARD**: `wl_seat capabilities = 0x7
   [POINTER][KEYBOARD][TOUCH]` (verified with our own wayland client).
 
 **The last UNresolved barrier (diagnosed to the limit):**
@@ -164,13 +164,13 @@ Hypotheses (for the next attempt):
 
 Complete diagnostics of the last barrier (our own wayland clients
 wlglobals/wlseat/wlkb):
-- ✅ `wl_seat` announced: `caps=0x7 [POINTER][KEYBOARD][TOUCH]`, name "seat0".
-- ✅ `wl_seat.get_keyboard` → a valid resource (not NULL).
-- ✅ `set_fallback_keymap keymap=0x...` (not NULL, a valid xkb keymap; xkb-data
+- [ok] `wl_seat` announced: `caps=0x7 [POINTER][KEYBOARD][TOUCH]`, name "seat0".
+- [ok] `wl_seat.get_keyboard` → a valid resource (not NULL).
+- [ok] `set_fallback_keymap keymap=0x...` (not NULL, a valid xkb keymap; xkb-data
   2.35.1 present).
-- ✅ `after wlr_seat_set_keyboard: keyboard_state.keyboard=0x...` (not NULL) — 4
+- [ok] `after wlr_seat_set_keyboard: keyboard_state.keyboard=0x...` (not NULL) — 4
   devices.
-- ✅ xkb_keymap_new_from_names(NULL rules) → valid (a separate test,
+- [ok] xkb_keymap_new_from_names(NULL rules) → valid (a separate test,
   num_layouts=1).
 
 **CONCLUSION: phoc/wlroots/our whole stack is 100% correct.** keymap/keyboard/seat

@@ -36,12 +36,12 @@ Mali-G78 (железо)
 
 | Артефакт | Версия | Путь | Статус |
 |---|---|---|---|
-| wlroots | 0.17.1 | `/usr/lib/aarch64-linux-gnu/libwlroots.so.12` | ✅ с vulkan |
-| phoc | 0.36.0 | `/usr/bin/phoc` | ✅ работает |
-| panvk (эталон) | zenithblue | `/usr/local/lib/libvulkan_panfrost.so` (30 МБ) | ✅ F-PASS |
-| wayland | 1.22.0 | `/usr/local/wlr-deps/lib/...` | ✅ собрали (Debian 12 = 1.21) |
-| wayland-protocols | 1.32 | `/usr/local/wlr-deps/share/...` | ✅ собрали (Debian 12 = 1.31) |
-| libdisplay-info | 0.2.0 | `/usr/local/wlr-deps/lib/...` | ✅ собрали (нет в Debian 12) |
+| wlroots | 0.17.1 | `/usr/lib/aarch64-linux-gnu/libwlroots.so.12` | [ok] с vulkan |
+| phoc | 0.36.0 | `/usr/bin/phoc` | [ok] работает |
+| panvk (эталон) | zenithblue | `/usr/local/lib/libvulkan_panfrost.so` (30 МБ) | [ok] F-PASS |
+| wayland | 1.22.0 | `/usr/local/wlr-deps/lib/...` | [ok] собрали (Debian 12 = 1.21) |
+| wayland-protocols | 1.32 | `/usr/local/wlr-deps/share/...` | [ok] собрали (Debian 12 = 1.31) |
+| libdisplay-info | 0.2.0 | `/usr/local/wlr-deps/lib/...` | [ok] собрали (нет в Debian 12) |
 | phosh | 0.33 + ext_idle | `/root/phosh` (исходники) | ⏳ сборка blocked на libfeedback 0.2 |
 
 ICD-json (`/etc/vulkan/icd.d/panfrost_icd.aarch64.json`):
@@ -117,8 +117,8 @@ phosh (оболочка) не подключается — версионная 
 | phosh | idle-протокол | glib | Debian 12 |
 |---|---|---|---|
 | 0.24 (установлен) | org_kde_kwin_idle (удалён из wlroots 0.17) | — | стар |
-| 0.30–0.33 | org_kde_kwin_idle | ≤2.72 | ✅ glib |
-| 0.34+ | ext_idle_notifier (есть в wlroots 0.17) | 2.76 | ❌ нет glib 2.76 |
+| 0.30–0.33 | org_kde_kwin_idle | ≤2.72 | [ok] glib |
+| 0.34+ | ext_idle_notifier (есть в wlroots 0.17) | 2.76 | [no] нет glib 2.76 |
 
 Решение: phosh 0.33 (glib 2.72, Debian OK) + **перенос ext_idle из 0.34**.
 Сделано: git patch из 0.34 → 0.33, применён. Точный список изменённых файлов:
