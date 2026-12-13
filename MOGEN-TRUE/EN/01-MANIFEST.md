@@ -807,7 +807,7 @@ The clock (`/usr/local/bin/clock`) was removed on 28 November; backup —
 `/root/mogen-clock-backup.tar.gz`.
 
 The terminal source (`term_v8.c`) is **lost**: it was located in `/tmp/drmtest/`, and
-`/tmp` is tmpfs. Only the built `term_final` remains. See `(см. (удалён) — удалён из публикации)`.
+`/tmp` is tmpfs. Only the built `term_final` remains.
 
 ## Recovery
 

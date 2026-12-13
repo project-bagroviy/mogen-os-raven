@@ -54,7 +54,7 @@
 
 **Revision 07.12.2026.** The document describes the current working state of the
 GPU subsystem. The previous 27.11.2026 version contained false claims and was
-replaced; its analysis is preserved in `research/gpu/09-GPU-REVIEW.md`.
+replaced.
 
 ## Device and versions
 
@@ -491,7 +491,7 @@ in `/sys/class/misc/mali1`, the driver bound, kbase writes no dmesg logs on open
 The Mali node number is unstable between boots; check via `ioctl VERSION_CHECK`,
 not by node number.
 
-In the docs and scripts (`build/mogen-gpu-install.sh`, line 29) the device is
+In the docs the device is
 called `/dev/mali0` with numbers `10 89`. In this boot the kernel said otherwise:
 
 ```
@@ -696,7 +696,7 @@ quantities with different bit widths**. They must not be mixed. The only reliabl
 
 The `libvulkan_panfrost.so` driver was built from Mesa `5a07217f` for `aarch64`.
 
-### The main error of the previous build
+### Cause of the build failure
 
 The first build went with default parameters, where
 
@@ -854,7 +854,7 @@ In `pan_jm.c`, `jm_submit_jc()` with `pan_kmod_dev_is_kbase()` calls
 converted: fragment -> `MOG_KBASE_JD_REQ_FS` (`1<<6`), vertex/tiler ->
 `MOG_KBASE_JD_REQ_T` (`1<<2`).
 
-### Found and fixed error: the dma-buf address
+### The dma-buf address
 
 [FACT] In `kbase_kmod.c`, the `kbase_kmod_import_dmabuf` function had:
 
@@ -1184,15 +1184,15 @@ A**; after stopping the stack — only **−0.05…−0.07 A**. For any long bui
 experiment series the stack must be stopped (`mogen-phosh-launch` brings it back).
 Source: `-session-summary.md`, the 12:30–12:40 entry.
 
-### What was lifted or fixed
+### Summary of corrections
 
-- **[FIXED 2026-12-10] `shader=0x5ff8000000` in the Varying section — not a "128 KiB
-  shift", but garbage.** The `VAR` line in the `kbase_jm.c` dump was read at offset
+- `shader=0x5ff8000000` in the Varying section — not a "128 KiB
+  shift", but garbage. The `VAR` line in the `kbase_jm.c` dump was read at offset
   96 words (384 B) instead of 320 B (80 words), i.e. past the section. The real
   Varying position is 320 B from `jc`. The value is unusable as a clue (see
   `-fragment-null.md`, `-session-summary.md`).
-- **[FIXED 2026-12-10] "The culprit is an empty fragment ShaderEnv" — an incomplete
-  wording.** Correctly: the fragment job assembled **without a Draw**, and the fixes
+- "The culprit is an empty fragment ShaderEnv" — an incomplete
+  wording. Correctly: the fragment job assembled **without a Draw**, and the fixes
   did not reach the binary due to the thin archive (see `-position-ok.md`,
   `-build-trap.md`).
 - [FACT] The barrier is **not** kbase and not the hardware: `kbase_open` works after
@@ -1299,7 +1299,6 @@ Further paths, in decreasing realism.
 | Full library reverse | full library reverse: the 488-symbol map, the pbuffer-path analysis, wrapper variants, 697 lines |
 | Practical device verification | practical device verification: SIGTRAP backtrace, bionic linker check, `linkerconfig` refusal |
 | `research/gpu/mali-shim/` | shim artifacts: `android_shim.c` (64 stubs), version scripts, `verify.sh`, `mali_probe.c`, built `.so` |
-| `research/gpu/09-GPU-REVIEW.md` | analysis of the false claims of the 27.11.2026 version |
 | `research/gpu/GPU-CHAIN.md` | the GPU dependency scheme, verification commands |
 | `research/gpu/Module.symvers.device` | the reference symbol list from the device |
 | `research/gpu/mods/gpu_opp.c` | the OPP module source |

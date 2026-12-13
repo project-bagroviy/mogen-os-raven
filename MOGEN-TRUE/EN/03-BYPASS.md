@@ -195,7 +195,7 @@ a17cbe84aca2b419ca977497fd40b305  vendor_boot_a.img
 7d39f9714cbba3207cd83148eb8b5972  vbmeta_a.img
 ```
 
-`8b8890d6…` = boot_a (sda13/MOG-1). `785e52a6…` = boot_b (sda21, запасной).
+`8b8890d6…` = boot_a (sda13/MOG-1). `785e52a6…` = boot_b (sda21, spare).
 
 If `fastboot fetch` for `vbmeta_a` answers `Fetching restricted partition` — the
 partition is protected from reading. Then `vbmeta_a` must be taken from the

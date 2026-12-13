@@ -492,7 +492,7 @@ fastboot --set-active=a
 fastboot reboot recovery
 ```
 
-**`boot_a` не трогать.** Он должен остаться стоковым.
+**`boot_a` не трогать.** Он содержит MOG-1 (md5 8b8890d6, /dev/sda13).
 
 ## Шаг 11. Проверить
 

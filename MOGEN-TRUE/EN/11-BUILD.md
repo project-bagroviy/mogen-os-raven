@@ -441,7 +441,7 @@ rebuild the target, then make sure `libpankmod_lib.a` contains `kbase_kmod.c.o`.
 
 ## 7d. The driver built (9 December 2026)
 
-### Two errors that nearly nullified the work
+### Two factors that complicated the work
 
 **kbase was not enabled.** Mesa's `panfrost-kmds` option defaults to
 `['panfrost', 'panthor']` — these are mainline kernels, the vendor `kbase` is not

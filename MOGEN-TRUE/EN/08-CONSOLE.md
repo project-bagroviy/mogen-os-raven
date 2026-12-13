@@ -865,7 +865,7 @@ channel does not work (see §1 and §2.7).
 > is tmpfs: after reboot nothing remained of it. Only the built `term_final` binary
 > survived (598 KB, on the phone in `/usr/local/bin/`). It cannot be recovered
 > verbatim; the logic is described in §5 and §2.5–2.9 of this document, which is
-> enough for a re-implementation. See `(см. (удалён) — удалён из публикации)`.
+> enough for a re-implementation.
 >
 > **[WORK 2026-12-12] Recovery from the binary.** TWO binaries survived in
 > `rootfs-overlay/usr/local/bin/`: `term_final` (BuildID `27ecf869…`, this is

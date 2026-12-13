@@ -55,8 +55,7 @@
 # Документ 09: GPU (Mali-G78 MP20) — рабочее состояние
 
 **Ревизия 07.12.2026.** Документ описывает текущее рабочее состояние подсистемы
-GPU. Предыдущая версия от 27.11.2026 содержала ложные утверждения и заменена;
-её разбор сохранён в `research/gpu/09-GPU-REVIEW.md`.
+GPU. Предыдущая версия от 27.11.2026 содержала ложные утверждения и заменена.
 
 ## Устройство и версии
 
@@ -498,7 +497,7 @@ ld.lld -r -m aarch64elf -z norelro -T $KDIR/scripts/module.lds --build-id=sha1
 Номер узла Mali нестабилен между загрузками; проверять надо по `ioctl
 VERSION_CHECK`, а не по номеру узла.
 
-В документах и в скриптах (`build/mogen-gpu-install.sh`, строка 29) устройство
+В документах устройство
 называется `/dev/mali0` с номерами `10 89`. В этой загрузке ядро сказало иначе:
 
 ```
@@ -704,7 +703,7 @@ VALHALL_MODEL(PAN_PROD_ID(9, 2, 2), 0, "G68", "G78", MODEL_ANISO(ALL), MODEL_TB_
 
 Драйвер `libvulkan_panfrost.so` собран из Mesa `5a07217f` под `aarch64`.
 
-### Главная ошибка предыдущей сборки
+### Причина сбоя сборки
 
 Первая сборка шла с параметрами по умолчанию, где
 
@@ -864,7 +863,7 @@ _Static_assert(sizeof(struct mog_base_jd_event_v2) == 24, "...");
 `core_req` конвертируется: fragment -> `MOG_KBASE_JD_REQ_FS` (`1<<6`),
 vertex/tiler -> `MOG_KBASE_JD_REQ_T` (`1<<2`).
 
-### Найденная и исправленная ошибка: адрес dma-buf
+### Адрес dma-buf
 
 [ФАКТ] В `kbase_kmod.c`, функция `kbase_kmod_import_dmabuf`, стояло:
 
@@ -1315,7 +1314,6 @@ Environment` v9 — **64 байта**, `resources` @+32 (w8..9), `shader` @+40
 | Полный реверс библиотеки | полный реверс библиотеки: карта 488 символов, разбор pbuffer-пути, варианты прослойки, 697 строк |
 | Практическая проверка на устройстве | практическая проверка на устройстве: backtrace SIGTRAP, проверка bionic-линкера, отказ `linkerconfig` |
 | `research/gpu/mali-shim/` | артефакты прослойки: `android_shim.c` (64 заглушки), version scripts, `verify.sh`, `mali_probe.c`, собранные `.so` |
-| `research/gpu/09-GPU-REVIEW.md` | разбор ложных утверждений версии от 27.11.2026 |
 | `research/gpu/GPU-CHAIN.md` | схема зависимостей GPU, команды проверки |
 | `research/gpu/Module.symvers.device` | эталонный список символов с устройства |
 | `research/gpu/mods/gpu_opp.c` | исходник модуля OPP |

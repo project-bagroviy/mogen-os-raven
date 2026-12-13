@@ -1,7 +1,6 @@
 # GPU: цепочка зависимостей и самый быстрый путь к ускорению
 
 > **Снято с устройства 07.12.2026**, Debian 12, ядро `6.1.134-android14-11-g66e758f7d0c0-ab13748739`.
-> https://app.diagrams.net или в расширении для VS Code).
 
 ## Что найдено на устройстве
 
@@ -20,9 +19,9 @@
 
 ## Ключевой вывод: ложный блокер снят
 
-Ранее считалось, что отказ в power-domains. **Это не так.** Оба домена
-(`pd-g3d`, `pd-embedded_g3d`) привязаны к `exynos-pd`, а `devlink` в состоянии
-`available`. Значит цепочка рвётся **не на них**.
+Отказ в power-domains **НЕ подтверждается**: оба домена (`pd-g3d`,
+`pd-embedded_g3d`) привязаны к `exynos-pd`, `devlink` в состоянии `available`.
+Цепочка рвётся **не на них**.
 
 Реальных блокера два:
 
@@ -35,20 +34,16 @@
 
 ## Почему это «самый быстрый путь»
 
-Исходники обоих модулей **уже написаны** и лежат в `hw/` проекта:
+Исходники обоих модулей **уже написаны** и лежат в `research/gpu/mods/` проекта:
 
 ```
-hw/gpu_opp/gpu_opp.c          — dev_pm_opp_add() для pd-g3d/embedded_g3d
-hw/mali_devices/mali_devices.c — регистрация mali-mgm, mali-pcm, mali-pma
+mods/gpu_opp.c          — dev_pm_opp_add() для pd-g3d/embedded_g3d
+mods/mali_devices.c     — регистрация mali-mgm, mali-pcm, mali-pma
 ```
 
 Они **не были собраны**: на диске есть `.o`, но нет `.ko`. Дерево ядра на хосте
-присутствует и совпадает по версии:
-
-```
-<local>/toolchain/kernel-common/  → VERSION=6 PATCHLEVEL=1 SUBLEVEL=134
-                               Module.symvers есть (938 КБ, 7 mali-символов)
-```
+присутствует и совпадает по версии модулей (`Module.symvers` с mali-символами
+вынесен отдельно, см. `README.md`).
 
 То есть работа сводится к **`make modules` + `insmod`**, без пересборки ядра
 и без перепрошивки.
@@ -57,8 +52,7 @@ hw/mali_devices/mali_devices.c — регистрация mali-mgm, mali-pcm, ma
 
 ```bash
 # 1. собрать (на хосте, не на телефоне)
-cd <local>/MOGEN-OS/hw/mali_devices && make
-cd <local>/MOGEN-OS/hw/gpu_opp     && make
+cd research/gpu/mods && make
 
 # 2. залить на телефон
 scp *.ko root@192.168.7.2:/tmp/

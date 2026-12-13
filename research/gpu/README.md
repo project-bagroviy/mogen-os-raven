@@ -52,11 +52,11 @@ DIFF 0 из 59. Пересборка модулей не нужна; отказ 
 01_dmesg_mali.txt      03_deferred.txt      06_dt_gpu.txt
 01_state.txt           07_platform_details.txt
 09_clk.txt  09_pd.txt  10_kernel_config.txt  11_dma_heap.txt
-12_thermal.txt  13_version.txt  T1_1_dmesg_order.txt
+12_thermal.txt  13_version.txt  15-mog1-load-order.txt
 STAGE_REPORT.md  gpu-recon/
 ```
 
-`symvers-g66e.txt` (эталон 8108 строк) и скрипты разбора — в `stage2/`
+Эталон `Module.symvers` (8108 строк) и скрипты разбора находились в `stage2/`
 исходного проекта, сюда не переносились.
 
 ### Два прогона recon (дубли снимков)
@@ -81,9 +81,7 @@ STAGE_REPORT.md  gpu-recon/
 | Файл | Что |
 |---|---|
 | `GPU-CHAIN.md` | точная цепочка отказа и команды сборки (07.12.2026) |
-| `Module.symvers.device` | таблица CRC со стоковых `.ko` с устройства (3239 символов) |
 | `09-GPU.md` | **устаревший** документ от 27.11.2026, содержит ошибки |
-| `09-GPU-REVIEW.md` | разбор: что в 09 правда, что ложь |
 
 **Приоритет на 07.12.2026:** модули `mali_devices.ko` и `gpu_opp.ko` собраны
 с правильными CRC и vermagic. Следующий шаг — загрузить их на устройстве

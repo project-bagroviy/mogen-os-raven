@@ -45,7 +45,7 @@ into `vendor_boot_a` pass byte-for-byte correctly.
 
 **Source of the claim:** two documents from 19 November 2026:
 
-- `<local>/MOGEN-OS/Mogged OS отчёт о баге vendor_boot (слот B).md` — 25 lines
+- `<local>/MOGEN-OS/Mogged OS vendor_boot bug report (slot B, ru).md` — 25 lines
 - `<local>/MOGEN-OS/Mogged OS vendor_boot bug report (slot B).md` — 126 lines, English
 
 > The conclusion of these two reports is not confirmed by on-device measurement;

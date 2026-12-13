@@ -39,7 +39,7 @@
 > (`raven/ramdisk_new/`, `/tmp/`, `/root/` on the phone). In the current repository
 > they moved: the init source is `init/mog1.c`, the module is `kernel-mods/wdt_disable/`,
 > the documents are `MOGEN-TRUE/`. The `/tmp` directory is tmpfs, and the files from there
-> did not survive. Path mapping: `(см. (удалён) — удалён из публикации)`.
+> did not survive. Path mapping is given above.
 >
 > Also, the `init.c` from this chronology is **not** the current MOG-1. It is an
 > earlier program (1964 lines, overlay + heartbeat), its archive is in
@@ -894,7 +894,7 @@ Practical conclusion: `backup/vbmeta_a.img` is not the reference of what was on 
 device by 19 November. On rollback it restores the initial state (which is what's
 needed), but comparing the current contents with it as "the same file" is wrong.
 
-## 18:44 — оператор hits the limit
+## 18:44 — operator hits the limit
 
 Word for word: "flash it, bagroviy is on line. claude drove off for a 5-hour limit,
 I'll curate you personally". The owner becomes the curator.
@@ -939,7 +939,7 @@ it's not our `vendor_boot`.
 ## 19:24–19:35 — `top.md`
 
 The tree of all attempts in an `htop` style: 304 lines. Plus `History-MOGEN-OS.md`
-(748 lines) and the Russian version, `ОБЪЯСНЯЛКА` (754 lines).
+(748 lines) and the Russian version, «ОБЪЯСНЯЛКА» (a Russian filename meaning "the explainer", 754 lines).
 
 ## 21:54 — the first real shift
 
@@ -1063,7 +1063,7 @@ triggers don't fire for `disabled` services.
 
 The document was right. The service did not start.
 
-## 23:15 — оператор's hypothesis about ro.bootmode
+## 23:15 — operator's hypothesis about ro.bootmode
 
 The check gave an exact answer:
 

@@ -93,7 +93,7 @@ wlr-randr --output DSI-1 --mode 1080x2340@120Hz
   НЕ баг нашего phoc/phosh — wire-протокол корректный (проверено тест-клиентом).
 - [i] Диагностические `g_warning("MOGEN-B:...")` можно вычистить (косметика).
 
-## 9. ВОССТАНОВЛЕННЫЙ ИСХОДНИК ТЕРМИНАЛА (закрытие дыры «потеря term_v8.c»)
+## 9. ВОССТАНОВЛЕННЫЙ ИСХОДНИК ТЕРМИНАЛА (вопрос утраты term_v8.c)
 
 - `rootfs-overlay/usr/local/bin/term_final` (BuildID `27ecf869…`) = binарь term_v8/term_v7 (баннер `=== term_v7 pid=… ===`).
 - `rootfs-overlay/usr/local/bin/term_v8_recovered.c` (702 строки, ~80% логики) — реконструкция по objdump.

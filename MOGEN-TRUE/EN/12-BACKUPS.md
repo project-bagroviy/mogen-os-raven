@@ -254,7 +254,7 @@ table. After flashing — `build/verify-flash.sh`, because `OKAY` does not mean
 
 ## [FACT 2026-12-12 18:21, captured by the lead from fastboot+Debian] FINAL verification of MOG-1 placement
 
-Goal — close the audit HOLE (the real placement of MOG-1); closed — see the
+Goal — close the audit item (the real placement of MOG-1); closed — see the
 closing "CHAIN CLOSED" section below.
 
 Captured in fastboot (`getvar current-slot: a`, has-slot boot/vendor_boot/vbmeta

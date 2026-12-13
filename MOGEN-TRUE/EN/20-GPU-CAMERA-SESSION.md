@@ -11,7 +11,7 @@ because of power references in the device tree.
 
 ## 1. GPU: node name and protocol verification
 
-### The error that cost time
+### The cause of the lost time
 
 The check went against `/dev/mali0` and returned `ENOTTY` (errno 25) on the very
 first ioctl. I tried to attribute it to the battery level. The cause was in the
@@ -87,7 +87,7 @@ be recognized.
 
 ## 2. GPU: building the Mesa driver
 
-### The main error — `kbase` was not enabled
+### The first factor — `kbase` was not enabled
 
 The driver was built with default parameters. In Mesa the `panfrost-kmds` option
 defaults to `['panfrost', 'panthor']` — these are mainline kernels. The vendor
@@ -99,7 +99,7 @@ Sign in the built library: there were 6 `kbase` strings, all service ones. No
 Fix: `-Dpanfrost-kmds=kbase`. After the rebuild there were 116 `kbase` strings, and
 `/dev/mali%d` appeared.
 
-### The second error — glibc 2.38 vs 2.36
+### The second factor — glibc 2.38 vs 2.36
 
 The first build required `GLIBC_2.38` via the symbols `__isoc23_sscanf`,
 `__isoc23_strtoll` and four more. The phone has Debian 12 with glibc 2.36, so the
