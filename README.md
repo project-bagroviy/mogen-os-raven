@@ -65,7 +65,6 @@ Details: `MOGEN-TRUE/EN/01-MANIFEST.md` and `MOGEN-TRUE/EN/07-BREAKTHROUGH.md`.
 | `display/` | terminal (PTY + ANSI), mode switcher, Phosh stack |
 | `rootfs-overlay/` | what is put onto `sda27` (`/usr/local/bin`, `/etc/mogen`) |
 | `host-tools/` | laptop-side utilities (`raven-*`, `mogen-status.sh`) |
-| `selinux/` | recovery-branch reference policy (the current image does not use it) |
 | `research/gpu/` | Mali-G78 exploration, read-only `stage0/` snapshots |
 | `MOGEN-TRUE/` | canonical docs (RU + EN); **`13-DEVICES.md` — device inventory** |
 | `artifacts/` | *local binaries directory without source — **outside git*** |

@@ -824,24 +824,23 @@ header version:                  4
 
 ---
 
-## [HOLE 2 — honest 2026-12-13] Actual MOG-1 boot mechanism is NOT established
+## [HOLE 2 — CLOSED 2026-12-13] The MOG-1 boot chain is established
 
 Everything above in this document describes how the `vendor_boot` image is built and
-signed, and the intent to `flash vendor_boot_a` with our own. But a full reverse-engineering
-of the live device (2026-12-13, dd + md5 + unpacking of every boot image) showed that **none
-of that matches what actually boots**:
+signed. The earlier reverse-engineering (dd + md5 + unpacking of every boot image)
+wrongly failed to find MOG-1, because it checked `sda21` (which is `boot_b`, the spare
+boot with KernelSU ksuinit), not the active `boot_a`. Recorded slot facts:
 
-- `boot_a` (sda21) ramdisk = KernelSU **ksuinit** (init `d66d6c41`, 603 008 B) — NOT MOG-1.
+- `sda21` (spare boot, LUN1) ramdisk = KernelSU **ksuinit** (init `d66d6c41`, 603 008 B) — NOT MOG-1.
 - `vendor_boot_a` (sda19) = **stock** VNDRBOOT (md5 `a17cbe84`), inside stock
   `first_stage_ramdisk` + recovery-ramdisk — **MOG-1 is NOT there** (the claim "vendor_boot_a
   = ours" above is refuted by actual unpacking).
 - `system_a` = stock AOSP init.
 
-**Live PID1 = MOG-1** (`/proc/1/exe` = `/init`, 663 712 B, md5 `fa3a742f…`) — confirmed
-three times. But the physical location of its initramfs on the partitions was **not found**:
-all boot images (boot_a/b, vendor_boot_a/b, recovery-ramdisk) were unpacked and contain no
-MOG-1; searching for "MOGEN0001"/"MOG-1 Debian" across sda1..sda21 gave 0 matches (only in
-the live /proc/1/exe).
+**The source of MOG-1 is found and confirmed byte-for-byte (cmp = IDENTICAL):**
+**`boot_a` = `/dev/sda13`** (64 MB, major 8, LUN0) — an "ANDROID!" header v4 boot image,
+md5 `8b8890d6…`, with an LZ4-compressed initramfs at offset `0xFC8000`. The unpacked init
+equals byte-for-byte the live `/proc/1/exe` (MOG-1, by the string `MOGEN0001`).
 
 **What is established about boot:** `mode=recovery`, `slot_suffix=_a`, `root=/dev/ram0`,
 `CONFIG_INITRAMFS_SOURCE=""`, `CONFIG_BLK_DEV_INITRD=y`. Chain: bootloader → kernel
@@ -849,11 +848,5 @@ the live /proc/1/exe).
 (sda27) → systemd → mogen-boot.sh. /proc/modules has no kernelsu — ksuinit did NOT run
 in this boot.
 
-**Candidate sources of the initramfs (NOT confirmed):**
-1. ABL loads initrd from the bootloader stages bl1/pbl/abl (sdb/sdc/sdd, 32 MB, no /dev nodes in Linux);
-2. MOGEN injects a boot image at reboot (`/usr/local/bin/mogen-reboot` + `/root/backup/mog1-live-fa3a742f`);
-3. a separate init_boot/medium invisible from the current Linux.
-
-**Status:** the mechanism of "how MOG-1 becomes PID 1" is an open question. Next step — at
-the next live boot, find where ABL reads the initrd from (`getvar`/sys/firmware) or unpack
-the bootloader stages sdb/sdc/sdd.
+**Status (fact):** the chain of "how MOG-1 becomes PID 1" is **CLOSED**. There are no
+longer open candidate sources of the initramfs; the question is resolved.

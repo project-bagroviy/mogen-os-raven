@@ -84,7 +84,7 @@ dlopen("libGLES_mali.so") → eglGetDisplay → eglInitialize → glGetString(GL
 ```
 
 Файл `blob_smoke.c` из `PLAN.md` **не сохранился** — его надо написать заново
-(~60 строк). Если блоб стартует, следующий шаг — переключить `phoc`
+(~60 строк). После старта блоба — переключить `phoc`
 с `WLR_RENDERER=pixman` на GLES.
 
 ## Что НЕ заработает и почему

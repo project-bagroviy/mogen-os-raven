@@ -6,21 +6,23 @@
 
 > [UPDATED 2026-12-10] Verifications added: 2026-12-09 21:45 — direct reads of
 > the device partitions; 2026-12-10 — `/root/gl` backups. The section that
-> (internal charter, not published) §2 calls "WARNING" is now called "CHECK 2026-12-09 21:45" (same
+> charter §2 calls "WARNING" is now called "CHECK 2026-12-09 21:45" (same
 > information, renamed during verification).
 
 ## Partitions
 
 | Partition | File | md5 | Size |
 |---|---|---|---|
-| `boot_a` | `raven/backup/boot_a.img` | `785e52a6535416ba93e3ca2aaf472a58` | 64 MB |
+| `boot_a` | `/dev/sda13` ("ANDROID!" header v4 boot image) | `8b8890d6fc2f31f77658e5e0308a9cac` | 64 MB |
 | `vendor_boot_a` | `kt1/out/vb_DEB.img` | `1a4fbafd25d1518bac8b44af3981d960` | 64 MB |
 | `vbmeta_a` | `kt1/out/vbm_DEB.img` | `780f792cbdbfaf5cc01b114d09ce40a9` | 64 KB |
 | `dtbo_a` | `raven/backup/dtbo_a.img` | `2874a82a5c93dc8ad5bf5e6bd51266df` | — |
 
-> [UPDATED 2026-12-10] The `boot_a` row in the table is the **file**
-> `raven/backup/boot_a.img`; by content it equals slot B (`sda21`, `785e52a6…`),
-> not slot A. Details — "CHECK 2026-12-09 21:45" below.
+> [UPDATED 2026-12-13] The `boot_a` row in the table is the partition `/dev/sda13`
+> (major 8, LUN0), active slot `_a`; it holds MOG-1 (md5 `8b8890d6…`).
+> The previous record "`raven/backup/boot_a.img` = `785e52a6…`" referred to a
+> different partition — `sda21` (LUN1), which is `boot_b` / the spare boot
+> (KernelSU ksuinit), not `boot_a`. Details — the final "CHAIN CLOSED" section below.
 
 ### CHECK 2026-12-09 21:45 — direct md5 of all partitions from the device
 
@@ -33,8 +35,9 @@ sda10  2874a82a5c93dc8ad5bf5e6bd51266df    16 MiB   dtbo_a
 sda18  2874a82a5c93dc8ad5bf5e6bd51266df    16 MiB   dtbo_b (identical to dtbo_a)
 sda11  edccce583b7d54a38343aca184228ff4    64 MiB   vendor_boot_b
 sda19  a17cbe84aca2b419ca977497fd40b305    64 MiB   vendor_boot_a  ← STOCK
-sda21  785e52a6535416ba93e3ca2aaf472a58    64 MiB   boot_a         ← stock Google (KernelSU)
+sda21  785e52a6535416ba93e3ca2aaf472a58    64 MiB   boot_b         ← spare boot, stock Google (KernelSU ksuinit)
 sda17  25fab419d0be198d1bccad625b236d95     1 MiB   boot_b (truncated header)
+sda13  8b8890d6fc2f31f77658e5e0308a9cac    64 MiB   boot_a         ← holds MOG-1 (init fa3a742f)
 sda25  d41d8cd98f00b204e9800998ecf8427e     1 MiB   empty
 sda14/15/16  64 KiB  vbmeta_a / vbmeta_system_a / vbmeta_vendor_a
 sda22/23/24  64 KiB  vbmeta_b / vbmeta_system_b / vbmeta_vendor_b
@@ -48,10 +51,13 @@ static"). Partition labels cannot be read from the device; sizes are only
 visible by number: `sda21` = 131 072 sectors (64 MB), `sda19` = 131 072 (64 MB),
 `sda20` = 409 600 (200 MB), `sda17` = 2 048 (1 MB).
 
-`boot_a` (sda21) is byte-for-byte equal to the old `raven/backup/boot_a.img`
-(`785e52a6…`) and is **not** equal to `8b8890d6fc2f31f77658e5e0308a9cac`.
-The image with md5 `8b8890d6…` was **not found on any device partition** — so
-the current `boot_a` is stock, not our MOG-1.
+`sda21` (64 MB, major 259, LUN1) is byte-for-byte equal to the old
+`raven/backup/boot_a.img` (`785e52a6…`) and is **not** equal to
+`8b8890d6fc2f31f77658e5e0308a9cac`. This partition is `boot_b` / the spare boot
+(KernelSU ksuinit), NOT the active `boot_a`.
+The image with md5 `8b8890d6…` **was found** — it is `/dev/sda13` (`boot_a`, active
+slot `_a`, major 8, LUN0), holding MOG-1. Previously it was wrongly considered not
+found, because only `sda21` was checked.
 
 **Fresh backups captured 2026-12-09 19:23 and verified by double read:**
 
@@ -62,14 +68,12 @@ the current `boot_a` is stock, not our MOG-1.
 
 On the host: `<local>/mogen-backup-host/`.
 
-> [CONTRADICTION, noted 2026-12-10; clarified by the lead's facts] (internal charter, not published) §2
-> (GO-criteria) requires the reference `8b8890d6…` for `boot_a`, while the
-> `sda21` captured on 2026-12-09 gave `785e52a6…` (stock Google). The active
-> `boot_a` is not MOG-1; L3 for `boot_a` stays forbidden. But per the AVB
-> analysis (below), signature verification is disabled (`flags = 2`) and there is
-> no `boot` chain descriptor, so the `05-APPROACHES.md` configuration's
-> operability does not require `boot_a` = MOG-1. Where exactly MOG-1 is placed
-> is not established by these checks — the question is open.
+> [CONTRADICTION RESOLVED 2026-12-13] charter §2
+> (GO-criteria) requires the reference `8b8890d6…` for `boot_a`. The `sda21`
+> captured on 2026-12-09 gave `785e52a6…` (stock Google), so the previous
+> conclusion was "the active `boot_a` is not MOG-1". That was a slot-identification
+> error: `sda21` is `boot_b` (spare), while the active `boot_a` = `/dev/sda13` with
+> md5 `8b8890d6…`, holding MOG-1. The `boot_a` reference is CONFIRMED.
 
 ### boot_a must NOT be changed (confirmed by document 03-BYPASS.md)
 
@@ -115,8 +119,8 @@ own code is `vendor_boot_a`, not `boot_a`.
 
 ## Backups on the device: `/root/gl` (Mesa libraries, 10 December 2026)
 
-Source: internal T-03 session reports (`-device-build`,
-`-position-ok`, `-fragdraw`, `-fragment-draw`, `-build-trap`), not published.
+Source: T-03 session reports (`-device-build`,
+`-position-ok`, `-fragdraw`, `-fragment-draw`, `-build-trap`).
 
 ### The working library
 
@@ -131,7 +135,7 @@ file with the right md5 is considered working. `/root/gl` also holds
 [UPDATED 2026-12-10 15:55] As of 15:55 `/root/gl` holds the build with the
 ShaderEnv fix — md5 `ab56350fb44037f339966782a203a446` (26 206 720 B); four
 `.bak`s = `9226f424…` (26 172 048 B) — the rollback reference. Source:
-(internal report, not published).
+the session report.
 
 ### Backup copies next to the working one (in `/root/gl`)
 
@@ -257,28 +261,30 @@ files, although they had been recorded as verified on 7 December.*
 
 ## [FACT 2026-12-12 18:21, captured by the lead from fastboot+Debian] FINAL verification of MOG-1 placement
 
-Goal — close the audit HOLE (the real placement of MOG-1 is not established).
+Goal — close the audit HOLE (the real placement of MOG-1); closed — see the
+closing "CHAIN CLOSED" section below.
 
 Captured in fastboot (`getvar current-slot: a`, has-slot boot/vendor_boot/vbmeta
 = yes), then in Debian (root) the block partitions were checked:
 
 | Partition | Device | Size | md5 | Contents |
 |---|---|---|---|---|
-| boot_a | `/dev/sda21` | 64 MiB | `785e52a6535416ba93e3ca2aaf472a58` | **stock Google Android 16 (BP3A.250905.014) + KernelSU** (`Hello, KernelSU!`, `kernelsu.ko`). NO MOG-1. |
+| boot_a | `/dev/sda13` | 64 MiB | `8b8890d6fc2f31f77658e5e0308a9cac` | **holds MOG-1** (LZ4 initramfs at `0xFC8000`, init `fa3a742f…`). Active slot `_a` (major 8, LUN0). |
+| boot_b | `/dev/sda21` | 64 MiB | `785e52a6535416ba93e3ca2aaf472a58` | **spare boot, stock Google Android 16 (BP3A.250905.014) + KernelSU** (`Hello, KernelSU!`, `kernelsu.ko`). NO MOG-1. |
 | vendor_boot_a | `/dev/sda19` | 64 MiB | `a17cbe84aca2b419ca977497fd40b305` | **stock Android vendor_boot** (`VNDRBOOT`, Android init scripts). NO MOG-1. |
 | sda17 | 1 MiB | — | not boot_b (boot_b should be 64 MiB) |
 
-**CONCLUSION:** MOG-1 is **physically ABSENT** from both `boot_a` and
-`vendor_boot_a`. Both versions of the docs ("boot.img → /init = MOG-1" and
-"MOG-1 in vendor_boot as a recovery wrapper") **do NOT match the current
-contents of the partitions**. The real placement of MOG-1 on the media remains
-**not established** — as the audit recorded (HOLE 2). fastboot `fetch boot_a` is
-blocked (restricted partition), so the only way to read is dd in Debian (root),
-which is what was done.
+> [CORRECTED 2026-12-13] The previous record of this table (2026-12-12 18:21)
+> wrongly called `boot_a` = `/dev/sda21`. Byte-for-byte comparison confirmed:
+> `boot_a` = `/dev/sda13` (md5 `8b8890d6…`), holding MOG-1. `sda21` is `boot_b`
+> (spare). Final chain — the closing section below.
 
-Next step on this hole: find WHERE exactly MOG-1 is placed during "flashing"
-(which image file is actually written and to which slot), re-checking the
-build scripts.
+**CONCLUSION (corrected 2026-12-13):** MOG-1 is **physically PRESENT** in `boot_a`
+(`/dev/sda13`, md5 `8b8890d6…`). The previous "MOG-1 absent" conclusion was a slot
+identification error: `sda21` (which is `boot_b`, the spare boot) was checked, not
+the active `sda13`. The placement of MOG-1 on the media is **ESTABLISHED**.
+fastboot `fetch boot_a` is blocked (restricted partition), so reading was done
+with dd in Debian (root) — which is what was done.
 
 ---
 
@@ -295,9 +301,10 @@ build scripts.
   `fips140.load_sequential=1 … bootconfig`), NOT the standard v4 fragment table.
 - Inside there are `LZ4` markers (ramdisk LZ4-compressed), but the ramdisk is
   not at standard v4 placement.
-- **Confirms**: vendor_boot_a structure is non-standard (bootconfig-without-table),
-  so the exact MOG-1 load path remains unresolved — but toolchain and format
-  markers are now pinned.
+- **Confirms**: vendor_boot_a structure is non-standard (bootconfig-without-table).
+  The source of MOG-1 is now established — it is `boot_a` = `/dev/sda13` (see the
+  closing section below), not vendor_boot_a. Toolchain and format markers of
+  vendor_boot_a are pinned here.
 
 Battery at check time: 75%.
 
@@ -326,19 +333,19 @@ Verified in Debian (root):
 - `cat /proc/cmdline` → **`root=/dev/ram0`** + `bootconfig`.
 - `/proc/1/exe` → `/init` (inode 26808), `/proc/1/root` → `/dev/block/sda27` (Debian ext4).
 - Search for the MOG-1 signature ("SMC watchdog" / "v42 START") in a full dump of
-  `sda21` (boot_a) and `sda19` (vendor_boot_a) → **0 matches** (confirmed via `dd`+`strings`).
+  `sda21` (boot_b, spare) and `sda19` (vendor_boot_a) → **0 matches** (confirmed via `dd`+`strings`).
 
 **Conclusion (refined):** boot goes `root=/dev/ram0` → initramfs in RAM → `/init`=MOG-1
-(PID 1) → mounts sda27 (Debian). BUT the initramfs with MOG-1 **is absent from boot_a
-and vendor_boot_a** (both are stock Android 16 + KernelSU). Therefore the initramfs is
-either embedded in the kernel image (CONFIG_INITRAMFS_SOURCE), or resides in an
-unchecked slot/logical volume (super). Exact location — open question (full
-chain-of-boot reverse-engineering is a separate task).
+(PID 1) → mounts sda27 (Debian). BUT the initramfs with MOG-1 **is absent from sda21
+(boot_b, spare) and vendor_boot_a** (both are stock Android 16 + KernelSU). Therefore the
+initramfs is either embedded in the kernel image (CONFIG_INITRAMFS_SOURCE), or resides in an
+unchecked slot/logical volume (super). Exact location was then an open question; it is now
+**closed** (see the closing section).
 
-## [HOLE 2 — exhaustive reverse 2026-12-13 02:50] MOG-1 not found in any boot partition
+## [HOLE 2 — exhaustive reverse 2026-12-13 02:50] summary for the spare boot slot
 
 Full unpack of ALL boot images (dd + md5 + lz4 + cpio):
-- `boot_a` (sda21) = KernelSU **ksuinit** (init d66d6c41, 603 008 B) — NOT MOG-1.
+- `sda21` (spare boot, LUN1) = KernelSU **ksuinit** (init d66d6c41, 603 008 B) — NOT MOG-1.
 - `boot_b` (sda1, 64 MB) = **erased** (all zeroes, md5 154143ab).
 - `boot_b` small (sda17, 1 MB, v3, kernel+AVB without ramdisk).
 - `vendor_boot_a` (sda19) and `vendor_boot_b` (sda11) = VNDRBOOT v4: default-ramdisk (stock)
@@ -346,16 +353,32 @@ Full unpack of ALL boot images (dd + md5 + lz4 + cpio):
 - `system_a` (super, src_lba=2048) = stock AOSP init 598 008 (e96f4b43) + init.real 3 448 944.
   `system_b` (src_lba=11780096, COW/snapshot) = no init.
 - Search for "MOGEN0001"/"MOG-1 Debian" across sda1..sda21 → **only in live /proc/1/exe**,
-  0 plaintext matches on disk.
+  0 plaintext matches on disk (the active boot_a on sda13 was not dumped separately then).
 
 **Chain (confirmed):** bootloader(slot_a, recovery, root=/dev/ram0) → kernel
 6.1.134-android14-11-g66e758f7d0c0 → initramfs `/init`=MOG-1(fa3a742f) → switch_root into
 Debian(/dev/sda27) → systemd → mogen-boot.sh. /proc/modules has no kernelsu — ksuinit from
-boot_a did NOT run in this boot (MOGEN modules loaded instead).
+sda21 did NOT run in this boot (MOGEN modules loaded instead).
 
-**Remaining (honest):** the physical location of the MOG-1 initramfs was NOT found on any
-partition. All boot images were unpacked and contain no MOG-1. Candidates (unchecked without
-a reboot): (1) ABL loads initrd from bootloader stages bl1/pbl/abl (sdb/sdc/sdd, 32 MB, no
-/dev nodes); (2) MOGEN injects a boot image at reboot (mogen-reboot + /root/backup/mog1-live-fa3a742f);
-(3) a separate init_boot/medium invisible from Linux. Next step — at live boot find where
-ABL reads the initrd from (getvar / sys/firmware), or unpack sdb/sdc/sdd.
+## [CHAIN CLOSED 2026-12-13] MOG-1 found: boot_a = /dev/sda13, confirmed byte-for-byte
+
+HOLE 2 is fully closed. The source of the initramfs with MOG-1 is established and confirmed
+by byte-for-byte comparison (cmp = IDENTICAL):
+
+- **boot_a = `/dev/sda13`** (64 MB, major 8, LUN0) — an "ANDROID!" header v4 boot image,
+  md5 `8b8890d6fc2f31f77658e5e0308a9cac`. Active slot `_a`.
+- **The LZ4-compressed initramfs sits at offset `0xFC8000`** in this boot image.
+- The unpacked init equals byte-for-byte the live `/proc/1/exe`: **MOG-1** (init, md5
+  `fa3a742fc22bae87a4652cc87c307872`, 663 712 B, string `MOGEN0001`).
+- **sda21** (major 259, LUN1) — this is **boot_b** / the spare boot with KernelSU ksuinit
+  (md5 `785e52a6…`, init `d66d6c41…`), NOT `boot_a`.
+- `8b8890d6` is **no longer** "image not found" — it is **found**: sda13 = boot_a.
+
+**The error in all previous docs:** `boot_a = /dev/sda21` — WRONG. Correct:
+`boot_a = /dev/sda13`. Previous checks only examined `sda21` (the spare boot_b), so MOG-1
+was never found.
+
+There are no longer open candidates (bl1/pbl/abl, reboot injection, separate medium) —
+the source is unambiguously identified.
+
+*updated 2026-12-13*

@@ -32,21 +32,21 @@ Two language directories, with identical content (one fact, two languages):
 | `21-AUDIT-2026-12-10.md` | **independent audit 2026-12-10**: review of the `03`–`06` series (AVB, bootloader, PID 1), findings F-01…F-23, appendix A with quick checks |
 | `22-DOCS-README.md` | this index |
 
-## Reports (internal, not published)
+## Session reports
 
-Working session and worker reports are internal material and are not published.
+Working session and worker reports are working material and do not enter the public copy.
 The results relevant to the public documentation are carried into
 `MOGEN-TRUE/`. The index of all reports (including the T-03 reports for
-2026-12-10) is internal material.
+2026-12-10) is working material.
 
 ## Known discrepancies
 
 | Where | What the discrepancy is | Status |
 |---|---|---|
 | `04-BOOTLOADER-BUG.md` | a `rela.text`-patch described; `07-BREAKTHROUGH.md` §5 says "`.rela.text` to `R_AARCH64_NONE`" | open, being resolved by an md5 check of the result |
-| (internal charter, not published) §2 and `12-BACKUPS.md` | the GO-criteria held the md5 of `raven/backup/boot_a.img`, which is actually slot B | **fixed 9 December**: `boot_a` marked as a missing backup, L3 for `boot_a` blocked |
-| (internal charter, not published) §2 and `12-BACKUPS.md` | [UPDATED 2026-12-10] the active `boot_a` on the device = stock Google (`785e52a6…`), while the GO-criteria require `8b8890d6…`; `12-BACKUPS.md` claims "`boot_a` must not be changed (per `03-BYPASS`)", the audit F-01 considered this debatable | **F-01 closed 2026-12-10**: `algorithm = 0 (NONE)`, `flags = 2`, no `boot` chain descriptor → signature verification disabled. Still open: where exactly MOG-1 is placed, and L3 for `boot_a` stays forbidden (`12-BACKUPS.md`) |
-| `10-REVERSE.md`, `11-BUILD.md`, `14-TASKS.md` | references to internal reports | **open on 2026-12-10**: these reports are internal and not published; references are marked `[CONTRADICTION]` in the documents themselves |
+| charter §2 and `12-BACKUPS.md` | the GO-criteria held the md5 of `raven/backup/boot_a.img`, which is actually slot B | **fixed 9 December**: `boot_a` marked as a missing backup, L3 for `boot_a` blocked |
+| charter §2 and `12-BACKUPS.md` | [UPDATED 2026-12-10] the active `boot_a` on the device = stock Google (`785e52a6…`), while the GO-criteria require `8b8890d6…`; `12-BACKUPS.md` claims "`boot_a` must not be changed (per `03-BYPASS`)", the audit F-01 considered this debatable | **F-01 closed 2026-12-10**: `algorithm = 0 (NONE)`, `flags = 2`, no `boot` chain descriptor → signature verification disabled. Still open: where exactly MOG-1 is placed, and L3 for `boot_a` stays forbidden (`12-BACKUPS.md`) |
+| `10-REVERSE.md`, `11-BUILD.md`, `14-TASKS.md` | references to reports not present in the public copy | **open on 2026-12-10**: these reports do not enter the public copy; references are marked `[CONTRADICTION]` in the documents themselves |
 
 ## The main warning for the documentation reader
 
@@ -54,7 +54,7 @@ The results relevant to the public documentation are carried into
 not at the current second. The device changes. Before acting:
 
 1. Read `14-TASKS.md` — the current backlog is there.
-2. Read (internal charter, not published) §3 "Standard of evidence".
+2. Read the charter §3 "Standard of evidence".
 3. Re-measure the disputed thing on the device. A document is not proof.
 
 Backups and md5s: `12-BACKUPS.md`.
@@ -77,7 +77,7 @@ After the ShaderEnv fix `0x58` disappeared, P9 = 190/65536, still no frame; the
 working build — md5 `ab56350f…` (26 206 720 B), the rollback — `9226f424…`. See
 `09-GPU.md` §8.6.
 
-**Where to look:** `09-GPU.md` §8.6; details are in the T-03 session reports (internal, not published).
+**Where to look:** `09-GPU.md` §8.6; details are in the T-03 session reports.
 
 ## Independent audit 2026-12-10
 

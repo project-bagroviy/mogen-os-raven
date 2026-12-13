@@ -65,7 +65,6 @@ PBL → загрузчик → AVB (orange) → ядро GKI 6.1.134
 | `display/` | терминал (PTY + ANSI), переключатель режимов, стек Phosh |
 | `rootfs-overlay/` | что кладётся на `sda27` (`/usr/local/bin`, `/etc/mogen`) |
 | `host-tools/` | утилиты со стороны ноутбука (`raven-*`, `mogen-status.sh`) |
-| `selinux/` | reference-политика ветки recovery (текущий образ её не использует) |
 | `research/gpu/` | разведка Mali-G78, read-only снимки `stage0/` |
 | `MOGEN-TRUE/` | каноничные доки (RU + EN); **`13-DEVICES.md` — инвентарь устройств** |
 | `artifacts/` | *локальный каталог бинарей без исходника — **вне git*** |

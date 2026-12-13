@@ -10,8 +10,8 @@ user's supervision. First agreement, then action.
 ## T-01. Kernel rebuild with CONFIG_REGULATOR_SLG51000=y
 
 **Status:** POSTPONED. The `kernel-reviewer` critic's verdict — IMPROVEMENTS ARE
-NEEDED (4 blocking conditions). Details — internal report (not published).
-[UPDATED 2026-12-10] The internal report is not in the published copy — the
+NEEDED (4 blocking conditions). Details — in the session report.
+[UPDATED 2026-12-10] The report is not in the published copy — the
 critic's verdict is reproducible only from the
 text of this section.
 The user allowed the launch, but on the condition of:
@@ -121,10 +121,9 @@ see the "Update 2026-12-10" block below.
 `source 0x2270/0x270 (Shader core, fsdc)`, the frame is empty (P9 = 135/65536)**.
 MALLOC_VERTEX and TILER pass, POSITION is verified (`POSMAP equal=1`). Fixes to the
 fragment were not reaching the binary because of the thin `libpanfrost-v9.a`
-archive. Next step: rebuild the archive with `ar rcs` from `libpanfrost-v9.a.p/*.o`
+archive. The next action: rebuild the archive with `ar rcs` from `libpanfrost-v9.a.p/*.o`
 and run `gl_smoke`. The text below ("the event does not arrive within 5000 ms")
-belongs to 9 December. Details: `09-GPU.md` §8.6 and
-(internal report, not published).
+belongs to 9 December. Details: `09-GPU.md` §8.6.
 
 ### Current status on 2026-12-10 15:30 (explicit items)
 

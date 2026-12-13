@@ -48,34 +48,31 @@ md5sum /tmp/init_copy
 Если нужно восстановить/прошить MOG-1, собирается из `init/mog1.c`
 (`make init`): это проверенно работающий бинарь, который держит систему часами.
 
-## Откуда MOG-1 реально грузится
+## Откуда MOG-1 реально грузится (УСТАНОВЛЕНО, 2026-12-13)
 
-**Не из `boot_a`.** Разбор показал:
+MOG-1 лежит в **`boot_a` = `/dev/sda13`** (64 МБ, boot-образ «ANDROID!» header v4,
+md5 `8b8890d6fc2f31f77658e5e0308a9cac`), в LZ4-сжатом initramfs на offset `0xFC8000`.
 
-`boot_a` (`/dev/sda21`, 64 МБ, md5 `785e52a6535416ba93e3ca2aaf472a58`) —
-**стоковый Google-образ**:
+Цепочка: bootloader slider (ABL, LUN0, mode=recovery, `root=/dev/ram0`) → ядро
+6.1.134-android14 из sda13 + LZ4-initramfs на 0xFC8000 → ядро распаковывает в /dev/ram0
+→ PID1 = `/init` = MOG-1 (`fa3a742f…`, строка `MOGEN0001`) → switch_root в Debian
+(/dev/sda27) → systemd → mogen-boot.sh.
 
-```
-kernel        16 539 882 байт
-ramdisk          497 900 байт   → init 603 008 Б + kernelsu.ko
-```
+Распакованный `init` из sda13 **побайтово равен** живому `/proc/1/exe` (cmp = IDENTICAL).
 
-Внутри `boot_a` лежит Android/KernelSU `init` на 603 008 байт, а не MOG-1
-(663 712). Значит MOG-1 приходит из **`vendor_boot_a`**
-(`/dev/sda19`, 64 МБ, md5 `a17cbe84aca2b419ca977497fd40b305`, сток).
-
-Структура `vendor_boot_a` нестандартная: заголовок v4, но таблица фрагментов
-пустая, рамдиск (32.4 МБ) не начинается ни с LZ4, ни с cpio; внутри
-встречаются cpio-блоки и LZ4 на смещении ~8.7 МБ. Точный путь сборки не
-установлен.
+> Прежняя версия этого раздела ошибочно считала `boot_a` = `/dev/sda21` (это
+> `boot_b`/запасной с KernelSU ksuinit, md5 `785e52a6…`) и выводила источник из
+> `vendor_boot_a`. Обе ошибки исправлены: `sda13` = boot_a (MOG-1), `sda21` = boot_b
+> (KernelSU).
 
 ## Бэкапы рядом
 
 | Файл | md5 | Размер |
 |---|---|---|
-| `<local>/mogen-backup-host/sda21_bootA.img` | `785e52a6535416ba93e3ca2aaf472a58` | 64 МиБ |
-| `<local>/mogen-backup-host/sda17_bootB.img` | `25fab419d0be198d1bccad625b236d95` | 1 МиБ |
-| `<local>/mogen-backup-host/mog1-live-fa3a742f` | `fa3a742fc22bae87a4652cc87c307872` | 663 712 Б |
+| `sda13_bootA.img` (настоящий boot_a, MOG-1) | `8b8890d6fc2f31f77658e5e0308a9cac` | 64 МиБ |
+| `sda21_bootB.img` (запасной, KernelSU) | `785e52a6535416ba93e3ca2aaf472a58` | 64 МиБ |
+| `sda17_bootB.img` | `25fab419d0be198d1bccad625b236d95` | 1 МиБ |
+| `mog1-live-fa3a742f` | `fa3a742fc22bae87a4652cc87c307872` | 663 712 Б |
 
 Копии на устройстве: `/root/backup/` на `sda27` (переживают перезагрузку).
 

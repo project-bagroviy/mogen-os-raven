@@ -53,7 +53,7 @@
 | **`12-BACKUPS.md`** | md5 of backups and rollback order |
 
 The documents `02-CHRONOLOGY.md`, `03-BYPASS.md`, `04-BOOTLOADER-BUG.md`, and
-`PROJECT_STATUS.md` are historical and available locally (not published). They describe the
+`PROJECT_STATUS.md` are historical and available locally. They describe the
 course of the search and contain outdated claims; they are not used as a guide.
 
 ---
@@ -191,8 +191,7 @@ and internet.
   See `09-GPU.md` §8.6. [UPDATED 2026-12-10 15:55] Clarification: `0x58` was on
   the **slot 1** job (vertex/tiler pass); the fragment job ends with
   `0x04 TERMINATED`. After the ShaderEnv fix, `0x58` no longer occurs,
-  P9 = 190/65536, still no frame; the fixed build — md5 `ab56350f…` (report
-  (internal report, not published)).
+  P9 = 190/65536, still no frame; the fixed build — md5 `ab56350f…`.
 - HAS: **Real touches in Phosh** (built 2026-12-09): `mogen-ctouch` reads
   `/dev/input/event2` via `libinput_path_add_device()` (this path does NOT
   require libseat and a session) and translates the touch into
@@ -291,16 +290,15 @@ first-stage init. A static `aarch64` binary with zero external dependencies.
 > The build matches bit-for-bit: md5, size (663 712), strings (`MOG1: %s`,
 > `/wdt_disable.ko`) are identical. Details — `init/MOG1-LIVE-README.md`.
 >
-> **Where MOG-1 loads from.** Contrary to the previous record — **not from
-> `boot_a`**. In `boot_a` (`/dev/sda21`, md5 `785e52a6535416ba93e3ca2aaf472a58`)
-> there is a stock Google image: `kernel` 16 539 882 B + `ramdisk` 497 900 B, and
-> the ramdisk holds an Android/KernelSU `init` at **603 008** B and `kernelsu.ko`
-> — not MOG-1. The primary candidate for the runtime source is `vendor_boot_a`
-> (`/dev/sda19`, md5 `a17cbe84aca2b419ca977497fd40b305`, stock), but this is a
-> **[HYPOTHESIS]**: the `vendor_boot` structure is non-standard (v4 header, empty
-> fragment table, ramdisk not starting with LZ4), and the exact build path is
-> **not established**. See `06-PID1-PATH.md`, "Boot path: established / not
-> established".
+> **Where MOG-1 loads from.** MOG-1 sits in **`boot_a` = `/dev/sda13`**
+> (64 MB, major 8, LUN0) — an "ANDROID!" header v4 boot image, md5
+> `8b8890d6fc2f31f77658e5e0308a9cac`. Inside there is an LZ4-compressed initramfs
+> at offset `0xFC8000`; the unpacked init equals byte-for-byte the live
+> `/proc/1/exe` (MOG-1, `fa3a742f…`). The previous record "MOG-1 not from
+> `boot_a`" is wrong: `sda21` (which is `boot_b` / the spare boot with KernelSU
+> ksuinit, md5 `785e52a6…`) was checked, not the active `sda13`. The source is
+> recovered and confirmed (cmp = IDENTICAL). Details — `12-BACKUPS.md`, the
+> closing "CHAIN CLOSED" section.
 
 > **Important.** Previously there was a different init — `init.c` at 1964 lines
 > (61 KB), built around an overlay root (tmpfs on top, image below), with a
@@ -345,15 +343,13 @@ used in the current configuration.
 
 ## How MOG-1 gets into boot
 
-> [!] **IMPORTANT (contradiction, stated honestly):** What follows is the
-> **theoretical scheme** ("`/init` from `boot.img`"), as originally designed. But
-> the **actual partition check** (see `06-PID1-PATH.md`, "Boot path: established /
-> not established", and `12-BACKUPS.md`) showed that `boot_a` holds a STOCK Google
-> Android 16 + KernelSU image, **MOG-1 is NOT there**. The runtime is presumed to
-> come from `vendor_boot_a`, whose structure is non-standard, and **the exact boot
-> path of MOG-1 is not established**. Read the scheme below (and the "What exactly
-> is flashed" section) as a description of the mechanism and intent, not as the
-> current state of the device.
+> [!] **IMPORTANT (historical note):** What follows is the **theoretical scheme**
+> ("`/init` from `boot.img`") and "What exactly is flashed", as originally
+> designed. The actual partition check established the source of MOG-1:
+> **`boot_a` = `/dev/sda13`** (md5 `8b8890d6…`), LZ4 initramfs at `0xFC8000`,
+> init byte-for-byte equal to the live `/proc/1/exe`. The previous record
+> "MOG-1 is NOT in `boot_a`" was an error (`sda21` = `boot_b`, the spare, was
+> checked). Details — `12-BACKUPS.md`.
 
 The kernel runs `/init` from the `boot.img` ramdisk. It is the very first process
 in userspace — PID 1. We replace this file with our binary, rebuild `boot.img`
@@ -843,4 +839,4 @@ figure out exactly where that room is.
 
 *The document describes the state as of 8 December 2026.*
 *Technical claims are confirmed by session logs and command excerpts; GPU status
-was clarified on 8 December per `09-GPU.md` and the internal report audit.*
+was clarified on 8 December per `09-GPU.md` and the report audit.*

@@ -24,8 +24,8 @@ section 8.
 > frame (P9 = 190/65536). This document's conclusions about P6/P7 ("the event is
 > not linked to the atom", "the fixed client is not built") belong to the native
 > glibc client of 8 December and do not carry over to the Gallium path.
-> [CONTRADICTION] The references to internal reports (`audit-2026-12-08.md`,
-> `mali-gles-*.md`, `mali-native-path.md`) are not published — the source
+> [CONTRADICTION] The references to reports (`audit-2026-12-08.md`,
+> `mali-gles-*.md`, `mali-native-path.md`) — the source
 > reports are not in the published copy.
 
 ---
@@ -135,8 +135,8 @@ _IOW(0x80, 13, struct kbase_ioctl_get_ddk_version) ->  0x4010800d  GET_DDK_VERSI
 So `0x8004800c` by encoding *matches* `DISJOINT_QUERY`, while `GET_DDK_VERSION` has
 a different number (`0x4010800d`) and a different argument size (16, not 4). Why the
 project's own table marks `0x8004800c` as "unidentified" — a discrepancy between
-an internal report and `research/gpu/mali-reverse/ioctl_match_table.md`;
-it is recorded in the internal report audit, item 2. Until it is resolved, treat
+a session report and `research/gpu/mali-reverse/ioctl_match_table.md`;
+it is recorded in the report audit, item 2. Until it is resolved, treat
 this ioctl as unconfirmed.
 
 **About the `MEM_EXEC_INIT` number.** In the table it is written as `0x40088026` —
@@ -380,7 +380,7 @@ The source from which the binary was built — `kbase_native_probe.c`, 415 lines
 format strings. Build and run — 8 December 2026.
 
 Three caveats to keep in mind when reading this section (details —
-the internal report audit, item 12):
+the report audit, item 12):
 
 - **The run time in the log is not tied to a real date.** `date -u` on the device
   gave `Wed Jan 1 12:13:16 UTC 2020` — RTC not set.
@@ -591,7 +591,7 @@ An honest list. These items are unproven and must not be read as fact.
 **drew nothing**, because there was nothing to draw.
 
 For drawing a **job chain** is needed — a stream of Valhall commands in GPU memory.
-This is the next step and the hardest part (`panvk_vX_cmd_draw.c`, 729 lines in the
+This is the hardest part (`panvk_vX_cmd_draw.c`, 729 lines in the
 reference).
 
 ### GPU parameters read from the device
@@ -599,7 +599,7 @@ reference).
 With a separate tool `kbase_gpuprops_dump.c`, the `GET_GPUPROPS` response (749 bytes,
 key/value pairs) was captured. The dump file of this response is not yet saved in the
 project tree, so the table below is **from the lead agent's words** and unverified
-(details — internal report audit, items 0 and 11).
+(details — report audit, items 0 and 11).
 
 | Property | Value | Note |
 |---|---|---|
@@ -638,7 +638,7 @@ not a complete `gpu_id`. What exactly `GET_GPUPROPS` returned is unknown until a
 dump appears.
 
 Not to be confused with `0x9000002`: this is the number under which the **DDK was
-built** (internal report:314, the blob's own message: «built for
+built** (report:314, the blob's own message: «built for
 0x9000002 r0p0 status range [0..15]»). Its MINOR = 0, i.e. the DDK was built for
 arch 9.0, while the GPU is arch 9.2. The high-bit coincidence here is not a sign of
 identity.
@@ -732,10 +732,10 @@ partition`). Partition dumps cannot be taken, only reading variables and writing
 
 | Path | Contents |
 |---|---|
-| (internal report, not published) | the 488-symbol map, the pbuffer path, wrapper variants (697 lines) |
-| (internal report, not published) | the 28-ioctl protocol, the bionic boundary, the compiler (709 lines) |
-| (internal report, not published) | reference volume, live capture, minimal JM (441 lines) |
-| (internal report, not published) | practical device verification (80 lines) |
+| 488-symbol map | the 488-symbol map, the pbuffer path, wrapper variants (697 lines) |
+| 28-ioctl protocol | the 28-ioctl protocol, the bionic boundary, the compiler (709 lines) |
+| Reference volume and JM | reference volume, live capture, minimal JM (441 lines) |
+| Device verification | practical device verification (80 lines) |
 | `research/gpu/mali-shim/` | `android_shim.c` (64 stubs), `.so`, `verify.sh`, `mali_probe.c` |
 | `research/gpu/mali-reverse/` | `FINDINGS.txt`, `ioctl_match_table.md`, `calls.json`, `kbase_ioctl_disasm.txt` |
 | `research/gpu/mali-reverse/ref/` | reference patches, `kb_kbase_kmod.c` (2 033 lines), uapi |
@@ -768,4 +768,4 @@ atom. The full list of the unproven is in the "What is not confirmed" section.*
 *Confirmed by the disassembler and the uapi reference: the protocol structure
 numbers and sizes, the Android dependency bounds (0.39% of external calls), the
 `GET_GPUPROPS` response format. Discrepancies with previous report versions are
-recorded in section 6, the revision — in the internal report audit.*
+recorded in section 6, the revision — in the report audit.*
