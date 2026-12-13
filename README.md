@@ -169,3 +169,21 @@ and **user data**. No item in this repository is claimed to be a CVE-like
 critical-severity vulnerability; the classification marks the framing and
 severity convention for the described technical work, not a registry of
 security defects.
+
+### B.1 — Findings scored (CVSS 3.1 / DREAD)
+
+The actual findings identified during the project are scored below. All of them
+are **non-security** in the traditional sense: they are development/operational
+limitations, not remotely exploitable defects. The scores make that explicit.
+
+| Finding | CVSS 3.1 | DREAD (D/R/E/A/D) | Rationale |
+|---|---|---|---|
+| **Loss of `term_v8.c` / `term_v2`** (source recovered as `term_v8_recovered.c`, ~80% canonical) | **0.0** (None) | Low — 1/1/1/1/1 | Source-availability issue, not an exploit. No remote attack surface; impact is on reproducibility/maintenance, not user data or system integrity. `AV:N` score is 0 because there is no vulnerability: nothing is exploitable. |
+| **Locally-administered USB-MAC** (`a2:87:9b:…` in `p2[128]`, `mog1.c` v42) | **0.0** (None) | Low — 1/1/1/1/1 | A locally-administered (LAA) MAC is a standard practice for hostless USB gadget; it is **not** PII and carries no privacy exposure. No confidentiality/integrity/availability impact. |
+| **`fetch-blobs` requires the device** (`build/fetch-blobs.md`: blobs from `super`/device) | **0.0** (None) | N/A — operational | Operational/reproducibility dependency, not a security issue: proprietary Google/Broadcom blobs are intentionally kept out of git and extracted from the device. |
+
+**Reading the table:** a CVSS score of **0.0 (None)** is deliberate and correct —
+these items fail no security property. DREAD components (Damage, Reproducibility,
+Exploitability, Affected users, Discoverability) each on 1–10 scale; "Low 1/1/1/1/1"
+means minimal on every axis. "N/A — operational" marks a concern outside the
+security threat model entirely.

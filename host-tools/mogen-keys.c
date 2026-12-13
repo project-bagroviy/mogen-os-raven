@@ -31,9 +31,15 @@ static int drm_dpms_on(void){
     int d=open("/dev/dri/card0",O_RDWR|O_CLOEXEC);
     if(d<0) return -1;
     struct res2 r; memset(&r,0,sizeof r);
-    uint32_t *fbs=calloc(r.nfb?r.nfb:1,4),*crtcs=calloc(4,4),*conns=calloc(4,4),*encs=calloc(4,4);
-    r.fb=(uint64_t)(uintptr_t)fbs; r.crtc=(uint64_t)(uintptr_t)crtcs;
+    uint32_t *crtcs=calloc(4,4),*conns=calloc(4,4),*encs=calloc(4,4);
+    r.crtc=(uint64_t)(uintptr_t)crtcs;
     r.conn=(uint64_t)(uintptr_t)conns; r.enc=(uint64_t)(uintptr_t)encs;
+    if(ioctl(d,DRM_GETRES,&r)<0){ close(d); free(crtcs);free(conns);free(encs); return -1; }
+    /* r.nfb заполнен реальным числом framebuffer'ов только ПОСЛЕ DRM_GETRES —
+       alloc до вызова брал r.nfb==0 → calloc(1,…) и переполнение при >1 FB. */
+    uint32_t *fbs=calloc(r.nfb?r.nfb:1,4);
+    if(!fbs){ close(d); free(crtcs);free(conns);free(encs); return -1; }
+    r.fb=(uint64_t)(uintptr_t)fbs;
     if(ioctl(d,DRM_GETRES,&r)<0){ close(d); free(fbs);free(crtcs);free(conns);free(encs); return -1; }
     uint32_t conn=conns[0];
     struct conn2 c; memset(&c,0,sizeof c); c.connid=conn;

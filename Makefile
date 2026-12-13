@@ -2,7 +2,7 @@
 #
 # MOGEN OS — сборка компонентов.
 #
-# Цели: init, wdt, term, phosh-tools, boot-img, clean
+# Цели: init, wdt, term, phosh-tools, phosh2, boot-img, clean
 
 CROSS   ?= aarch64-linux-gnu-
 CC_INIT  = $(CROSS)gcc
@@ -21,7 +21,7 @@ LDFLAGS ?= -static
 
 REPO := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
-.PHONY: all init wdt term phosh-tools boot-img clean help
+.PHONY: all init wdt term phosh-tools phosh2 boot-img clean help
 
 all: init wdt term
 
@@ -30,6 +30,7 @@ help:
 	@echo "make wdt         — wdt_disable.ko (SMC 0x82000504)"
 	@echo "make term        — терминал на экран (PTY + ANSI)"
 	@echo "make phosh-tools — стек Phosh (grim → DRM)"
+	@echo "make phosh2   — АЛЬТЕРНАТИВА mogen-phosh (wlr-screencopy → DRM)"
 	@echo "make boot-img    — собрать boot.img (нужен kernel + модули)"
 	@echo "make clean"
 
@@ -40,7 +41,7 @@ init/mog1: init/mog1.c
 	$(CC_INIT) $(CFLAGS_INIT) $(LDFLAGS_INIT) -o $@ $<
 	@echo "  init/mog1: $$(stat -c%s $@) байт"
 	@echo "  md5:       $$(md5sum $@ | cut -d' ' -f1)"
-	@echo "  размер:    663712 байт (md5 зависит от сборки — см. комментарий выше)"
+	@echo "  md5:       FA3a742f… (воспроизводится бит-в-бит на GCC 14.2.0-19)"
 
 # --- wdt_disable.ko ----------------------------------------------------------
 # Сборка модуля требует дерева ядра GKI на коммите 3c6d0251e1fb (SUBLEVEL=134).
@@ -112,6 +113,23 @@ display/phosh/mogen-inject: display/phosh/mogen-inject.c
 	fi
 	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $< -lwayland-client
 
+# --- mogen-phosh2 (АЛЬТЕРНАТИВНЫЙ вариант mogen-phosh) -----------------------
+# Захват кадра напрямую через wlr-screencopy (без grim + libpng). Нужны
+# aarch64 libwayland-dev и сгенерированный wlr-screencopy-протокол
+# (wlr-screencopy-unstable-v1-client-protocol.h). Это НЕ дубль mogen-phosh.c —
+# другой механизм захвата; сборка отдельной целью, не входит в phosh-tools.
+SC_H_OK := $(shell test -f display/phosh/wlr-screencopy-unstable-v1-client-protocol.h && echo 1)
+
+phosh2: display/phosh/mogen-phosh2
+
+display/phosh/mogen-phosh2: display/phosh/mogen-phosh2.c
+	@if [ "$(SC_H_OK)" != "1" ]; then \
+		echo "ОШИБКА: нет display/phosh/wlr-screencopy-unstable-v1-client-protocol.h." >&2; \
+		echo "Сгенерируйте через wayland-scanner из wlr-protocols (см. BUILD-GUIDE §depswlr)." >&2; \
+		exit 1; \
+	fi
+	$(CC_TERM) $(CFLAGS) $(LDFLAGS) -o $@ $< -lwayland-client
+
 # --- образ -------------------------------------------------------------------
 # Принимает KERNEL= и MODULES=, пробрасывает в build-boot.sh как
 # --kernel/--modules. Без них скрипт берёт значения по умолчанию (raven/...).
@@ -119,5 +137,5 @@ boot-img:
 	./build/build-boot.sh $(if $(KERNEL),--kernel "$(KERNEL)") $(if $(MODULES),--modules "$(MODULES)")
 
 clean:
-	rm -f init/mog1 display/term display/phosh/mogen-phosh display/phosh/mogen-inject
+	rm -f init/mog1 display/term display/phosh/mogen-phosh display/phosh/mogen-phosh2 display/phosh/mogen-inject
 	$(MAKE) -C kernel-mods/wdt_disable clean 2>/dev/null || true

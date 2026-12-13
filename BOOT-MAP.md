@@ -25,6 +25,12 @@
 | Debian root | sda27 | — | ext4, ~109 ГБ, текущий рут |
 | boot_b (64МБ) | sda1 | `154143ab…` | стёрт (все нули) |
 
+> **Про три «boot_b» (нумерация по РАЗМЕРУ, не по partlabel):** у Raven/GKI три
+> раздела носят схожую партицию-роль, и partlabel путает — ориентируемся на размер
+> и содержимое: `sda21` = 64 МБ KernelSU (ksuinit, живой запасной boot_b);
+> `sda17` = 1 МБ header v3 без ramdisk (заголовочный boot_b); `sda1` = 64 МБ, стёрт
+> (все нули). md5 в таблице относятся к каждой строке соответственно.
+
 **Живой PID 1** = `/init` = MOG-1, md5 `fa3a742fc22bae87a4652cc87c307872` (663 712 Б),
 BuildID `23ff79cf…`, тулчейн GCC 14.2.0-19. bootconfig: `mode=recovery`, `slot_a`,
 `root=/dev/ram0`.
